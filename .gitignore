@@ -1,0 +1,71 @@
+# ============================================================
+# IQ-EQ Pricing Intelligence Platform — .gitignore
+# ============================================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ---- Environment & Secrets ----
+.env
+.env.local
+.env.*.local
+
+# ---- Trained ML Models (binary, large) ----
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+
+# ---- IDE & Editor ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- OS generated ----
+*.tmp
+*.bak
+*.log
+
+# ---- Virtual Environments ----
+venv/
+.venv/
+env/
+ENV/
+
+# ---- Scratch / Test artifacts ----
+scratch/
+
+# ---- Duplicate / Staging data files ----
+# The `files_1/` directory contains raw CSV duplicates
+# already present in `data/New/` — exclude from version control
+files_1/
+
+# ---- Large training data (raw CRM exports) ----
+data/training/
+
+# ---- Pinecone / Vector DB artifacts ----
+*.index
+*.faiss
+
+# ---- Node (if any frontend tooling is added later) ----
+node_modules/
+package-lock.json
+
+# ---- Jupyter Notebooks checkpoints ----
+.ipynb_checkpoints/
+
+# ---- PDF reports generated at runtime ----
+data/*.pdf

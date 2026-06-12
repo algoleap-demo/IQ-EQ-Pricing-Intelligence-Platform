@@ -1,0 +1,76 @@
+account_id,account_name,contact_person,country,segment,fund_size_eur,strategic_priority_flag,account_status
+ACME-EU-90001,Nordic Horizon Wealth (90001),Marie Lefebvre,NL,PIAO,3194583667.0116196,False,existing
+ACME-EU-90002,Silverstone Ventures (90002),Luca Bianchi,NL,PIAO,229643061.26033014,False,existing
+ACME-EU-90003,Summit Trust (90003),Robert de Jong,LU,PIAO,1210269174.6282625,True,existing
+ACME-EU-90004,Vanguard Legacy (90004),Marco Moretti,NL,PIAO,4231886890.0238004,False,existing
+ACME-EU-90005,Pioneer Equities (90005),Luca Bianchi,ES,FAM,2405827423.6063666,False,existing
+ACME-EU-90006,Summit Trust (90006),Sofia Conti,IT,PIAO,3202636792.6978354,False,existing
+ACME-EU-90007,Rhone Global Partners (90007),Klaus Fischer,FR,PIAO,2436741631.8752484,False,existing
+ACME-EU-90008,Crestview Asset (90008),Ana Garcia,CH,PIAO,2878922426.2325277,False,existing
+ACME-EU-90009,Silverstone Ventures (90009),Hans Schmidt,LU,PIAO,2095439667.724177,True,existing
+ACME-EU-90010,Luminara Equity (90010),Isabelle Fournier,DE,PIAO,2892289127.0715,False,existing
+ACME-EU-90011,Azure Blue Fund (90011),Erik Janssen,ES,FAM,4888510209.931115,False,existing
+ACME-EU-90012,Marathon Growth (90012),Marco Moretti,DE,FAM,3884686966.0640664,False,existing
+ACME-EU-90013,Alpine Peak Capital (90013),Isabelle Fournier,FR,PIAO,4496343077.490847,False,existing
+ACME-EU-90014,Obsidian Capital (90014),Marco Moretti,DE,PIAO,4649660410.866987,False,existing
+ACME-EU-90015,Rhone Global Partners (90015),Robert de Jong,FR,FAM,1470523406.1115978,False,existing
+ACME-EU-90016,Marathon Growth (90016),Marco Moretti,ES,PIAO,652920849.6458205,False,existing
+ACME-EU-90017,Rhone Global Partners (90017),Erik Janssen,NL,FAM,1153717972.052809,False,existing
+ACME-EU-90018,Luminara Equity (90018),Isabelle Fournier,LU,PIAO,2600006273.7052536,True,existing
+ACME-EU-90019,Nordic Horizon Wealth (90019),Marie Lefebvre,BE,FAM,1337024502.4073462,False,existing
+ACME-EU-90020,Nordic Horizon Wealth (90020),Paolo Romano,NL,PIAO,4145532656.4836392,False,existing
+ACME-EU-90021,Vanguard Legacy (90021),Jean-Pierre Dubois,BE,FAM,2122775333.034978,False,existing
+ACME-EU-90022,Ironclad Holdings (90022),Luca Bianchi,IT,FAM,2917708923.2557373,False,existing
+ACME-EU-90023,Obsidian Capital (90023),Sarah Müller,DE,FAM,2211562424.5930014,False,existing
+ACME-EU-90024,Silverstone Ventures (90024),Sarah Müller,CH,PIAO,3615468111.041943,True,existing
+ACME-EU-90025,Solaris Institutional (90025),Klaus Fischer,DE,FAM,1681417720.336409,False,existing
+ACME-EU-90026,Vanguard Legacy (90026),Erik Janssen,ES,FAM,3006629535.4486217,False,existing
+ACME-EU-90027,Nexus Capital EU (90027),Sofia Conti,NL,FAM,3874288213.8676662,False,existing
+ACME-EU-90028,Rhone Global Partners (90028),Ana Garcia,IT,PIAO,129838475.68874621,False,existing
+ACME-EU-90029,Vanguard Legacy (90029),Klaus Fischer,IT,PIAO,4409681152.502258,False,existing
+ACME-EU-90030,Nordic Horizon Wealth (90030),Marie Lefebvre,NL,FAM,540467270.3906131,False,existing
+ACME-EU-90031,Nexus Capital EU (90031),Jean-Pierre Dubois,NL,FAM,1405708953.7815351,True,existing
+ACME-EU-90032,Vertex Portfolio (90032),Marco Moretti,ES,FAM,3899661486.381346,False,existing
+ACME-EU-90033,Obsidian Capital (90033),Jean-Pierre Dubois,FR,FAM,4808327632.614214,False,existing
+ACME-EU-90034,Aragon Strategic (90034),Isabelle Fournier,NL,PIAO,4690103050.520907,True,existing
+ACME-EU-90035,Silverstone Ventures (90035),Sofia Conti,IT,FAM,3950389779.4127135,False,existing
+ACME-EU-90036,Luminara Equity (90036),Robert de Jong,IT,PIAO,4786061634.38532,False,existing
+ACME-EU-90037,Rhone Global Partners (90037),Sarah Müller,NL,FAM,1522112234.5625777,False,existing
+ACME-EU-90038,Nexus Capital EU (90038),Marco Moretti,LU,PIAO,3869709685.7657886,True,existing
+ACME-EU-90039,Marathon Growth (90039),Luca Bianchi,IT,FAM,3615923362.627965,False,existing
+ACME-EU-90040,Vanguard Legacy (90040),Julia Weber,FR,FAM,2712246324.8709464,False,existing
+ACME-EU-90041,Aragon Strategic (90041),Hans Schmidt,ES,PIAO,1136188983.145825,False,existing
+ACME-EU-90042,Solaris Institutional (90042),Erik Janssen,CH,PIAO,3784345312.7159534,False,existing
+ACME-EU-90043,Vertex Portfolio (90043),Luca Bianchi,NL,PIAO,1909158696.1079926,False,existing
+ACME-EU-90044,Luminara Equity (90044),Klaus Fischer,BE,PIAO,4475610174.021611,True,existing
+ACME-EU-90045,Pioneer Equities (90045),Marie Lefebvre,BE,PIAO,3574209819.1985784,False,existing
+ACME-EU-90046,Rhone Global Partners (90046),Ana Garcia,DE,FAM,4077573630.343054,False,existing
+ACME-EU-90047,Crestview Asset (90047),Julia Weber,ES,PIAO,3108132772.293431,False,existing
+ACME-EU-90048,Solaris Institutional (90048),Hans Schmidt,NL,PIAO,1442954163.4001274,False,existing
+ACME-EU-90049,Azure Blue Fund (90049),Isabelle Fournier,IT,FAM,2516703222.977571,False,existing
+ACME-EU-90050,Luminara Equity (90050),Robert de Jong,NL,PIAO,1207599988.6830568,False,existing
+ACME-EU-90051,Northwind Wealth (90051),Marie Lefebvre,NL,PIAO,3708786296.8001,False,new
+ACME-EU-90052,Granite Ventures (90052),Luca Bianchi,IT,PIAO,3683410185.9634,False,new
+ACME-EU-90053,Harbor Wealth (90053),Hans Schmidt,ES,PIAO,152866908.3126,False,new
+ACME-EU-90054,Vega Holdings (90054),Isabelle Fournier,IT,PIAO,2807980334.4413,False,new
+ACME-EU-90055,Cobalt Capital (90055),Robert de Jong,IT,FAM,2947971356.644,False,new
+ACME-EU-90056,Aurora Partners (90056),Sofia Rossi,FR,FAM,1703891580.5239,False,new
+ACME-EU-90057,Keystone Holdings (90057),Jan Visser,IT,FAM,514642541.4932,False,new
+ACME-EU-90058,Lyra Equity (90058),Elena Novak,NL,FAM,4238081854.2719,False,new
+ACME-EU-90059,Onyx Holdings (90059),Pierre Dubois,LU,FAM,2682995544.9077,False,new
+ACME-EU-90060,Pioneer Asset Mgmt (90060),Klaus Weber,NL,FAM,4147705702.608,False,new
+ACME-EU-90061,Cascade Wealth (90061),Anna Meyer,IT,PIAO,232938620.7437,False,new
+ACME-EU-90062,Atlas Ventures (90062),Marco Conti,CH,PIAO,4277167334.1917,False,new
+ACME-EU-90063,Beacon Asset Mgmt (90063),Lars Berg,ES,FAM,2269237870.6327,False,new
+ACME-EU-90064,Crimson Equity (90064),Chiara Romano,FR,FAM,1778932418.3367,False,new
+ACME-EU-90065,Delta Wealth (90065),Henrik Larsen,NL,PIAO,2672562825.6404,False,new
+ACME-EU-90066,Evergreen Wealth (90066),Julia Klein,FR,FAM,1899759387.0212,False,new
+ACME-EU-90067,Falcon Capital (90067),Paolo Greco,BE,PIAO,1148324167.5327,False,new
+ACME-EU-90068,Gateway Wealth (90068),Nina Bakker,BE,FAM,1341633416.3746,False,new
+ACME-EU-90069,Helios Holdings (90069),Felix Hoffmann,BE,PIAO,3278571571.8132,False,new
+ACME-EU-90070,Ironwood Wealth (90070),Camille Moreau,DE,PIAO,1327341311.8243,False,new
+ACME-EU-90071,Juniper Holdings (90071),Tomas Svensson,CH,FAM,4489523126.478,False,new
+ACME-EU-90072,Kestrel Partners (90072),Greta Fischer,BE,PIAO,4986639586.8338,False,new
+ACME-EU-90073,Loxley Ventures (90073),Sven Andersson,DE,PIAO,3779887659.0386,False,new
+ACME-EU-90074,Magnus Holdings (90074),Lucia Esposito,FR,PIAO,3961228504.3574,False,new
+ACME-EU-90075,Nimbus Investments (90075),Bram Jansen,NL,FAM,1910569955.3867,False,new

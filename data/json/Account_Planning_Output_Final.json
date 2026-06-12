@@ -1,0 +1,402 @@
+[
+    {
+        "account_id": "ACME-EU-90001",
+        "account_name": "Nordic Horizon Wealth (90001)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nordic Horizon Wealth (90001) is a key account in the PIAO segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** Attended 5 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 93.4%. High priority account demonstrating strong signals. Immediate cross-sell or upsell opportunity recommended.",
+        "conflict_flag": false,
+        "contact_person": "Marie Lefebvre",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCongratulate Marie Lefebvre on their recent strategic movements and high engagement.\n\n**2. Discovery (5-15 mins):**\n- How are you scaling your operations to support the new initiatives?\n- What are the current friction points in your workflow?\n\n**3. Pitch (15-25 mins):**\nPresent IQ-EQ\u0027s premium tier solutions tailored for PIAO. Highlight automation and seamless integration.\n\n**4. Objection Handling:**\n*If budget is raised:* Emphasize the long-term ROI and risk mitigation.\n\n**5. Next Steps:**\nLock in a technical deep-dive or executive alignment meeting."
+    },
+    {
+        "account_id": "ACME-EU-90002",
+        "account_name": "Silverstone Ventures (90002)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Silverstone Ventures (90002) is a key account in the Private Wealth segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** Attended 6 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 93.4%. High priority account demonstrating strong signals. Immediate cross-sell or upsell opportunity recommended.",
+        "conflict_flag": false,
+        "contact_person": "Luca Bianchi",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCongratulate Luca Bianchi on their recent strategic movements and high engagement.\n\n**2. Discovery (5-15 mins):**\n- How are you scaling your operations to support the new initiatives?\n- What are the current friction points in your workflow?\n\n**3. Pitch (15-25 mins):**\nPresent IQ-EQ\u0027s premium tier solutions tailored for Private Wealth. Highlight automation and seamless integration.\n\n**4. Objection Handling:**\n*If budget is raised:* Emphasize the long-term ROI and risk mitigation.\n\n**5. Next Steps:**\nLock in a technical deep-dive or executive alignment meeting."
+    },
+    {
+        "account_id": "ACME-EU-90003",
+        "account_name": "Summit Trust (90003)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Summit Trust (90003) is a key account in the Institutional segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** Attended 3 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 12.2%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Robert de Jong",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Institutional sector in NL.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90004",
+        "account_name": "Vanguard Legacy (90004)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vanguard Legacy (90004) is a key account in the PIAO segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marco Moretti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in LU.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90005",
+        "account_name": "Pioneer Equities (90005)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Pioneer Equities (90005) is a key account in the Corporate segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Luca Bianchi",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Luca Bianchi to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90006",
+        "account_name": "Summit Trust (90006)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Summit Trust (90006) is a key account in the Private Wealth segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Sofia Conti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Sofia Conti to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90007",
+        "account_name": "Rhone Global Partners (90007)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Rhone Global Partners (90007) is a key account in the Institutional segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Klaus Fischer",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Klaus Fischer to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90008",
+        "account_name": "Crestview Asset (90008)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Crestview Asset (90008) is a key account in the PIAO segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Ana Garcia",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Ana Garcia to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90009",
+        "account_name": "Silverstone Ventures (90009)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Silverstone Ventures (90009) is a key account in the Corporate segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Hans Schmidt",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Hans Schmidt to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90010",
+        "account_name": "Luminara Equity (90010)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Luminara Equity (90010) is a key account in the Private Wealth segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 53.2%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Isabelle Fournier",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in LU.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90011",
+        "account_name": "Azure Blue Fund (90011)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Azure Blue Fund (90011) is a key account in the Institutional segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Erik Janssen",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Erik Janssen to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90012",
+        "account_name": "Marathon Growth (90012)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Marathon Growth (90012) is a key account in the PIAO segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marco Moretti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in FR.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90013",
+        "account_name": "Alpine Peak Capital (90013)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Alpine Peak Capital (90013) is a key account in the Corporate segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 53.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Isabelle Fournier",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in DE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90014",
+        "account_name": "Obsidian Capital (90014)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Obsidian Capital (90014) is a key account in the Private Wealth segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** Attended 6 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 92.5%. High priority account demonstrating strong signals. Immediate cross-sell or upsell opportunity recommended.",
+        "conflict_flag": false,
+        "contact_person": "Marco Moretti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCongratulate Marco Moretti on their recent strategic movements and high engagement.\n\n**2. Discovery (5-15 mins):**\n- How are you scaling your operations to support the new initiatives?\n- What are the current friction points in your workflow?\n\n**3. Pitch (15-25 mins):**\nPresent IQ-EQ\u0027s premium tier solutions tailored for Private Wealth. Highlight automation and seamless integration.\n\n**4. Objection Handling:**\n*If budget is raised:* Emphasize the long-term ROI and risk mitigation.\n\n**5. Next Steps:**\nLock in a technical deep-dive or executive alignment meeting."
+    },
+    {
+        "account_id": "ACME-EU-90015",
+        "account_name": "Rhone Global Partners (90015)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Rhone Global Partners (90015) is a key account in the Institutional segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 9.3%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Robert de Jong",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Robert de Jong to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90016",
+        "account_name": "Marathon Growth (90016)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Marathon Growth (90016) is a key account in the PIAO segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 26.6%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marco Moretti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in LU.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90017",
+        "account_name": "Rhone Global Partners (90017)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Rhone Global Partners (90017) is a key account in the Corporate segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Erik Janssen",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in SE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90018",
+        "account_name": "Luminara Equity (90018)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Luminara Equity (90018) is a key account in the Private Wealth segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Isabelle Fournier",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in FR.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90019",
+        "account_name": "Nordic Horizon Wealth (90019)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nordic Horizon Wealth (90019) is a key account in the Institutional segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 26.6%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Marie Lefebvre",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Marie Lefebvre to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90020",
+        "account_name": "Nordic Horizon Wealth (90020)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nordic Horizon Wealth (90020) is a key account in the PIAO segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.3%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Paolo Romano",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in UK.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90021",
+        "account_name": "Vanguard Legacy (90021)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vanguard Legacy (90021) is a key account in the Corporate segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 9.3%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Jean-Pierre Dubois",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in NL.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90022",
+        "account_name": "Ironclad Holdings (90022)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Ironclad Holdings (90022) is a key account in the Private Wealth segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 7.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Luca Bianchi",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Luca Bianchi to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90023",
+        "account_name": "Obsidian Capital (90023)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Obsidian Capital (90023) is a key account in the Institutional segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** Attended 3 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 56.1%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Sarah Müller",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Institutional sector in SE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90024",
+        "account_name": "Silverstone Ventures (90024)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Silverstone Ventures (90024) is a key account in the PIAO segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 27.7%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Sarah Müller",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in FR.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90025",
+        "account_name": "Solaris Institutional (90025)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Solaris Institutional (90025) is a key account in the Corporate segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 12.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Klaus Fischer",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Klaus Fischer to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90026",
+        "account_name": "Vanguard Legacy (90026)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vanguard Legacy (90026) is a key account in the Private Wealth segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** Attended 6 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 93.0%. High priority account demonstrating strong signals. Immediate cross-sell or upsell opportunity recommended.",
+        "conflict_flag": false,
+        "contact_person": "Erik Janssen",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCongratulate Erik Janssen on their recent strategic movements and high engagement.\n\n**2. Discovery (5-15 mins):**\n- How are you scaling your operations to support the new initiatives?\n- What are the current friction points in your workflow?\n\n**3. Pitch (15-25 mins):**\nPresent IQ-EQ\u0027s premium tier solutions tailored for Private Wealth. Highlight automation and seamless integration.\n\n**4. Objection Handling:**\n*If budget is raised:* Emphasize the long-term ROI and risk mitigation.\n\n**5. Next Steps:**\nLock in a technical deep-dive or executive alignment meeting."
+    },
+    {
+        "account_id": "ACME-EU-90027",
+        "account_name": "Nexus Capital EU (90027)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nexus Capital EU (90027) is a key account in the Institutional segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** Attended 4 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 90.8%. High priority account demonstrating strong signals. Immediate cross-sell or upsell opportunity recommended.",
+        "conflict_flag": false,
+        "contact_person": "Sofia Conti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCongratulate Sofia Conti on their recent strategic movements and high engagement.\n\n**2. Discovery (5-15 mins):**\n- How are you scaling your operations to support the new initiatives?\n- What are the current friction points in your workflow?\n\n**3. Pitch (15-25 mins):**\nPresent IQ-EQ\u0027s premium tier solutions tailored for Institutional. Highlight automation and seamless integration.\n\n**4. Objection Handling:**\n*If budget is raised:* Emphasize the long-term ROI and risk mitigation.\n\n**5. Next Steps:**\nLock in a technical deep-dive or executive alignment meeting."
+    },
+    {
+        "account_id": "ACME-EU-90028",
+        "account_name": "Rhone Global Partners (90028)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Rhone Global Partners (90028) is a key account in the PIAO segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 27.0%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Ana Garcia",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Ana Garcia to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90029",
+        "account_name": "Vanguard Legacy (90029)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vanguard Legacy (90029) is a key account in the Corporate segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 53.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Klaus Fischer",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in SE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90030",
+        "account_name": "Nordic Horizon Wealth (90030)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nordic Horizon Wealth (90030) is a key account in the Private Wealth segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 26.6%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marie Lefebvre",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in FR.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90031",
+        "account_name": "Nexus Capital EU (90031)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nexus Capital EU (90031) is a key account in the Institutional segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** Attended 3 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 54.2%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Jean-Pierre Dubois",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Institutional sector in DE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90032",
+        "account_name": "Vertex Portfolio (90032)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vertex Portfolio (90032) is a key account in the PIAO segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 55.3%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marco Moretti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in UK.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90033",
+        "account_name": "Obsidian Capital (90033)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Obsidian Capital (90033) is a key account in the Corporate segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 12.2%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Jean-Pierre Dubois",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Jean-Pierre Dubois to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90034",
+        "account_name": "Aragon Strategic (90034)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Aragon Strategic (90034) is a key account in the Private Wealth segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Isabelle Fournier",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in LU.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90035",
+        "account_name": "Silverstone Ventures (90035)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Silverstone Ventures (90035) is a key account in the Institutional segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** Attended 6 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 92.5%. High priority account demonstrating strong signals. Immediate cross-sell or upsell opportunity recommended.",
+        "conflict_flag": false,
+        "contact_person": "Sofia Conti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCongratulate Sofia Conti on their recent strategic movements and high engagement.\n\n**2. Discovery (5-15 mins):**\n- How are you scaling your operations to support the new initiatives?\n- What are the current friction points in your workflow?\n\n**3. Pitch (15-25 mins):**\nPresent IQ-EQ\u0027s premium tier solutions tailored for Institutional. Highlight automation and seamless integration.\n\n**4. Objection Handling:**\n*If budget is raised:* Emphasize the long-term ROI and risk mitigation.\n\n**5. Next Steps:**\nLock in a technical deep-dive or executive alignment meeting."
+    },
+    {
+        "account_id": "ACME-EU-90036",
+        "account_name": "Luminara Equity (90036)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Luminara Equity (90036) is a key account in the PIAO segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Robert de Jong",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in FR.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90037",
+        "account_name": "Rhone Global Partners (90037)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Rhone Global Partners (90037) is a key account in the Corporate segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 27.0%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Sarah Müller",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Sarah Müller to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90038",
+        "account_name": "Nexus Capital EU (90038)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Nexus Capital EU (90038) is a key account in the Private Wealth segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 54.6%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marco Moretti",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in UK.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90039",
+        "account_name": "Marathon Growth (90039)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Marathon Growth (90039) is a key account in the Institutional segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** Attended 3 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Luca Bianchi",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Institutional sector in NL.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90040",
+        "account_name": "Vanguard Legacy (90040)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vanguard Legacy (90040) is a key account in the PIAO segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Julia Weber",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in LU.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90041",
+        "account_name": "Aragon Strategic (90041)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Aragon Strategic (90041) is a key account in the Corporate segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 53.2%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Hans Schmidt",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in SE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90042",
+        "account_name": "Solaris Institutional (90042)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Solaris Institutional (90042) is a key account in the Private Wealth segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 26.6%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Erik Janssen",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in FR.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90043",
+        "account_name": "Vertex Portfolio (90043)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Vertex Portfolio (90043) is a key account in the Institutional segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** Attended 3 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 27.0%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Luca Bianchi",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Institutional sector in DE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90044",
+        "account_name": "Luminara Equity (90044)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Luminara Equity (90044) is a key account in the PIAO segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 54.6%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Klaus Fischer",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the PIAO sector in UK.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90045",
+        "account_name": "Pioneer Equities (90045)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Pioneer Equities (90045) is a key account in the Corporate segment based in NL.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 52.9%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Marie Lefebvre",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in NL.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90046",
+        "account_name": "Rhone Global Partners (90046)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Rhone Global Partners (90046) is a key account in the Private Wealth segment based in LU.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 46.8%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Ana Garcia",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in LU.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90047",
+        "account_name": "Crestview Asset (90047)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Crestview Asset (90047) is a key account in the Institutional segment based in SE.\n\n**Recent Signals:**\n- **Conferences:** Attended 3 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 57.5%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Julia Weber",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Institutional sector in SE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90048",
+        "account_name": "Solaris Institutional (90048)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Solaris Institutional (90048) is a key account in the PIAO segment based in FR.\n\n**Recent Signals:**\n- **Conferences:** No recent Tier-1 conference attendance.\n\n**Agent Rationale:** Propensity score is 26.6%. Low priority. Weak current intent. Focus on relationship maintenance.",
+        "conflict_flag": false,
+        "contact_person": "Hans Schmidt",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nCheck in with Hans Schmidt to maintain the relationship.\n\n**2. Discovery (5-15 mins):**\n- Any significant changes in the team or strategic direction?\n\n**3. Pitch (15-25 mins):**\nProvide a quick update on IQ-EQ\u0027s latest general capabilities. Avoid hard selling.\n\n**4. Next Steps:**\nSchedule the next quarterly check-in."
+    },
+    {
+        "account_id": "ACME-EU-90049",
+        "account_name": "Azure Blue Fund (90049)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Azure Blue Fund (90049) is a key account in the Corporate segment based in DE.\n\n**Recent Signals:**\n- **Conferences:** Attended 1 Tier-1 conferences recently.\n- **Launch Indicator:** Detected new fund or strategic initiative.\n\n**Agent Rationale:** Propensity score is 72.3%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Isabelle Fournier",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Corporate sector in DE.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    },
+    {
+        "account_id": "ACME-EU-90050",
+        "account_name": "Luminara Equity (90050)",
+        "brief_markdown": "### Strategic Brief\n**Account Overview:** Luminara Equity (90050) is a key account in the Private Wealth segment based in UK.\n\n**Recent Signals:**\n- **Conferences:** Attended 2 Tier-1 conferences recently.\n\n**Agent Rationale:** Propensity score is 57.5%. Moderate priority. Mixed signals indicate a need for continued nurturing before a hard pitch.",
+        "conflict_flag": false,
+        "contact_person": "Robert de Jong",
+        "call_plan_markdown": "### Tactical Call Plan\n**1. Hook (0-5 mins):**\nReference a recent industry trend relevant to the Private Wealth sector in UK.\n\n**2. Discovery (5-15 mins):**\n- What are your key priorities for the upcoming quarters?\n- Are you exploring any new technological enablers?\n\n**3. Pitch (15-25 mins):**\nIntroduce targeted product updates that align with their stated priorities. Keep it informative.\n\n**4. Objection Handling:**\n*If timing is off:* Offer to share a relevant case study and follow up next quarter.\n\n**5. Next Steps:**\nSend targeted product brief and schedule a follow-up."
+    }
+]

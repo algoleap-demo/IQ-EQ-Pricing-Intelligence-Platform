@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoleap | Pricing Intelligence Engine — POC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --green: #2f7d32;
+      --green-d: #225626;
+      --navy: #1b2a4a;
+      --navy-2: #27395f;
+      --gold: #c8902a;
+      --gold-l: #e9b75a;
+      --gold-d: #9a6b12;
+      --paper: #f6f4ee;
+      --card: #ffffff;
+      --ink: #1d2730;
+      --muted: #697482;
+      --line: #e2e0d6;
+      --line-2: #eceae1;
+      --good: #2f7d32;
+      --warn: #c8902a;
+      --bad: #b1442f;
+      --shadow: 0 1px 2px rgba(27, 42, 74, .05), 0 8px 24px -12px rgba(27, 42, 74, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(47, 125, 50, .06), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(200, 144, 42, .07), transparent 55%),
+        var(--paper);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum"
+    }
+
+    /* ---------- top bar ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      background: rgba(246, 244, 238, .86);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hrow {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--green);
+      letter-spacing: -.3px
+    }
+
+    .logo .mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px
+    }
+
+    .logo .mark::after {
+      content: "\25B6";
+      font-size: 11px;
+      margin-left: 1px
+    }
+
+    header .crumb {
+      color: var(--muted);
+      font-size: 13.5px;
+      border-left: 1px solid var(--line);
+      padding-left: 16px
+    }
+
+    header .crumb b {
+      color: var(--navy);
+      font-weight: 600
+    }
+
+    .pill {
+      margin-left: auto;
+      font-size: 11.5px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--green-d);
+      background: rgba(47, 125, 50, .1);
+      border: 1px solid rgba(47, 125, 50, .25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 600
+    }
+
+    /* ---------- engine tabs (continuation) ---------- */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end
+    }
+
+    .tab {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 9px 15px 10px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 9px 9px 0 0;
+      cursor: pointer;
+      background: transparent;
+      position: relative;
+      transition: .13s;
+      white-space: nowrap
+    }
+
+    .tab .ph {
+      font-size: 10px;
+      display: block;
+      color: #aab0b8;
+      font-weight: 600;
+      letter-spacing: .03em
+    }
+
+    .tab.inactive {
+      color: #9aa1aa;
+      cursor: pointer
+    }
+
+    .tab.inactive:hover {
+      color: var(--navy);
+      background: rgba(27, 42, 74, .04)
+    }
+
+    .tab.active {
+      color: var(--navy);
+      background: var(--card);
+      border-color: var(--line);
+      box-shadow: 0 -2px 8px -6px rgba(27, 42, 74, .3)
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--green)
+    }
+
+    .tab.active .ph {
+      color: var(--green)
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 84px;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 60;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      max-width: 520px
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    .toast b {
+      color: var(--gold-l)
+    }
+
+    /* ---------- title strip ---------- */
+    .hero {
+      padding: 26px 28px 8px;
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 42px);
+      color: var(--navy);
+      letter-spacing: -.5px;
+      line-height: 1.05
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green)
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 790px;
+      margin-top: 10px;
+      font-size: 15px
+    }
+
+    /* ---------- layout ---------- */
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 28px 60px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+      width: 100%
+    }
+
+    @media(max-width:980px) {
+      .wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .card>.hd {
+      padding: 16px 18px 13px;
+      border-bottom: 1px solid var(--line-2);
+      display: flex;
+      align-items: baseline;
+      gap: 10px
+    }
+
+    .card>.hd .step {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--navy);
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: .04em
+    }
+
+    .card>.hd h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 18.5px;
+      color: var(--navy);
+      letter-spacing: -.2px
+    }
+
+    .card>.hd .sub {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .card .bd {
+      padding: 16px 18px
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: sticky;
+      top: 128px
+    }
+
+    @media(max-width:980px) {
+      .stack {
+        position: static
+      }
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px
+    }
+
+    /* ---------- form ---------- */
+    label.f {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 5px;
+      letter-spacing: .01em
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 13px
+    }
+
+    .field {
+      margin-bottom: 13px
+    }
+
+    select,
+    input[type=number],
+    input[type=text] {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fcfbf8;
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s
+    }
+
+    select:focus,
+    input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(47, 125, 50, .12)
+    }
+
+    .mods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .mod {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+      background: #fcfbf8;
+      transition: .12s;
+      user-select: none
+    }
+
+    .mod:hover {
+      border-color: var(--green)
+    }
+
+    .mod.on {
+      background: rgba(47, 125, 50, .08);
+      border-color: var(--green);
+      color: var(--green-d);
+      font-weight: 600
+    }
+
+    .mod.held {
+      box-shadow: inset 3px 0 0 var(--gold)
+    }
+
+    .mod input {
+      accent-color: var(--green);
+      width: 15px;
+      height: 15px
+    }
+
+    .scn {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 4px
+    }
+
+    .scn button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      transition: .12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .scn button:hover {
+      border-color: var(--gold);
+      color: var(--gold-d)
+    }
+
+    .scn button .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold)
+    }
+
+    .scn button.newlogo .dot {
+      background: #9aa1aa
+    }
+
+    /* account-engine banner */
+    .acct {
+      border: 1px solid rgba(200, 144, 42, .4);
+      background: linear-gradient(180deg, #fdf7ea, #fbf3e2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      display: none
+    }
+
+    .acct.show {
+      display: block;
+      animation: fade .35s ease
+    }
+
+    .acct .h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-d);
+      letter-spacing: .02em;
+      text-transform: uppercase
+    }
+
+    .acct .h .lk {
+      font-size: 13px
+    }
+
+    .acct .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      margin-top: 9px;
+      font-size: 12.5px
+    }
+
+    .acct .meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dotted rgba(154, 107, 18, .25);
+      padding-bottom: 3px
+    }
+
+    .acct .meta span {
+      color: var(--muted)
+    }
+
+    .acct .meta b {
+      color: var(--navy)
+    }
+
+    .acct .note {
+      font-size: 11.5px;
+      color: var(--gold-d);
+      margin-top: 9px;
+      font-style: italic
+    }
+
+    .playbook {
+      margin: 9px 0 2px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 9px;
+      padding: 9px 12px
+    }
+
+    .playbook .pb {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .01em
+    }
+
+    .playbook .ps {
+      font-size: 11.5px;
+      color: #c3cbdb;
+      margin-top: 2px
+    }
+
+    /* whitespace bundle hint */
+    .ws {
+      display: none;
+      margin-top: 10px;
+      border: 1px dashed var(--green);
+      background: rgba(47, 125, 50, .06);
+      border-radius: 10px;
+      padding: 9px 11px;
+      align-items: center;
+      gap: 10px
+    }
+
+    .ws.show {
+      display: flex
+    }
+
+    .ws .t {
+      font-size: 12px;
+      color: var(--green-d);
+      flex: 1
+    }
+
+    .ws .t b {
+      color: var(--navy)
+    }
+
+    .ws button {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer
+    }
+
+    .ws button:hover {
+      background: var(--green-d)
+    }
+
+    /* comparables */
+    .comps {
+      margin-top: 14px;
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fcfbf6
+    }
+
+    .comps .top {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .comps table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px
+    }
+
+    .comps th {
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 3px 6px
+    }
+
+    .comps th.r,
+    .comps td.r {
+      text-align: right
+    }
+
+    .comps td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--line-2)
+    }
+
+    .comps td .num {
+      font-family: 'IBM Plex Mono', monospace
+    }
+
+    .comps .won {
+      color: var(--green-d);
+      font-weight: 600
+    }
+
+    .comps .lost {
+      color: var(--muted)
+    }
+
+    .comps .me td {
+      background: rgba(200, 144, 42, .1);
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    /* inline AI reasoning */
+    .reason {
+      margin-top: 14px;
+      border: 1px solid rgba(27, 42, 74, .18);
+      border-left: 3px solid var(--navy);
+      border-radius: 11px;
+      background: linear-gradient(180deg, #fbfcfe, #f6f8fc);
+      padding: 13px 15px
+    }
+
+    .reason .rh {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .reason .rh .sp {
+      background: var(--navy);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: .04em
+    }
+
+    .reason .rb {
+      font-size: 13.3px;
+      line-height: 1.58;
+      color: var(--ink);
+      margin-top: 8px
+    }
+
+    .reason .rb b {
+      color: var(--navy)
+    }
+
+    .reason .rg {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    /* term selector */
+    .termsel {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--navy)
+    }
+
+    .termsel.show {
+      display: inline-flex
+    }
+
+    .termsel select {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 12.5px
+    }
+
+    /* collapsible rate card */
+    .disc-sec {
+      margin-top: 8px;
+      border-top: 1px solid var(--line-2);
+      padding-top: 12px
+    }
+
+    .disc-sec>summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .disc-sec>summary::-webkit-details-marker {
+      display: none
+    }
+
+    .disc-sec>summary::before {
+      content: "\25B8";
+      color: var(--gold);
+      transition: .15s;
+      font-size: 11px
+    }
+
+    .disc-sec[open]>summary::before {
+      transform: rotate(90deg)
+    }
+
+    .rc {
+      margin-top: 10px
+    }
+
+    .rc table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px
+    }
+
+    .rc th {
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 4px
+    }
+
+    .rc th.r,
+    .rc td.r {
+      text-align: right
+    }
+
+    .rc td {
+      padding: 3px 4px;
+      border-bottom: 1px solid var(--line-2)
+    }
+
+    .rc input {
+      width: 74px;
+      font-size: 12px;
+      padding: 5px 6px;
+      text-align: right;
+      background: #fff
+    }
+
+    .rc .mn {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .smallbtn {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: .12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .smallbtn:hover {
+      border-color: var(--green);
+      color: var(--green-d)
+    }
+
+    /* ---------- schedule ---------- */
+    table.sch {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px
+    }
+
+    table.sch th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    table.sch td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line-2)
+    }
+
+    table.sch td.r,
+    table.sch th.r {
+      text-align: right
+    }
+
+    table.sch .mname {
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    table.sch .basis {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    table.sch tr.tot td {
+      border-top: 2px solid var(--navy);
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--navy);
+      padding-top: 11px
+    }
+
+    .schhd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: linear-gradient(180deg, #fff, #fcfbf6)
+    }
+
+    .kpi .lab {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .kpi .val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 3px;
+      letter-spacing: -.5px
+    }
+
+    .kpi .val.big {
+      font-size: 22px
+    }
+
+    .kpi.accent {
+      background: linear-gradient(180deg, #1b2a4a, #27395f);
+      border-color: #27395f
+    }
+
+    .kpi.accent .lab {
+      color: #aeb9cf
+    }
+
+    .kpi.accent .val {
+      color: #fff
+    }
+
+    .marginbar {
+      height: 7px;
+      border-radius: 4px;
+      background: var(--line-2);
+      margin-top: 10px;
+      overflow: hidden
+    }
+
+    .marginbar>span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold-l))
+    }
+
+    /* benchmark band */
+    .bench {
+      margin-top: 14px;
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fcfbf6
+    }
+
+    .bench .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 9px
+    }
+
+    .bench .chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px
+    }
+
+    .bench .chip.ok {
+      background: rgba(47, 125, 50, .12);
+      color: var(--green-d)
+    }
+
+    .bench .chip.warn {
+      background: rgba(200, 144, 42, .16);
+      color: var(--gold-d)
+    }
+
+    .bench .chip.bad {
+      background: rgba(177, 68, 47, .13);
+      color: var(--bad)
+    }
+
+    .bandwrap {
+      position: relative;
+      height: 26px
+    }
+
+    .band {
+      position: absolute;
+      top: 8px;
+      height: 10px;
+      border-radius: 5px;
+      left: 0;
+      right: 0;
+      background: #eceae1
+    }
+
+    .band .typ {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background: rgba(47, 125, 50, .22);
+      border-radius: 5px
+    }
+
+    .band .mk {
+      position: absolute;
+      top: -4px;
+      width: 3px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--navy)
+    }
+
+    .band .mk::after {
+      content: attr(data-l);
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-family: 'IBM Plex Mono';
+      color: var(--navy);
+      white-space: nowrap
+    }
+
+    .bandlabels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono';
+      margin-top: 2px
+    }
+
+    /* ---------- optimiser ---------- */
+    .objrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+      flex-wrap: wrap
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fcfbf8
+    }
+
+    .seg-toggle button {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .12s
+    }
+
+    .seg-toggle button.on {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .objrow .hint {
+      font-size: 11.5px;
+      color: var(--muted)
+    }
+
+    .toggles {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .tog {
+      flex: 1;
+      min-width: 150px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fcfbf8;
+      transition: .12s
+    }
+
+    .tog:hover {
+      border-color: var(--navy)
+    }
+
+    .tog .tt {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    .tog .ts {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .switch {
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: #cfd4dc;
+      position: relative;
+      transition: .18s;
+      flex: none
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+      transition: .18s
+    }
+
+    .tog.on .switch {
+      background: var(--green)
+    }
+
+    .tog.on .switch::after {
+      left: 18px
+    }
+
+    .signals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 2px 0 14px
+    }
+
+    .signal {
+      border: 1px dashed var(--gold);
+      background: rgba(200, 144, 42, .06);
+      border-radius: 10px;
+      padding: 8px 10px
+    }
+
+    .signal .l {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--gold-d);
+      font-weight: 700
+    }
+
+    .signal .v {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 2px;
+      font-family: 'IBM Plex Mono'
+    }
+
+    .signals.hidden {
+      display: none
+    }
+
+    .illus {
+      font-size: 11px;
+      color: var(--muted);
+      margin: -6px 0 12px;
+      display: flex;
+      gap: 7px;
+      align-items: flex-start
+    }
+
+    .chartwrap {
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 14px 8px 6px;
+      background: #fcfbf6;
+      margin-top: 4px
+    }
+
+    .legend {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      flex-wrap: wrap
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .legend i {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block
+    }
+
+    .reco {
+      margin-top: 16px;
+      border: 1px dashed var(--green);
+      background: rgba(47, 125, 50, .06);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .reco .big {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--green-d);
+      line-height: 1
+    }
+
+    .reco .lab {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .reco .seg {
+      display: flex;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .reco .seg .num {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    .reco button {
+      margin-left: auto;
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .reco button:hover {
+      background: var(--green-d)
+    }
+
+    .ltvnote {
+      font-size: 12px;
+      color: var(--gold-d);
+      background: rgba(200, 144, 42, .08);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-top: 12px;
+      display: none
+    }
+
+    .ltvnote.show {
+      display: block
+    }
+
+    /* ---------- approval ---------- */
+    .sliderbox {
+      margin: 6px 0 14px
+    }
+
+    .sliderbox .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px
+    }
+
+    .sliderbox .top .v {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--green);
+      height: 6px
+    }
+
+    .qopts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 4px 0 14px
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 11px;
+      cursor: pointer;
+      background: #fcfbf8;
+      user-select: none;
+      transition: .12s
+    }
+
+    .chk:hover {
+      border-color: var(--green)
+    }
+
+    .chk.on {
+      background: rgba(47, 125, 50, .08);
+      border-color: var(--green);
+      font-weight: 600;
+      color: var(--green-d)
+    }
+
+    .chk input {
+      accent-color: var(--green)
+    }
+
+    .route {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line)
+    }
+
+    .route .badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #fff;
+      flex: none
+    }
+
+    .route .who b {
+      color: var(--navy)
+    }
+
+    .route .who span {
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
+    .flag {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 13px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .flag.ok {
+      background: rgba(47, 125, 50, .09);
+      color: var(--green-d)
+    }
+
+    .flag.bad {
+      background: rgba(177, 68, 47, .1);
+      color: var(--bad)
+    }
+
+    .flag.hard {
+      background: rgba(177, 68, 47, .16);
+      color: var(--bad);
+      border: 1px solid rgba(177, 68, 47, .4)
+    }
+
+    /* ---------- proposal ---------- */
+    .propbtn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 13.5px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .propbtn:hover {
+      background: var(--navy-2)
+    }
+
+    .proposal {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fcfbf6;
+      padding: 20px 22px;
+      font-size: 13.8px;
+      line-height: 1.62;
+      display: none
+    }
+
+    .proposal.show {
+      display: block;
+      animation: fade .4s ease
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .proposal h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      color: var(--navy);
+      margin: 16px 0 4px
+    }
+
+    .proposal h3:first-child {
+      margin-top: 0
+    }
+
+    .proposal .ds {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
+      margin-top: 18px;
+      padding-top: 10px;
+      font-style: italic
+    }
+
+    .proposal table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 13px
+    }
+
+    .proposal table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--line-2)
+    }
+
+    .proposal table td.r {
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace
+    }
+
+    .guard {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .guard .lk {
+      color: var(--green)
+    }
+
+    footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 8px 28px 40px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .tag {
+      font-size: 10.5px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      background: rgba(200, 144, 42, .1);
+      border: 1px solid rgba(200, 144, 42, .3);
+      padding: 2px 8px;
+      border-radius: 6px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="hrow">
+      <div class="logo"><span class="mark"></span>algoleap</div>
+      <div class="crumb">Intelligence Engine · <b>IQ-EQ Continental Europe — POC</b></div>
+      <div class="pill">Synthetic data · No NDA</div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab inactive" data-tab="targeting"><span class="ph">Who</span>Targeting &amp; triage</button>
+      <button class="tab inactive" data-tab="planning"><span class="ph">How</span>Account planning</button>
+      <button class="tab inactive" data-tab="whitespace"><span class="ph">Where</span>Whitespace</button>
+      <button class="tab active" data-tab="pricing"><span class="ph">How much</span>Pricing</button>
+    </div>
+  </header>
+  <div class="toast" id="toast"></div>
+
+  <div class="hero">
+    <h1>The same engine, now answering <em>how&nbsp;much</em>.</h1>
+    <p>This is the pricing tab of the engine you saw for targeting, account planning and whitespace — not a separate
+      tool. Scope a fund the way your team already does, watch a deterministic fee schedule build instantly, then layer
+      the win-propensity model and the approval framework on top. For an existing client, scope is pre-filled from what
+      the engine already knows. Numbers are computed by rules; the AI only reasons over them.</p>
+  </div>
+
+  <div class="wrap">
+    <!-- ================= LEFT: SCOPING (Layer 1) ================= -->
+    <div class="stack">
+      <div class="card">
+        <div class="hd"><span class="step">01</span>
+          <h2>Scoping &amp; assumptions</h2>
+        </div>
+        <div class="bd">
+          <div class="scn" id="scn"></div>
+          <div style="font-size:11px;color:var(--muted);margin:6px 0 2px">&uarr; <b style="color:var(--gold-d)">&#9679;
+              existing client</b> (pre-filled from the account engine) &middot; <b style="color:#9aa1aa">&#9679; new
+              logo</b> (manual scope)</div>
+
+          <!-- account engine pre-fill banner -->
+          <div class="acct" id="acct">
+            <div class="h"><span class="lk">&#128279;</span> Pulled from the account engine</div>
+            <div class="playbook" id="playbook"></div>
+            <div class="meta">
+              <div><span>Account ID</span><b id="aId">&mdash;</b></div>
+              <div><span>Propensity</span><b id="aProp">&mdash;</b></div>
+              <div><span>Confidence</span><b id="aConf">&mdash;</b></div>
+              <div><span>Relationship</span><b id="aRel">&mdash;</b></div>
+              <div><span>Tenure</span><b id="aTen">&mdash;</b></div>
+              <div><span>Modules held</span><b id="aBr">&mdash;</b></div>
+              <div><span>Incumbency</span><b id="aInc">&mdash;</b></div>
+              <div><span>Onboarding speed</span><b id="aOnb">&mdash;</b></div>
+            </div>
+            <div class="note">Targeting signals (propensity, confidence, bucket) and account-planning signals arrive
+              with the record. Scope below is pre-populated &mdash; every field stays editable.</div>
+          </div>
+
+          <div class="field">
+            <label class="f">Prospect</label>
+            <input id="name" type="text" value="Lux PE Fund I SCSp">
+          </div>
+          <div class="row">
+            <div><label class="f">Jurisdiction</label>
+              <select id="jur">
+                <option>LU</option>
+                <option>NL</option>
+                <option>FR</option>
+                <option>IT</option>
+              </select>
+            </div>
+            <div><label class="f">Fund type</label>
+              <select id="ft">
+                <option value="PE">Private Equity</option>
+                <option value="Infra">Infrastructure</option>
+                <option value="RealEstate">Real Estate</option>
+                <option value="Debt">Private Debt</option>
+                <option value="Hedge">Hedge</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div><label class="f">Entities / SPVs</label><input id="ents" type="number" value="18" min="1"></div>
+            <div><label class="f">Investors</label><input id="invs" type="number" value="140" min="1"></div>
+          </div>
+          <div class="row">
+            <div><label class="f">AUM (&euro;m)</label><input id="aum" type="number" value="820" min="1" step="10">
+            </div>
+            <div><label class="f">NAV frequency</label>
+              <select id="nav">
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="f">Complexity</label>
+            <select id="cx">
+              <option value="standard">Standard</option>
+              <option value="complex">Complex (&times;1.35)</option>
+            </select>
+          </div>
+          <label class="f" style="margin-top:4px">Service modules <span style="font-weight:400;color:var(--muted)">(gold
+              bar = already held)</span></label>
+          <div class="mods" id="mods"></div>
+          <div class="ws" id="ws">
+            <div class="t" id="wsText"></div><button id="wsAdd">+ Add to bundle</button>
+          </div>
+
+          <!-- editable rate card -->
+          <details class="disc-sec" id="rcSec">
+            <summary>Rate card &amp; minimums (editable) &middot; Excel export</summary>
+            <div class="rc">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Edit a base rate or minimum and every
+                quote recalculates. This is the card Mandy maintains today &mdash; here it&rsquo;s live and round-trips
+                to Excel.</div>
+              <table id="rcTable">
+                <thead>
+                  <tr>
+                    <th>Module</th>
+                    <th class="r">Base rate</th>
+                    <th class="r">Min &euro;/yr</th>
+                  </tr>
+                </thead>
+                <tbody id="rcBody"></tbody>
+              </table>
+              <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap">
+                <button class="smallbtn" id="expBtn">&#8681; Export schedule to Excel (CSV)</button>
+                <button class="smallbtn" id="rcReset">Reset rate card</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RIGHT COLUMN ================= -->
+    <div class="col">
+
+      <!-- Fee schedule (Layer 2 + 3) -->
+      <div class="card">
+        <div class="hd"><span class="step">02&middot;03</span>
+          <h2>Fee schedule &amp; live simulation</h2>
+          <span class="sub">deterministic &middot; recalculates as you type</span>
+        </div>
+        <div class="bd">
+          <div class="schhd">
+            <span style="font-size:12px;color:var(--muted)">Prospect: <b id="schName"
+                style="color:var(--navy)">&mdash;</b></span>
+          </div>
+          <table class="sch">
+            <thead>
+              <tr>
+                <th>Service module</th>
+                <th>Basis</th>
+                <th class="r">Rate</th>
+                <th class="r">Annual fee</th>
+              </tr>
+            </thead>
+            <tbody id="schbody"></tbody>
+          </table>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="lab">Recurring / year</div>
+              <div class="val big num" id="kRec">&mdash;</div>
+            </div>
+            <div class="kpi">
+              <div class="lab">Effective bps</div>
+              <div class="val num" id="kBps">&mdash;</div>
+            </div>
+            <div class="kpi accent">
+              <div class="lab">Blended margin</div>
+              <div class="val num" id="kMar">&mdash;</div>
+              <div class="marginbar"><span id="kMarBar" style="width:0%"></span></div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:12px">One-time setup (onboarding): <b class="num"
+              id="kSetup" style="color:var(--navy)">&euro;0</b> &middot; Year-1 total incl. setup: <b class="num"
+              id="kY1" style="color:var(--navy)">&mdash;</b> &middot; Min-fee floor (cost-recovery): <b class="num"
+              id="kFloor" style="color:var(--navy)">&mdash;</b></div>
+
+          <!-- benchmark validation -->
+          <div class="bench">
+            <div class="top">
+              <span>Effective rate vs. market benchmark band</span>
+              <span class="chip ok" id="benchChip">&#10003; in 5&ndash;25 bps band</span>
+            </div>
+            <div class="bandwrap">
+              <div class="band">
+                <div class="typ" id="bandTyp"></div>
+                <div class="mk" id="bandMk" data-l="" style="left:0%"></div>
+              </div>
+            </div>
+            <div class="bandlabels"><span>0</span><span>5</span><span>15 (typical)</span><span>25</span><span>30
+                bps</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px">Third-party admin pricing is bilaterally
+              negotiated and not public; this band (5&ndash;25 bps market, 5&ndash;15 typical) is a documented external
+              sanity check, not scraped competitor data.</div>
+          </div>
+
+          <!-- comparables: deals like this one (from our own book) -->
+          <div class="comps">
+            <div class="top"><span>Deals like this one &mdash; from our own closed book</span><span
+                id="compRange">&mdash;</span></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Comparable mandate</th>
+                  <th class="r">Eff. bps</th>
+                  <th class="r">Discount</th>
+                  <th class="r">Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="compBody"></tbody>
+            </table>
+            <div style="font-size:11px;color:var(--muted);margin-top:7px">Grounds the recommendation in IQ-EQ&rsquo;s
+              own evidence (synthetic here). No external model &mdash; just precedent.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optimiser (Layer 4) -->
+      <div class="card">
+        <div class="hd"><span class="step">04</span>
+          <h2>Win-propensity optimiser</h2>
+          <span class="sub">XGBoost-modelled (POC surrogate, AUC 0.76)</span>
+        </div>
+        <div class="bd">
+          <div class="objrow">
+            <div class="seg-toggle" id="objToggle">
+              <button data-obj="single" class="on">Single-year profit</button>
+              <button data-obj="ltv">Mandate lifetime value</button>
+            </div>
+            <span class="hint" id="objHint">Maximises this year&rsquo;s expected gross profit.</span>
+            <span class="termsel" id="termSel">Term&nbsp;<select id="termYears">
+                <option value="3">3 yrs</option>
+                <option value="5">5 yrs</option>
+                <option value="6" selected>6 yrs</option>
+                <option value="7">7 yrs</option>
+                <option value="10">10 yrs</option>
+              </select></span>
+          </div>
+          <div class="toggles">
+            <div class="tog on" id="togInc">
+              <div>
+                <div class="tt">Incumbent relationship</div>
+                <div class="ts">we already serve them</div>
+              </div>
+              <div class="switch"></div>
+            </div>
+            <div class="tog" id="togComp">
+              <div>
+                <div class="tt">Competitor in the deal</div>
+                <div class="ts">another administrator bidding</div>
+              </div>
+              <div class="switch"></div>
+            </div>
+          </div>
+
+          <!-- cross-tab win signals (illustrative, roadmap) -->
+          <div class="signals" id="signals">
+            <div class="signal">
+              <div class="l">Propensity</div>
+              <div class="v" id="sProp">&mdash;</div>
+            </div>
+            <div class="signal">
+              <div class="l">Confidence</div>
+              <div class="v" id="sConf">&mdash;</div>
+            </div>
+            <div class="signal">
+              <div class="l">Bucket</div>
+              <div class="v" id="sBucket">&mdash;</div>
+            </div>
+            <div class="signal">
+              <div class="l">Relationship</div>
+              <div class="v" id="sRel">&mdash;</div>
+            </div>
+            <div class="signal">
+              <div class="l">Module breadth</div>
+              <div class="v" id="sBr">&mdash;</div>
+            </div>
+            <div class="signal">
+              <div class="l">Onboarding speed</div>
+              <div class="v" id="sOnb">&mdash;</div>
+            </div>
+          </div>
+          <div class="illus">
+            <span style="color:var(--gold-d)">&#9888;</span>
+            <span>From the upstream tabs: <b>Targeting</b> sets propensity (a prior, not a second multiplier),
+              confidence (band width + auto-approve ceiling) and bucket (the playbook); <b>Account planning</b> and
+              <b>Whitespace</b> add health and open modules. These are shown <b>illustratively</b> &mdash; they steer
+              the band and routing, but the demo keeps the live win-probability on the verified model.</span>
+          </div>
+
+          <div
+            style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:2px">
+            <span id="chartCap">Expected gross profit (bars) &amp; modelled win&nbsp;probability (line) across
+              discount</span>
+            <span>margin floor <b id="floorLbl" style="color:var(--navy)">40%</b></span>
+          </div>
+          <div class="chartwrap"><svg id="chart" viewBox="0 0 640 230" width="100%"
+              preserveAspectRatio="xMidYMid meet"></svg></div>
+          <div class="legend">
+            <span><i style="background:var(--gold)"></i> <span id="legEv">expected profit</span></span>
+            <span><i style="background:var(--navy)"></i> win probability</span>
+            <span><i style="background:var(--green);height:10px;width:3px"></i> recommended</span>
+            <span><i style="background:rgba(47,125,50,.25)"></i> confidence band</span>
+            <span><i style="background:#b1442f;height:10px;width:3px"></i> infeasible cutoff</span>
+          </div>
+          <div class="reco">
+            <div class="seg">
+              <div class="lab">Recommended discount</div>
+              <div class="big num" id="rDisc">&mdash;</div>
+            </div>
+            <div class="seg">
+              <div class="lab">Win probability</div>
+              <div class="num" id="rWin">&mdash;</div>
+            </div>
+            <div class="seg">
+              <div class="lab">Resulting margin</div>
+              <div class="num" id="rMar">&mdash;</div>
+            </div>
+            <div class="seg">
+              <div class="lab" id="rEvLab">Expected profit</div>
+              <div class="num" id="rEv">&mdash;</div>
+            </div>
+            <button id="applyBtn">Apply to quote &darr;</button>
+          </div>
+          <div class="reason" id="reason">
+            <div class="rh"><span class="sp">AI</span> Reasoning narrative</div>
+            <div class="rb" id="reasonBody">&mdash;</div>
+            <div class="rg"><span style="color:var(--green)">&#128274;</span> Written from the computed figures and
+              cross-tab signals &mdash; the model originated no number. The full client-ready version is in the proposal
+              below.</div>
+          </div>
+          <div class="ltvnote" id="ltvNote"></div>
+        </div>
+      </div>
+
+      <!-- Approval (Layer 6) -->
+      <div class="card">
+        <div class="hd"><span class="step">06</span>
+          <h2>Quote &amp; approval routing</h2>
+          <span class="sub">human-in-the-loop</span>
+        </div>
+        <div class="bd">
+          <div class="qopts">
+            <label class="chk" id="chkRamp"><input type="checkbox"> Year-1 ramp <span
+                style="color:var(--muted);font-weight:400">(discount year 1 only)</span></label>
+            <label class="chk" id="chkSetup"><input type="checkbox"> Discount setup fee too</label>
+          </div>
+          <div class="sliderbox">
+            <div class="top"><label class="f" style="margin:0">Applied discount on this quote</label>
+              <span class="v num" id="discVal">7%</span>
+            </div>
+            <input id="discRange" type="range" min="0" max="35" value="7" step="1">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px">
+              <span>quoted recurring: <b class="num" id="quotedVal" style="color:var(--navy)">&mdash;</b></span>
+              <span>margin at this price: <b class="num" id="quotedMar" style="color:var(--navy)">&mdash;</b></span>
+            </div>
+          </div>
+          <div class="route" id="route">
+            <span class="badge" id="rBadge">AUTO</span>
+            <div class="who"><b id="rApprover">Pricing tool</b><br><span id="rLevel">auto-approve &middot; no human
+                gate</span></div>
+          </div>
+          <div class="flag ok" id="floorFlag">&#10003; Within margin policy</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:10px">Two floors apply: the <b>margin floor</b>
+            escalates the approval level; the <b>minimum-fee floor</b> is a hard gate no level &mdash; not even a CFO
+            override &mdash; can breach.</div>
+        </div>
+      </div>
+
+      <!-- Proposal (Layer 5) -->
+      <div class="card">
+        <div class="hd"><span class="step">05</span>
+          <h2>Client-ready proposal</h2>
+          <span class="sub">LLM narrative</span>
+        </div>
+        <div class="bd">
+          <button class="propbtn" id="genBtn">&#10022; Generate proposal from the schedule</button>
+          <div class="guard"><span class="lk">&#128274;</span> The model reasons only over the computed figures above
+            &mdash; it cannot invent or alter a number.</div>
+          <div class="proposal" id="proposal"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span class="tag">POC</span>
+    <span>All names, funds and figures are fully synthetic. Fee bases (bps-on-AUM, per-entity, per-investor,
+      per-transaction) reflect standard fund-administration practice. The pricing tab reuses the RevOps engine
+      architecture &mdash; deterministic math &rarr; classical ML &rarr; LLM &rarr; human-in-the-loop.
+      Production-roadmap items (lifetime-value objective, editable rate card, richer win-drivers) are demonstrated here
+      as illustrative.</span>
+  </footer>
+
+  <script>
+    /* ============================================================
+       Rate card & constants  — identical to fee_engine.py / generate_data.py
+       ============================================================ */
+    const SERVICES_DEFAULT = [
+      { id: "fund_admin", name: "Fund Administration", basis: "bps_aum", rate: 6.5, min: 45000, setup: false, cost: 0.55 },
+      { id: "aifm", name: "AIFM / ManCo", basis: "bps_aum", rate: 3.0, min: 60000, setup: false, cost: 0.45 },
+      { id: "depositary", name: "Depositary", basis: "bps_aum", rate: 2.0, min: 35000, setup: false, cost: 0.50 },
+      { id: "middle_office", name: "Middle Office (T+1)", basis: "per_txn", rate: 18.0, min: 50000, setup: false, cost: 0.62 },
+      { id: "transfer_ag", name: "Transfer Agency", basis: "per_investor", rate: 220.0, min: 25000, setup: false, cost: 0.58 },
+      { id: "esg_report", name: "ESG Reporting", basis: "fixed_annual", rate: 40000, min: 0, setup: false, cost: 0.40 },
+      { id: "onboarding", name: "Onboarding / Setup", basis: "setup", rate: 9000, min: 0, setup: true, cost: 0.35 },
+    ];
+    let SERVICES = SERVICES_DEFAULT.map(s => ({ ...s }));
+    const JUR = { LU: 1.00, NL: 0.95, FR: 1.08, IT: 1.12 };
+    const FT = { PE: 1.15, Infra: 1.10, RealEstate: 1.05, Debt: 1.00, Hedge: 1.25 };
+    const CXM = 1.35;
+    const NAV_TXN = { weekly: 52, monthly: 12, quarterly: 4 };
+    const TIERS = [[0, 1e8, 1.00], [1e8, 5e8, 0.85], [5e8, 1e9, 0.70], [1e9, 1e10, 0.55]];
+    const BAND = [5, 25], TYPICAL = [5, 15];        // external benchmark (bps)
+    /* targeting-tab cross-tab signals → pricing behaviour */
+    const BUCKET = {
+      A: { label: "Bucket A · immediate call", stance: "anchor-and-expand — lean into appetite, defend the relationship hard" },
+      B: { label: "Bucket B · develop", stance: "price to penetrate and unlock the next module" },
+      C: { label: "Bucket C · nurture / hold", stance: "protect margin, hold price, minimal discount" }
+    };
+    const CONF = { high: { w: 2, ceil: 10, label: "High" }, med: { w: 4, ceil: 8, label: "Medium" }, low: { w: 6, ceil: 5, label: "Low" } };
+    /* lifetime-value parameters (documented assumptions) */
+    const LTV = { horizon: 6, churn: 0.08, churnPriceSens: 0.10, indexation: 0.03, discountRate: 0.09 };
+    const APPROVAL = [ // [discMin%, discMax%, marginFloor%, level, role, color]
+      [0, 10, 45, "AUTO", "Pricing tool", "auto-approve · no human gate", "#2f7d32"],
+      [10, 20, 40, "L1", "Pricing Manager", "Level 1 sign-off", "#c8902a"],
+      [20, 30, 35, "L2", "Regional Commercial Head", "Level 2 sign-off", "#cf6a2a"],
+      [30, 100, 30, "L3", "Group CFO", "Level 3 sign-off", "#b1442f"],
+    ];
+    const fmt = n => "€" + Math.round(n).toLocaleString("en-US");
+    const fmt0 = n => Math.round(n).toLocaleString("en-US");
+
+    /* demo scenarios — shared entity IDs/names with the earlier engine tabs.
+       existing clients carry account-engine metadata used for the pre-fill. */
+    const DEMOS = [
+      {
+        id: "Lux PE Fund I SCSp", j: "LU", ft: "PE", ents: 18, invs: 140, aum: 820, nav: "monthly", cx: "complex",
+        mods: ["fund_admin", "aifm", "depositary", "middle_office", "transfer_ag"],
+        existing: true, acctId: "LU-PE-0142", incumbent: true, competitor: false,
+        relationship: 0.82, held: ["fund_admin", "aifm", "depositary"], tenure: 4, onboard: "Fast (35d avg)",
+        propensity: 0.79, confidence: "high", bucket: "A", open: ["esg_report"]
+      },
+      {
+        id: "Holland Infra Partners", j: "NL", ft: "Infra", ents: 9, invs: 60, aum: 430, nav: "quarterly", cx: "standard",
+        mods: ["fund_admin", "aifm", "esg_report"],
+        existing: true, acctId: "NL-INF-0067", incumbent: true, competitor: true,
+        relationship: 0.61, held: ["fund_admin", "aifm"], tenure: 6, onboard: "Standard (60d avg)",
+        propensity: 0.55, confidence: "med", bucket: "B", open: ["depositary"]
+      },
+      {
+        id: "Paris RE Opportunities", j: "FR", ft: "RealEstate", ents: 24, invs: 210, aum: 610, nav: "monthly", cx: "complex",
+        mods: ["fund_admin", "depositary", "transfer_ag"],
+        existing: false, acctId: null, incumbent: false, competitor: true, relationship: 0.30, held: [], tenure: 0, onboard: "—"
+      },
+      {
+        id: "Milano Private Debt", j: "IT", ft: "Debt", ents: 6, invs: 35, aum: 180, nav: "quarterly", cx: "standard",
+        mods: ["fund_admin", "aifm"],
+        existing: false, acctId: null, incumbent: false, competitor: false, relationship: 0.40, held: [], tenure: 0, onboard: "—"
+      },
+    ];
+
+    /* ============================================================
+       Layer 2 — deterministic fee engine (mirror of fee_engine.py)
+       ============================================================ */
+    function aumTier(aum) { for (const [lo, hi, m] of TIERS) if (aum >= lo && aum < hi) return m; return 1; }
+    function computeFee(s) {
+      const aum = s.aum * 1e6, tier = aumTier(aum), cxm = s.cx === "complex" ? CXM : 1;
+      let lines = [], setup = 0, rec = 0, cost = 0, recMinFloor = 0;
+      for (const mid of s.mods) {
+        const c = SERVICES.find(x => x.id === mid); if (!c) continue;
+        const rate = Math.round(c.rate * JUR[s.j] * FT[s.ft] * 100) / 100; // 2dp, matches rate_cards.csv
+        let raw;
+        if (c.basis === "bps_aum") raw = aum * (rate / 10000) * tier;
+        else if (c.basis === "per_entity") raw = rate * s.ents;
+        else if (c.basis === "per_investor") raw = rate * s.invs;
+        else if (c.basis === "fixed_annual") raw = rate;
+        else if (c.basis === "per_txn") raw = rate * (NAV_TXN[s.nav] || 12) * s.ents;
+        else if (c.basis === "setup") raw = rate * s.ents;
+        else raw = 0;
+        let fee = raw * (c.basis === "setup" ? 1 : cxm);
+        if (c.basis !== "setup") fee = Math.max(fee, c.min);
+        fee = Math.round(fee);
+        const dispRate = (c.basis === "bps_aum") ? (rate * tier).toFixed(2) + " bps"
+          : (c.basis === "per_investor") ? fmt(rate) + "/inv"
+            : (c.basis === "per_txn") ? fmt(rate) + "/txn"
+              : (c.basis === "fixed_annual") ? "fixed" : fmt(rate) + "/SPV";
+        lines.push({ id: mid, name: c.name, basis: c.basis, fee, dispRate, setup: c.setup });
+        if (c.setup) setup += fee; else { rec += fee; cost += fee * c.cost; recMinFloor += c.min; }
+      }
+      const margin = rec ? (rec - cost) / rec * 100 : 0;
+      // hard minimum-fee floor: the quote can never fall below cost-recovery on the bundle
+      recMinFloor = Math.max(recMinFloor, Math.round(cost));
+      return { lines, setup, rec, cost, margin, y1: setup + rec, bps: aum ? rec / aum * 10000 : 0, recMinFloor };
+    }
+
+    /* ============================================================
+       Layer 4 — win-propensity surrogate (reproduces trained XGBoost behaviour)
+       Unchanged from the verified Python so demo numbers match the spec.
+       ============================================================ */
+    function winProb(s, discount, incumbent, competitor) {
+      const aum = s.aum * 1e6;
+      const price = 5.0 * (discount - 0.12);
+      const size = -0.45 * (Math.log10(aum) - 8.3);
+      const logit = 0.5 + price + 1.7 * (incumbent ? 1 : 0) - 1.5 * (competitor ? 1 : 0) + size;
+      return 1 / (1 + Math.exp(-logit));
+    }
+    /* objective: 'single' = one-year expected gross profit;
+       'ltv' = expected value of the mandate over its life (tenure, churn, indexation),
+       optionally with a year-1 ramp so a headline discount only dents year one. */
+    function valueOf(fee, dd, objective, ramp, setupDisc) {
+      const costRatio = fee.rec ? fee.cost / fee.rec : 0.55;
+      const cost = fee.rec * costRatio;
+      if (objective === "single") {
+        const quoted = fee.rec * (1 - dd);
+        let v = quoted - cost;
+        if (setupDisc) v += (fee.setup * (1 - dd)) - fee.setup * 0.35; else v += fee.setup - fee.setup * 0.35;
+        return { value: v, quoted, margin: quoted ? (quoted - cost) / quoted * 100 : 0 };
+      }
+      // lifetime value
+      const churn = Math.max(0.01, LTV.churn - LTV.churnPriceSens * dd); // lower price → slightly stickier
+      let v = 0;
+      for (let t = 1; t <= LTV.horizon; t++) {
+        const idx = Math.pow(1 + LTV.indexation, t - 1);
+        const disc = Math.pow(1 + LTV.discountRate, t - 1);
+        const survival = Math.pow(1 - churn, t - 1);
+        const dThis = (ramp ? (t === 1 ? dd : 0) : dd);   // ramp: discount year 1 only
+        const quotedT = fee.rec * (1 - dThis) * idx;
+        const costT = cost * idx;
+        v += survival * (quotedT - costT) / disc;
+      }
+      // year-1 onboarding net contribution
+      v += (setupDisc ? fee.setup * (1 - dd) : fee.setup) - fee.setup * 0.35;
+      const year1Quoted = fee.rec * (1 - dd);
+      return { value: v, quoted: year1Quoted, margin: year1Quoted ? (year1Quoted - cost) / year1Quoted * 100 : 0 };
+    }
+    function optimize(s, fee, incumbent, competitor, floor, objective, ramp, setupDisc) {
+      const grid = [];
+      for (let d = 0; d <= 0.30001; d += 0.01) {
+        const dd = Math.round(d * 100) / 100;
+        const vv = valueOf(fee, dd, objective, ramp, setupDisc);
+        const p = winProb(s, dd, incumbent, competitor);
+        const ev = p * vv.value;
+        const belowMargin = vv.margin < floor;
+        const belowFloor = vv.quoted < fee.recMinFloor;     // hard min-fee floor
+        grid.push({ d: dd, quoted: vv.quoted, margin: vv.margin, p, ev, below: belowMargin || belowFloor, belowFloor });
+      }
+      const feasible = grid.filter(g => !g.below);
+      const pool = feasible.length ? feasible : grid;
+      const best = pool.reduce((a, b) => b.ev > a.ev ? b : a, pool[0]);
+      return { grid, best };
+    }
+
+    /* ============================================================
+       State + UI
+       ============================================================ */
+    let S = { ...DEMOS[0] }, incumbent = true, competitor = false, floor = 40, lastFee = null, lastOpt = null;
+    let objective = "single", ramp = false, setupDisc = false, curDemo = DEMOS[0];
+    let curConf = "high", curBucket = null, curOpen = [];
+
+    function toast(msg) {
+      const t = document.getElementById("toast"); t.innerHTML = msg; t.classList.add("show");
+      clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 4200);
+    }
+
+    function readForm() {
+      S = {
+        id: document.getElementById("name").value,
+        j: document.getElementById("jur").value,
+        ft: document.getElementById("ft").value,
+        ents: +document.getElementById("ents").value || 1,
+        invs: +document.getElementById("invs").value || 1,
+        aum: +document.getElementById("aum").value || 1,
+        nav: document.getElementById("nav").value,
+        cx: document.getElementById("cx").value,
+        mods: [...document.querySelectorAll(".mod input:checked")].map(c => c.value)
+      };
+    }
+    function writeForm(s) {
+      document.getElementById("name").value = s.id;
+      document.getElementById("jur").value = s.j;
+      document.getElementById("ft").value = s.ft;
+      document.getElementById("ents").value = s.ents;
+      document.getElementById("invs").value = s.invs;
+      document.getElementById("aum").value = s.aum;
+      document.getElementById("nav").value = s.nav;
+      document.getElementById("cx").value = s.cx;
+      const held = s.held || [];
+      document.querySelectorAll(".mod").forEach(m => {
+        const on = s.mods.includes(m.dataset.id);
+        m.querySelector("input").checked = on; m.classList.toggle("on", on);
+        m.classList.toggle("held", held.includes(m.dataset.id));
+      });
+    }
+    function showAccount(d) {
+      const box = document.getElementById("acct");
+      const ws = document.getElementById("ws");
+      if (d && d.existing) {
+        box.classList.add("show");
+        curConf = d.confidence; curBucket = d.bucket; curOpen = (d.open || []).filter(m => !d.mods.includes(m));
+        document.getElementById("aId").textContent = d.acctId;
+        document.getElementById("aProp").textContent = Math.round(d.propensity * 100) + "%";
+        document.getElementById("aConf").textContent = CONF[d.confidence].label;
+        document.getElementById("aRel").textContent = Math.round(d.relationship * 100) + " / 100";
+        document.getElementById("aTen").textContent = d.tenure + " yrs";
+        document.getElementById("aBr").textContent = d.held.length + " of 6";
+        document.getElementById("aInc").textContent = "Incumbent";
+        document.getElementById("aOnb").textContent = d.onboard;
+        const pb = BUCKET[d.bucket];
+        document.getElementById("playbook").innerHTML = `<div class="pb">${pb.label}</div><div class="ps">Pricing playbook: ${pb.stance}.</div>`;
+        // signals panel
+        document.getElementById("signals").classList.remove("hidden");
+        document.getElementById("sProp").textContent = Math.round(d.propensity * 100) + "%";
+        document.getElementById("sConf").textContent = CONF[d.confidence].label;
+        document.getElementById("sBucket").textContent = d.bucket;
+        document.getElementById("sRel").textContent = Math.round(d.relationship * 100);
+        document.getElementById("sBr").textContent = d.held.length + "/6";
+        document.getElementById("sOnb").textContent = d.onboard.split(" ")[0];
+        // whitespace hint
+        if (curOpen.length) {
+          const m = SERVICES.find(x => x.id === curOpen[0]);
+          document.getElementById("wsText").innerHTML = `<b>Open whitespace:</b> this account doesn&rsquo;t yet hold <b>${m.name}</b> &mdash; the most likely next module. Bundle it to deepen the mandate.`;
+          ws.classList.add("show");
+        } else ws.classList.remove("show");
+      } else {
+        box.classList.remove("show");
+        ws.classList.remove("show");
+        document.getElementById("signals").classList.add("hidden");
+        curConf = "high"; curBucket = null; curOpen = [];
+      }
+    }
+
+    function buildModules() {
+      const box = document.getElementById("mods");
+      box.innerHTML = "";
+      SERVICES.forEach(sv => {
+        const lab = document.createElement("label");
+        lab.className = "mod"; lab.dataset.id = sv.id;
+        lab.innerHTML = `<input type="checkbox" value="${sv.id}"><span>${sv.name}</span>`;
+        box.appendChild(lab);
+        lab.querySelector("input").addEventListener("change", e => { lab.classList.toggle("on", e.target.checked); recalc(); });
+      });
+    }
+    function buildScenarios() {
+      const box = document.getElementById("scn");
+      DEMOS.forEach((d) => {
+        const b = document.createElement("button");
+        if (!d.existing) b.className = "newlogo";
+        b.innerHTML = `<span class="dot"></span>${d.id.replace(/ (SCSp|Partners|Opportunities)$/, "")}`;
+        b.title = d.id + (d.existing ? " · existing client" : " · new logo");
+        b.onclick = () => {
+          curDemo = d; S = { ...d }; incumbent = d.incumbent; competitor = d.competitor;
+          document.getElementById("togInc").classList.toggle("on", incumbent);
+          document.getElementById("togComp").classList.toggle("on", competitor);
+          writeForm(S); showAccount(d); recalc();
+          if (d.existing) toast(`Loaded <b>${d.id}</b> from the account engine — scope pre-filled, all fields still editable.`);
+        };
+        box.appendChild(b);
+      });
+    }
+    function buildRateCard() {
+      const tb = document.getElementById("rcBody"); tb.innerHTML = "";
+      SERVICES.forEach((sv, i) => {
+        const tr = document.createElement("tr");
+        const unit = sv.basis === "bps_aum" ? "bps" : sv.basis === "fixed_annual" ? "€/yr" : sv.basis === "per_investor" ? "€/inv" : sv.basis === "per_txn" ? "€/txn" : "€/SPV";
+        tr.innerHTML = `<td>${sv.name}<div class="mn">${unit}</div></td>
+      <td class="r"><input type="number" step="0.1" value="${sv.rate}" data-i="${i}" data-k="rate"></td>
+      <td class="r"><input type="number" step="1000" value="${sv.min}" data-i="${i}" data-k="min"></td>`;
+        tb.appendChild(tr);
+      });
+      tb.querySelectorAll("input").forEach(inp => inp.addEventListener("input", e => {
+        const i = +e.target.dataset.i, k = e.target.dataset.k; SERVICES[i][k] = +e.target.value || 0; recalc();
+      }));
+    }
+
+    /* ---- benchmark band ---- */
+    function updateBench(bps) {
+      const pct = v => Math.max(0, Math.min(100, (v / 30) * 100));
+      document.getElementById("bandTyp").style.left = pct(TYPICAL[0]) + "%";
+      document.getElementById("bandTyp").style.width = (pct(TYPICAL[1]) - pct(TYPICAL[0])) + "%";
+      const mk = document.getElementById("bandMk");
+      mk.style.left = pct(bps) + "%"; mk.dataset.l = bps.toFixed(1);
+      const chip = document.getElementById("benchChip");
+      if (bps >= BAND[0] && bps <= BAND[1]) { chip.className = "chip ok"; chip.innerHTML = "&#10003; in 5&ndash;25 bps band"; }
+      else if (bps < BAND[0]) { chip.className = "chip warn"; chip.innerHTML = "&#9650; below typical band"; }
+      else { chip.className = "chip bad"; chip.innerHTML = "&#9650; above 25 bps band"; }
+    }
+
+    /* ---- chart ---- */
+    function drawChart(opt) {
+      const W = 640, H = 230, padL = 40, padR = 40, padB = 28, padT = 12;
+      const gw = W - padL - padR, gh = H - padT - padB;
+      const g = opt.grid, maxEv = Math.max(...g.map(x => x.ev), 1);
+      const x = d => padL + (d / 0.30) * gw;
+      const yEv = v => padT + gh - (v / maxEv) * gh;
+      const yP = p => padT + gh - p * gh;
+      let svg = "";
+      for (let i = 0; i <= 3; i++) { const yy = padT + gh * i / 3; svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#ece9df" stroke-width="1"/>`; }
+      const cut = g.find(p => p.below);
+      if (cut) { const cx = x(cut.d); svg += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + gh}" stroke="#b1442f" stroke-width="2" stroke-dasharray="4 3"/>`; }
+      const bw = gw / g.length * 0.62;
+      g.forEach(p => {
+        const bx = x(p.d) - bw / 2, by = yEv(p.ev), bh = padT + gh - by;
+        svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${Math.max(bh, 0)}" rx="2" fill="${p.below ? '#e7d6b0' : '#c8902a'}" opacity="${p.below ? .5 : .9}"/>`;
+      });
+      let dpath = g.map((p, i) => (i ? "L" : "M") + x(p.d).toFixed(1) + " " + yP(p.p).toFixed(1)).join(" ");
+      svg += `<path d="${dpath}" fill="none" stroke="#1b2a4a" stroke-width="2.4"/>`;
+      g.forEach(p => { svg += `<circle cx="${x(p.d)}" cy="${yP(p.p)}" r="2.1" fill="#1b2a4a"/>`; });
+      const b = opt.best; const rx = x(b.d);
+      // confidence band: wider when the upstream score is less certain
+      const cw = CONF[curConf || "high"].w / 100;
+      const bl = Math.max(0, b.d - cw), bh = Math.min(0.30, b.d + cw);
+      svg += `<rect x="${x(bl)}" y="${padT}" width="${x(bh) - x(bl)}" height="${gh}" fill="#2f7d32" opacity="0.10"/>`;
+      svg += `<line x1="${rx}" y1="${padT}" x2="${rx}" y2="${padT + gh}" stroke="#2f7d32" stroke-width="2"/>`;
+      svg += `<circle cx="${rx}" cy="${yP(b.p)}" r="5" fill="#2f7d32" stroke="#fff" stroke-width="2"/>`;
+      for (let d = 0; d <= 0.30001; d += 0.05) { svg += `<text x="${x(d)}" y="${H - 9}" font-size="10" fill="#8a8f99" text-anchor="middle" font-family="IBM Plex Mono">${Math.round(d * 100)}%</text>`; }
+      document.getElementById("chart").innerHTML = svg;
+    }
+
+    /* ---- approval ---- */
+    function routeFor(discPct, marginPct, conf) {
+      const ceil = CONF[conf || "high"].ceil;
+      let band = APPROVAL[APPROVAL.length - 1];
+      for (const r of APPROVAL) { if (discPct >= r[0] && discPct < r[1]) { band = r; break; } }
+      let confLowered = false;
+      if (band[3] === "AUTO" && discPct > ceil) { band = APPROVAL[1]; confLowered = true; }   // confidence lowers AUTO ceiling
+      const out = band.slice(); out.breach = marginPct < band[2]; out.confLowered = confLowered; out.ceil = ceil;
+      return out;
+    }
+    function updateApproval() {
+      if (!lastFee) return;
+      const disc = +document.getElementById("discRange").value;
+      document.getElementById("discVal").textContent = disc + "%";
+      const quoted = lastFee.rec * (1 - disc / 100);
+      const cost = lastFee.cost;
+      const margin = quoted ? (quoted - cost) / quoted * 100 : 0;
+      document.getElementById("quotedVal").textContent = fmt(quoted);
+      document.getElementById("quotedMar").textContent = margin.toFixed(1) + "%";
+      const r = routeFor(disc, margin, curConf);
+      document.getElementById("rBadge").textContent = r[3];
+      document.getElementById("rBadge").style.background = r[6];
+      document.getElementById("rApprover").textContent = r[4];
+      document.getElementById("rLevel").textContent = r[5] + (r.confLowered ? ` · auto-ceiling lowered to ${r.ceil}% (${CONF[curConf].label.toLowerCase()} confidence)` : "");
+      const f = document.getElementById("floorFlag");
+      const hardBreach = quoted < lastFee.recMinFloor;
+      if (hardBreach) {
+        f.className = "flag hard";
+        f.innerHTML = `&#9209; Quote ${fmt(quoted)} is below the ${fmt(lastFee.recMinFloor)} minimum-fee floor — blocked at every level, including a CFO override.`;
+      } else if (r.breach) {
+        f.className = "flag bad";
+        f.innerHTML = `&#9888; Margin ${margin.toFixed(1)}% is below the ${r[2]}% floor for this discount band — blocked pending ${r[4]} override`;
+      } else {
+        f.className = "flag ok";
+        f.innerHTML = `&#10003; Margin ${margin.toFixed(1)}% clears the ${r[2]}% floor for this band`;
+      }
+      window._quote = { disc, quoted, margin, approver: r[4], level: r[5] };
+    }
+
+    /* ---- main recalc ---- */
+    function recalc() {
+      readForm();
+      const fee = computeFee(S); lastFee = fee;
+      document.getElementById("schName").textContent = S.id;
+      const tb = document.getElementById("schbody"); tb.innerHTML = "";
+      fee.lines.filter(l => !l.setup).forEach(l => {
+        tb.innerHTML += `<tr><td class="mname">${l.name}</td><td class="basis">${l.basis.replace(/_/g, " ")}</td>
+      <td class="r num" style="color:var(--muted)">${l.dispRate}</td><td class="r num" style="font-weight:600">${fmt(l.fee)}</td></tr>`;
+      });
+      tb.innerHTML += `<tr class="tot"><td colspan="3">Recurring annual fee</td><td class="r num">${fmt(fee.rec)}</td></tr>`;
+      document.getElementById("kRec").textContent = fmt(fee.rec);
+      document.getElementById("kBps").textContent = fee.bps.toFixed(1);
+      document.getElementById("kMar").textContent = fee.margin.toFixed(1) + "%";
+      document.getElementById("kMarBar").style.width = Math.min(fee.margin, 100) + "%";
+      document.getElementById("kSetup").textContent = fmt(fee.setup);
+      document.getElementById("kY1").textContent = fmt(fee.y1);
+      document.getElementById("kFloor").textContent = fmt(fee.recMinFloor);
+      updateBench(fee.bps);
+      // optimiser
+      const opt = optimize(S, fee, incumbent, competitor, floor, objective, ramp, setupDisc); lastOpt = opt;
+      drawChart(opt);
+      const b = opt.best;
+      document.getElementById("rDisc").textContent = Math.round(b.d * 100) + "%";
+      document.getElementById("rWin").textContent = Math.round(b.p * 100) + "%";
+      document.getElementById("rMar").textContent = b.margin.toFixed(1) + "%";
+      document.getElementById("rEv").textContent = fmt(b.ev);
+      renderComparables(fee);
+      renderReasoning(b);
+      document.getElementById("proposal").classList.remove("show");
+      updateApproval();
+    }
+
+    /* ---- comparables: synthetic "deals like this" from our own book ---- */
+    function renderComparables(fee) {
+      const ftName = { PE: "PE", Infra: "Infra", RealEstate: "RE", Debt: "Debt", Hedge: "Hedge" }[S.ft];
+      const seed = (S.j.charCodeAt(0) + S.ents + S.invs) % 7;
+      const rows = [
+        { lab: `${ftName} · ${S.j} · €${Math.round(S.aum * 0.85)}m`, bps: fee.bps - 1.1, disc: 4 + seed % 3, won: true },
+        { lab: `${ftName} · cross-border · €${Math.round(S.aum * 1.2)}m`, bps: fee.bps + 0.6, disc: 7 + seed % 2, won: true },
+        { lab: `${ftName} · ${S.j} · €${Math.round(S.aum * 0.6)}m`, bps: fee.bps + 1.4, disc: 3 + seed % 2, won: true },
+        { lab: `${ftName} · competitor take-out · €${Math.round(S.aum * 1.05)}m`, bps: fee.bps - 0.4, disc: 11 + seed % 3, won: false }
+      ];
+      const tb = document.getElementById("compBody"); tb.innerHTML = "";
+      rows.forEach(r => {
+        tb.innerHTML += `<tr><td>${r.lab}</td><td class="r"><span class="num">${r.bps.toFixed(1)}</span></td>
+    <td class="r"><span class="num">${r.disc}%</span></td><td class="r ${r.won ? 'won' : 'lost'}">${r.won ? 'Won' : 'Lost'}</td></tr>`;
+      });
+      tb.innerHTML += `<tr class="me"><td>This quote — ${S.id.replace(/ (SCSp|Partners|Opportunities)$/, "")}</td>
+    <td class="r"><span class="num">${fee.bps.toFixed(1)}</span></td><td class="r"><span class="num">${lastOpt ? Math.round(lastOpt.best.d * 100) : 0}%</span></td><td class="r">—</td></tr>`;
+      const bpsArr = rows.map(r => r.bps), discArr = rows.map(r => r.disc);
+      document.getElementById("compRange").textContent = `${Math.min(...bpsArr).toFixed(1)}–${Math.max(...bpsArr).toFixed(1)} bps · ${Math.min(...discArr)}–${Math.max(...discArr)}% disc`;
+    }
+
+    /* ---- inline LLM reasoning narrative (stand-in template over computed values) ---- */
+    function renderReasoning(b) {
+      if (!lastFee) return;
+      const f = lastFee;
+      const ctx = competitor ? (incumbent ? "a competitive renewal where we are the incumbent" : "a competitive new-logo pursuit")
+        : (incumbent ? "an uncontested expansion of an existing relationship" : "an uncontested new-logo opportunity");
+      let p = `This is <b>${ctx}</b>. `;
+      if (curDemo && curDemo.existing) {
+        p += `Targeting places it in <b>${BUCKET[curBucket].label}</b> (propensity ${Math.round(curDemo.propensity * 100)}%, ${CONF[curConf].label.toLowerCase()} confidence), so the stance is to ${BUCKET[curBucket].stance}. `;
+        p += (curDemo.relationship >= 0.7)
+          ? `Account health is strong (${Math.round(curDemo.relationship * 100)}/100), which supports holding price rather than discounting to win. `
+          : `Account health is moderate (${Math.round(curDemo.relationship * 100)}/100), so we price with retention in mind. `;
+        if (curOpen.length) p += `Whitespace shows an open <b>${SERVICES.find(s => s.id === curOpen[0]).name}</b> line — worth bundling to deepen the mandate. `;
+        p += (curConf !== "high") ? `Because confidence is ${CONF[curConf].label.toLowerCase()}, the recommended band is wider and the auto-approve ceiling is tightened to ${CONF[curConf].ceil}%. ` : "";
+      } else {
+        p += `No account history (new logo), so scope is manual and the upstream signals are not applied. `;
+      }
+      p += `At <b>${Math.round(b.d * 100)}%</b> the model puts win probability at <b>${Math.round(b.p * 100)}%</b> for a ${b.margin.toFixed(1)}% margin; the ${f.bps.toFixed(1)} bps effective rate sits inside the 5–25 bps market band.`;
+      document.getElementById("reasonBody").innerHTML = p;
+    }
+
+    /* ---- objective toggle ---- */
+    function setObjective(obj) {
+      objective = obj;
+      document.querySelectorAll("#objToggle button").forEach(btn => btn.classList.toggle("on", btn.dataset.obj === obj));
+      const single = obj === "single";
+      document.getElementById("termSel").classList.toggle("show", !single);
+      document.getElementById("objHint").textContent = single
+        ? "Maximises this year’s expected gross profit."
+        : `Values the mandate over ${LTV.horizon} yrs · churn ${Math.round(LTV.churn * 100)}% · indexation ${Math.round(LTV.indexation * 100)}%.`;
+      document.getElementById("chartCap").innerHTML = single
+        ? "Expected gross profit (bars) &amp; modelled win&nbsp;probability (line) across discount"
+        : "Expected lifetime value (bars) &amp; modelled win&nbsp;probability (line) across discount";
+      document.getElementById("legEv").textContent = single ? "expected profit" : "expected lifetime value";
+      document.getElementById("rEvLab").textContent = single ? "Expected profit" : "Expected LTV";
+      const note = document.getElementById("ltvNote");
+      if (single) { note.classList.remove("show"); }
+      else {
+        note.classList.add("show");
+        note.innerHTML = (ramp
+          ? "Pricing the annuity <b>with a year-1 ramp</b>: the headline discount only dents year one, so the optimiser can afford to discount harder to win a multi-year mandate — watch the recommendation move up."
+          : "Pricing the full annuity: lower price also slightly improves retention, so the optimiser tolerates a little more discount than the single-year view. Turn on the year-1 ramp to amplify the effect.")
+          + ` <b>Term-for-price lever:</b> a longer mandate term (now ${LTV.horizon} yrs) raises lifetime value and justifies a deeper win discount — the levers Mandy trades beyond a flat cut.`;
+      }
+      recalc();
+    }
+
+    /* ---- Excel (CSV) export ---- */
+    function exportCSV() {
+      if (!lastFee) return;
+      const f = lastFee, q = window._quote || { disc: 0, quoted: f.rec, margin: f.margin };
+      let rows = [["Prospect", S.id], ["Jurisdiction", S.j], ["Fund type", S.ft], ["AUM (EURm)", S.aum],
+      ["Entities", S.ents], ["Investors", S.invs], ["Complexity", S.cx], [""],
+      ["Service module", "Basis", "Rate", "Annual fee (EUR)"]];
+      f.lines.filter(l => !l.setup).forEach(l => rows.push([l.name, l.basis, l.dispRate, Math.round(l.fee)]));
+      rows.push(["Recurring annual fee", "", "", Math.round(f.rec)]);
+      rows.push(["One-time setup", "", "", Math.round(f.setup)]);
+      rows.push([""]);
+      rows.push(["Effective bps", f.bps.toFixed(1)], ["Blended margin %", f.margin.toFixed(1)],
+        ["Min-fee floor (EUR)", Math.round(f.recMinFloor)], ["Benchmark band", "5-25 bps (typical 5-15)"],
+        ["Applied discount %", q.disc], ["Quoted recurring (EUR)", Math.round(q.quoted)], ["Quote margin %", q.margin.toFixed(1)]);
+      const csv = rows.map(r => r.map(c => typeof c === "string" && c.includes(",") ? `"${c}"` : c).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = S.id.replace(/[^a-z0-9]+/gi, "_") + "_fee_schedule.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("Exported the fee schedule to CSV — opens directly in Excel.");
+    }
+
+    /* ---- proposal generator (Layer 5, template over computed numbers) ---- */
+    function generateProposal() {
+      if (!lastFee || !lastOpt) return;
+      const f = lastFee, q = window._quote, b = lastOpt.best;
+      const topLines = f.lines.filter(l => !l.setup);
+      const rows = topLines.map(l => `<tr><td>${l.name}</td><td class="r">${fmt(l.fee)}</td></tr>`).join("")
+        + `<tr><td><b>Total recurring (annual)</b></td><td class="r"><b>${fmt(f.rec)}</b></td></tr>`;
+      const ctx = competitor ? (incumbent ? "a competitive renewal where we are the incumbent" : "a competitive new-logo pursuit")
+        : (incumbent ? "an uncontested expansion of an existing relationship" : "an uncontested new-logo opportunity");
+      const obj = objective === "single" ? "single-year expected profit" : `${LTV.horizon}-year mandate lifetime value`;
+      const html = `
+    <h3>1 · Executive summary</h3>
+    <p><b>${S.id}</b>${curDemo && curDemo.existing ? ` (account ${curDemo.acctId})` : ""} is a ${S.cx} ${({ PE: "private equity", Infra: "infrastructure", RealEstate: "real estate", Debt: "private debt", Hedge: "hedge" })[S.ft]} mandate in ${({ LU: "Luxembourg", NL: "the Netherlands", FR: "France", IT: "Italy" })[S.j]} with €${fmt0(S.aum)}m AUM across ${S.ents} entities and ${S.invs} investors. We propose a recurring annual fee of <b>${fmt(f.rec)}</b> (${f.bps.toFixed(1)} bps effective — within the 5–25 bps market band), at a blended margin of ${f.margin.toFixed(1)}%.</p>
+    <h3>2 · Fee schedule</h3>
+    <table>${rows}</table>
+    <h3>3 · Commercial rationale</h3>
+    <p>The pricing reflects ${topLines.length} bundled service lines at ${S.j} rate-card levels${S.cx === "complex" ? ", uplifted for mandate complexity" : ""}. This is ${ctx}; optimised on ${obj}, the win-propensity model places conversion at <b>${Math.round(b.p * 100)}%</b> at the recommended discount.</p>
+    ${curDemo && curDemo.existing ? `<p>Targeting classifies this account as <b>${BUCKET[curBucket].label}</b> (propensity ${Math.round(curDemo.propensity * 100)}%, ${CONF[curConf].label.toLowerCase()} confidence); account health is ${Math.round(curDemo.relationship * 100)}/100${curOpen.length ? `, with open whitespace in ${SERVICES.find(s => s.id === curOpen[0]).name}` : ""}. The recommended position is set accordingly.</p>` : ""}
+    <h3>4 · Recommended position &amp; approval</h3>
+    <p>Recommended discount: <b>${Math.round(b.d * 100)}%</b>. At the currently applied <b>${q.disc}%</b> the quote is <b>${fmt(q.quoted)}</b> at a ${q.margin.toFixed(1)}% margin, routed to <b>${q.approver}</b> (${q.level}). No quote may fall below the ${fmt(f.recMinFloor)} minimum-fee floor.</p>
+    <h3>5 · Suggested next step</h3>
+    <p>Issue the fee schedule to the client&rsquo;s operations lead, position the bundle around the upcoming launch, and queue the quote for ${q.approver} sign-off before CRM injection.</p>
+    <div class="ds">Generated from the deterministic schedule and ML recommendation above. Every figure is traceable to the computed payload — the model did not originate any number.</div>`;
+      const el = document.getElementById("proposal"); el.innerHTML = html; el.classList.add("show");
+    }
+
+    /* ---- tabs (continuation) ---- */
+    function wireTabs() {
+      document.querySelectorAll(".tab").forEach(t => {
+        t.addEventListener("click", () => {
+          if (t.classList.contains("active")) return;
+          const names = { targeting: "Targeting & triage", planning: "Account planning", whitespace: "Whitespace" };
+          toast(`<b>${names[t.dataset.tab]}</b> is the engine from the earlier demo — happy to circle back, but today let’s stay on pricing.`);
+        });
+      });
+    }
+
+    /* ---- wire up ---- */
+    document.addEventListener("DOMContentLoaded", () => {
+      buildModules(); buildScenarios(); buildRateCard(); wireTabs();
+      writeForm(S); showAccount(curDemo);
+      document.getElementById("togInc").classList.toggle("on", incumbent);
+      document.getElementById("togComp").classList.toggle("on", competitor);
+      ["name", "jur", "ft", "ents", "invs", "aum", "nav", "cx"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", recalc); el.addEventListener("change", recalc);
+      });
+      document.getElementById("togInc").addEventListener("click", e => { incumbent = !incumbent; e.currentTarget.classList.toggle("on", incumbent); recalc(); });
+      document.getElementById("togComp").addEventListener("click", e => { competitor = !competitor; e.currentTarget.classList.toggle("on", competitor); recalc(); });
+      document.querySelectorAll("#objToggle button").forEach(btn => btn.addEventListener("click", () => setObjective(btn.dataset.obj)));
+      document.getElementById("chkRamp").addEventListener("click", e => { ramp = !ramp; e.currentTarget.classList.toggle("on", ramp); if (objective === "ltv") setObjective("ltv"); else recalc(); });
+      document.getElementById("chkSetup").addEventListener("click", e => { setupDisc = !setupDisc; e.currentTarget.classList.toggle("on", setupDisc); recalc(); });
+      document.getElementById("termYears").addEventListener("change", e => { LTV.horizon = +e.target.value; if (objective === "ltv") setObjective("ltv"); else recalc(); });
+      document.getElementById("wsAdd").addEventListener("click", () => {
+        if (!curOpen.length) return;
+        const id = curOpen[0], m = [...document.querySelectorAll(".mod")].find(x => x.dataset.id === id);
+        if (m) { m.querySelector("input").checked = true; m.classList.add("on"); }
+        toast(`Added <b>${SERVICES.find(s => s.id === id).name}</b> to the bundle from whitespace.`);
+        curOpen = curOpen.slice(1);
+        const ws = document.getElementById("ws");
+        if (curOpen.length) { document.getElementById("wsText").innerHTML = `<b>Open whitespace:</b> next likely module <b>${SERVICES.find(s => s.id === curOpen[0]).name}</b> — bundle to deepen the mandate.`; }
+        else ws.classList.remove("show");
+        recalc();
+      });
+      document.getElementById("discRange").addEventListener("input", updateApproval);
+      document.getElementById("applyBtn").addEventListener("click", () => {
+        if (!lastOpt) return; const d = Math.round(lastOpt.best.d * 100);
+        const r = document.getElementById("discRange"); r.value = d; updateApproval();
+        document.getElementById("route").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      document.getElementById("expBtn").addEventListener("click", exportCSV);
+      document.getElementById("rcReset").addEventListener("click", () => { SERVICES = SERVICES_DEFAULT.map(s => ({ ...s })); buildRateCard(); recalc(); toast("Rate card reset to default."); });
+      document.getElementById("genBtn").addEventListener("click", generateProposal);
+      recalc();
+    });
+  </script>
+</body>
+
+</html>

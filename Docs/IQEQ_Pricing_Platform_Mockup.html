@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQ-EQ Pricing Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #1c2230;
+  --surface3:  #212836;
+  --border:    #2a3441;
+  --border2:   #374151;
+  --text:      #e6edf3;
+  --text2:     #8b949e;
+  --text3:     #6e7681;
+  --green:     #3fb950;
+  --green-dim: #1a4a2e;
+  --green-glow:#5BAD72;
+  --amber:     #d29922;
+  --amber-dim: #3d2b00;
+  --red:       #da3633;
+  --red-dim:   #3d0f0e;
+  --blue:      #58a6ff;
+  --blue-dim:  #0d1f3c;
+  --purple:    #bc8cff;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'IBM Plex Sans', sans-serif;
+  --serif:     'IBM Plex Serif', serif;
+  --radius:    6px;
+  --transition: 0.18s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════ */
+.topbar {
+  height: 48px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 0;
+  flex-shrink: 0;
+  z-index: 50;
+}
+.topbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  margin-right: 32px;
+}
+.brand-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; box-shadow: 0 0 8px var(--green); }
+  50% { opacity:0.6; box-shadow: 0 0 4px var(--green); }
+}
+.brand-name {
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 600;
+  color: var(--text); letter-spacing: 0.04em;
+}
+.brand-name span { color: var(--green); }
+.topbar-tabs {
+  display: flex; gap: 0;
+  height: 48px;
+}
+.tab-btn {
+  height: 48px;
+  padding: 0 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text2);
+  font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  transition: color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--text);
+  border-bottom-color: var(--green);
+}
+.tab-icon { font-size: 0.9rem; }
+.topbar-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 12px;
+}
+.badge {
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 2px 7px; border-radius: 10px;
+  border: 1px solid;
+}
+.badge-green { color: var(--green); border-color: var(--green); background: rgba(63,185,80,0.08); }
+.badge-amber { color: var(--amber); border-color: var(--amber); background: rgba(210,153,34,0.08); }
+.badge-blue { color: var(--blue); border-color: var(--blue); background: rgba(88,166,255,0.08); }
+.topbar-user {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--green-dim); border: 1px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.65rem; color: var(--green); font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════ */
+.main {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+}
+.tab-panel { display: none; flex: 1; overflow: hidden; }
+.tab-panel.active { display: flex; }
+
+/* ═══════════════════════════════════════════
+   SHARED PANEL COMPONENTS
+═══════════════════════════════════════════ */
+.panel-sidebar {
+  width: 300px;
+  min-width: 300px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.panel-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.panel-right {
+  width: 340px; min-width: 340px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.sidebar-header {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-header h3 {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+  color: var(--text2); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sidebar-section { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+
+label {
+  display: block;
+  font-family: var(--mono); font-size: 0.68rem;
+  color: var(--text3); letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+select, input[type="range"], input[type="number"], input[type="text"] {
+  width: 100%;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--sans); font-size: 0.82rem;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition);
+}
+select:focus, input:focus { border-color: var(--green); }
+.field { margin-bottom: 14px; }
+.aum-display {
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--green); margin-top: 4px;
+  text-align: right;
+}
+
+.checkbox-group { display: flex; flex-direction: column; gap: 6px; }
+.checkbox-item {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.checkbox-item input[type="checkbox"] {
+  width: 14px; height: 14px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.checkbox-item span {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--text2);
+}
+
+.btn {
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  border: none; cursor: pointer;
+  font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+  transition: all var(--transition);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary {
+  background: var(--green); color: #000;
+}
+.btn-primary:hover { background: var(--green-glow); }
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.btn-secondary:hover { border-color: var(--green); color: var(--text); }
+.btn-full { width: 100%; justify-content: center; }
+
+.card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card-title {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   TAB 1 — AI RECOMMENDATION ENGINE (Doc 1)
+═══════════════════════════════════════════ */
+#tab-rec {
+  flex-direction: row;
+}
+
+.rec-hero {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.rec-fee-display {
+  text-align: center;
+  min-width: 180px;
+}
+.rec-fee-range {
+  font-family: var(--mono); font-size: 2.4rem; font-weight: 600;
+  color: var(--green); line-height: 1;
+}
+.rec-fee-label {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;
+}
+.rec-fee-central {
+  font-family: var(--mono); font-size: 0.82rem; color: var(--text2);
+  margin-top: 6px;
+}
+.rec-divider { width: 1px; height: 80px; background: var(--border); }
+.rec-hero-meta { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.rec-confidence {
+  display: flex; align-items: center; gap: 10px;
+}
+.conf-bar-wrap {
+  flex: 1; height: 6px;
+  background: var(--surface3);
+  border-radius: 3px; overflow: hidden;
+}
+.conf-bar {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--green));
+  transition: width 0.6s ease;
+}
+.conf-label {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--text2);
+  white-space: nowrap;
+}
+.complexity-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.complexity-badge {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 3px;
+  background: rgba(88,166,255,0.1); color: var(--blue); border: 1px solid rgba(88,166,255,0.3);
+}
+.rec-narrative {
+  font-family: var(--serif); font-style: italic;
+  font-size: 0.88rem; line-height: 1.65;
+  color: var(--text2);
+  border-left: 2px solid var(--green);
+  padding-left: 12px;
+  flex: 1;
+}
+
+/* SHAP CHART */
+.shap-chart { display: flex; flex-direction: column; gap: 6px; }
+.shap-row { display: flex; align-items: center; gap: 8px; }
+.shap-label {
+  width: 160px; min-width: 160px;
+  font-family: var(--mono); font-size: 0.68rem; color: var(--text2);
+  text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shap-bar-track {
+  flex: 1; height: 18px; position: relative;
+  display: flex; align-items: center;
+}
+.shap-zero { position: absolute; left: 50%; width: 1px; height: 18px; background: var(--border2); }
+.shap-bar {
+  position: absolute;
+  height: 12px; border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.shap-bar.pos { left: 50%; background: var(--green); }
+.shap-bar.neg { right: 50%; background: var(--amber); }
+.shap-val {
+  width: 50px; font-family: var(--mono); font-size: 0.68rem;
+  text-align: left;
+}
+.shap-val.pos { color: var(--green); }
+.shap-val.neg { color: var(--amber); }
+.shap-base {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--text3);
+  text-align: center; padding: 6px 0 2px;
+}
+
+/* COMPARABLES TABLE */
+.comp-table { width: 100%; border-collapse: collapse; }
+.comp-table th {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  text-align: left; padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.comp-table td {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--text2);
+  padding: 7px 8px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.comp-table tr:last-child td { border-bottom: none; }
+.sim-badge {
+  display: inline-block; padding: 2px 6px;
+  border-radius: 3px; font-size: 0.65rem;
+  background: rgba(63,185,80,0.1); color: var(--green); border: 1px solid rgba(63,185,80,0.3);
+}
+
+/* ═══════════════════════════════════════════
+   TAB 2 — COPILOT CHAT (Doc 2)
+═══════════════════════════════════════════ */
+#tab-copilot { flex-direction: row; }
+
+.chat-area {
+  flex: 1; display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.chat-messages {
+  flex: 1; overflow-y: auto;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.msg {
+  display: flex; gap: 10px; max-width: 85%;
+}
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.msg-avatar {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 600;
+}
+.msg.ai .msg-avatar { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+.msg.user .msg-avatar { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+.msg-bubble {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 0.85rem; line-height: 1.6;
+}
+.msg.user .msg-bubble { background: var(--blue-dim); border-color: rgba(88,166,255,0.2); }
+.msg-meta {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--text3);
+  margin-top: 6px; display: flex; gap: 8px; align-items: center;
+}
+.msg-sources {
+  margin-top: 10px; display: flex; flex-direction: column; gap: 4px;
+}
+.source-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 3px 8px; border-radius: 3px;
+  background: rgba(63,185,80,0.06); color: var(--green);
+  border: 1px solid rgba(63,185,80,0.2);
+}
+.fee-range-pill {
+  display: inline-block;
+  font-family: var(--mono); font-size: 1.1rem; font-weight: 600;
+  color: var(--green);
+  background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.3);
+  padding: 4px 12px; border-radius: 4px; margin: 4px 0;
+}
+.chat-input-area {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans); font-size: 0.85rem;
+  padding: 9px 14px;
+  outline: none;
+  resize: none; height: 42px;
+  transition: border-color var(--transition);
+}
+.chat-input:focus { border-color: var(--green); }
+.chat-suggestions {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.suggestion-chip {
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 4px 10px; border-radius: 3px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text3); cursor: pointer;
+  transition: all var(--transition);
+}
+.suggestion-chip:hover { border-color: var(--green); color: var(--green); }
+
+/* COPILOT SIDEBAR — Mandate Explorer */
+.mandate-list { display: flex; flex-direction: column; gap: 0; }
+.mandate-row {
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--transition);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.mandate-row:hover { background: var(--surface2); }
+.mandate-info { flex: 1; }
+.mandate-name { font-size: 0.8rem; font-weight: 500; color: var(--text); }
+.mandate-sub { font-family: var(--mono); font-size: 0.65rem; color: var(--text3); margin-top: 2px; }
+.mandate-fee {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--green);
+  margin-left: 10px; white-space: nowrap;
+}
+.outcome-dot {
+  width: 6px; height: 6px; border-radius: 50%; margin-left: 6px;
+}
+.outcome-dot.won { background: var(--green); }
+.outcome-dot.lost { background: var(--red); }
+.outcome-dot.pending { background: var(--amber); }
+
+/* ═══════════════════════════════════════════
+   TAB 3 — POC FEE ENGINE (Doc 3)
+═══════════════════════════════════════════ */
+#tab-engine { flex-direction: row; }
+
+.fee-schedule-table { width: 100%; border-collapse: collapse; }
+.fee-schedule-table th {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  text-align: left; padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.fee-schedule-table td {
+  font-family: var(--mono); font-size: 0.75rem; color: var(--text2);
+  padding: 8px 10px; border-bottom: 1px solid var(--border);
+}
+.fee-schedule-table td:last-child { text-align: right; color: var(--text); }
+.fee-schedule-table tr:last-child td { border-bottom: none; }
+.fee-total-row td {
+  font-weight: 600; color: var(--text) !important;
+  background: var(--surface3);
+  border-top: 1px solid var(--border2) !important;
+}
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-box {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+}
+.stat-val {
+  font-family: var(--mono); font-size: 1.3rem; font-weight: 600;
+  color: var(--green); display: block; line-height: 1;
+}
+.stat-lbl {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.07em; margin-top: 4px; display: block;
+}
+
+/* WIN-PROB CHART */
+.win-prob-chart { position: relative; height: 80px; margin: 8px 0; }
+.win-prob-bar-bg {
+  width: 100%; height: 28px;
+  background: var(--surface3); border-radius: 3px; overflow: hidden;
+  position: relative;
+}
+.win-prob-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--amber), var(--green));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+.win-prob-marker {
+  position: absolute; top: -4px;
+  transform: translateX(-50%);
+  width: 2px; height: 36px;
+  background: #fff;
+}
+.win-prob-val {
+  font-family: var(--mono); font-size: 1.5rem; font-weight: 600;
+  color: var(--text); margin-top: 4px;
+}
+.win-prob-sub { font-family: var(--mono); font-size: 0.68rem; color: var(--text3); }
+
+/* CONTEXT TOGGLES */
+.toggle-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-family: var(--sans); font-size: 0.82rem; color: var(--text2); }
+.toggle {
+  width: 36px; height: 20px;
+  background: var(--surface3); border: 1px solid var(--border);
+  border-radius: 10px; position: relative; cursor: pointer;
+  transition: background var(--transition);
+}
+.toggle.on { background: var(--green); border-color: var(--green); }
+.toggle::after {
+  content: '';
+  position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--text3); transition: transform var(--transition), background var(--transition);
+}
+.toggle.on::after { transform: translateX(16px); background: #000; }
+
+/* APPROVAL INDICATOR */
+.approval-box {
+  border-radius: var(--radius); padding: 12px 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.approval-box.auto { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.3); }
+.approval-box.l1   { background: rgba(210,153,34,0.08); border: 1px solid rgba(210,153,34,0.3); }
+.approval-box.l2   { background: rgba(218,54,51,0.08);  border: 1px solid rgba(218,54,51,0.3); }
+.approval-icon { font-size: 1.2rem; }
+.approval-text h4 { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; }
+.approval-text p  { font-family: var(--mono); font-size: 0.68rem; color: var(--text2); margin-top: 3px; }
+.approval-box.auto h4 { color: var(--green); }
+.approval-box.l1 h4   { color: var(--amber); }
+.approval-box.l2 h4   { color: var(--red); }
+
+/* DISCOUNT SLIDER VISUAL */
+.discount-track {
+  width: 100%; height: 8px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--green) 33%, var(--amber) 33%, var(--amber) 66%, var(--red) 66%);
+  border-radius: 4px; position: relative; margin: 10px 0 4px;
+}
+.discount-thumb {
+  position: absolute; top: -4px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--border2);
+  transform: translateX(-50%);
+  transition: left 0.3s ease;
+  cursor: pointer;
+}
+.discount-labels {
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.62rem; color: var(--text3);
+}
+
+/* ═══════════════════════════════════════════
+   TAB 4 — FULL PROPOSAL (Doc 3 LLM Layer)
+═══════════════════════════════════════════ */
+#tab-proposal { flex-direction: row; }
+
+.proposal-doc {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.proposal-toolbar {
+  background: var(--surface3);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.proposal-toolbar-left { display: flex; align-items: center; gap: 8px; }
+.proposal-doc-title { font-family: var(--mono); font-size: 0.75rem; color: var(--text2); }
+.proposal-body {
+  flex: 1; overflow-y: auto;
+  padding: 32px 40px;
+  font-family: var(--serif); font-size: 0.9rem; line-height: 1.75;
+}
+.proposal-header {
+  border-bottom: 2px solid var(--border2);
+  padding-bottom: 20px; margin-bottom: 24px;
+}
+.proposal-logo {
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+  color: var(--green); letter-spacing: 0.1em; margin-bottom: 12px;
+}
+.proposal-title {
+  font-family: var(--sans); font-size: 1.4rem; font-weight: 700;
+  color: var(--text); margin-bottom: 6px;
+}
+.proposal-subtitle { font-size: 0.82rem; color: var(--text2); }
+.proposal-section { margin-bottom: 24px; }
+.proposal-h2 {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em;
+  border-left: 3px solid var(--green); padding-left: 8px;
+  margin-bottom: 12px;
+}
+.proposal-p { color: var(--text2); margin-bottom: 10px; font-size: 0.88rem; }
+.proposal-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.82rem; }
+.proposal-table th {
+  background: var(--surface3); font-family: var(--mono);
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text3); padding: 7px 10px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.proposal-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.proposal-table td:last-child { text-align: right; font-family: var(--mono); color: var(--text); }
+.proposal-total-row td {
+  font-family: var(--mono); font-weight: 600; color: var(--text) !important;
+  background: rgba(63,185,80,0.06);
+  border-top: 1px solid var(--border2) !important;
+}
+.guardrail-note {
+  background: rgba(63,185,80,0.05);
+  border: 1px dashed rgba(63,185,80,0.2);
+  border-radius: 3px; padding: 8px 12px;
+  font-family: var(--mono); font-size: 0.65rem; color: var(--text3);
+  margin-top: 8px;
+}
+
+/* INLINE REASONING */
+.inline-reasoning {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.reasoning-title {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  display: flex; align-items: center; gap: 6px;
+}
+.reasoning-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+.reasoning-text { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+.signal-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.signal-chip {
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 3px 8px; border-radius: 3px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text2);
+}
+.signal-chip .sig-label { color: var(--text3); }
+
+/* APPROVAL PANEL (right) */
+.approval-flow { display: flex; flex-direction: column; gap: 8px; }
+.approval-step {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface3);
+  position: relative;
+}
+.approval-step.active {
+  border-color: var(--amber);
+  background: rgba(210,153,34,0.06);
+}
+.approval-step.done {
+  border-color: rgba(63,185,80,0.3);
+  background: rgba(63,185,80,0.04);
+}
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text3);
+}
+.approval-step.active .step-num { background: var(--amber); border-color: var(--amber); color: #000; }
+.approval-step.done .step-num   { background: var(--green); border-color: var(--green); color: #000; }
+.step-info h5 { font-family: var(--mono); font-size: 0.72rem; color: var(--text); }
+.step-info p  { font-family: var(--mono); font-size: 0.65rem; color: var(--text3); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════
+   SHARED UTILITIES
+═══════════════════════════════════════════ */
+.section-label {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 2px 7px; border-radius: 3px; border: 1px solid;
+}
+.tag-green { color: var(--green); border-color: rgba(63,185,80,0.3); background: rgba(63,185,80,0.06); }
+.tag-amber { color: var(--amber); border-color: rgba(210,153,34,0.3); background: rgba(210,153,34,0.06); }
+.tag-blue  { color: var(--blue);  border-color: rgba(88,166,255,0.3); background: rgba(88,166,255,0.06); }
+.tag-red   { color: var(--red);   border-color: rgba(218,54,51,0.3);  background: rgba(218,54,51,0.06); }
+
+hr.rule { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* loading spinner */
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  border-top-color: var(--green);
+  animation: spin 0.6s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading .spinner { display: inline-block; }
+.loading .btn-text { display: none; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     TOPBAR
+═══════════════════════════════ -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">IQ-EQ <span>Pricing Intelligence</span></div>
+  </div>
+  <div class="topbar-tabs">
+    <button class="tab-btn active" onclick="switchTab('rec', this)">
+      <span class="tab-icon">⬡</span> AI Recommendation
+    </button>
+    <button class="tab-btn" onclick="switchTab('copilot', this)">
+      <span class="tab-icon">◎</span> Pricing Copilot
+    </button>
+    <button class="tab-btn" onclick="switchTab('engine', this)">
+      <span class="tab-icon">◈</span> Fee Engine
+    </button>
+    <button class="tab-btn" onclick="switchTab('proposal', this)">
+      <span class="tab-icon">◻</span> Proposal &amp; Approval
+    </button>
+  </div>
+  <div class="topbar-right">
+    <span class="badge badge-green">● LIVE</span>
+    <span class="badge badge-blue">Pinecone 160 vectors</span>
+    <span class="badge badge-amber">claude-sonnet-4-6</span>
+    <div class="topbar-user">RM</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 1 — AI RECOMMENDATION ENGINE
+═══════════════════════════════════════════ -->
+<div class="main">
+<div class="tab-panel active" id="tab-rec">
+
+  <!-- LEFT SIDEBAR: Mandate Input Form -->
+  <div class="panel-sidebar">
+    <div class="sidebar-header">
+      <h3>Mandate Parameters</h3>
+    </div>
+    <div class="sidebar-section">
+      <div class="field">
+        <label>Fund Type</label>
+        <select id="rec-fund-type" onchange="recUpdate()">
+          <option value="PE" selected>PE — Private Equity</option>
+          <option value="PD">PD — Private Debt</option>
+          <option value="RE">RE — Real Estate</option>
+          <option value="HF">HF — Hedge Fund</option>
+          <option value="Infra">Infrastructure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Domicile</label>
+        <select id="rec-domicile" onchange="recUpdate()">
+          <option value="Luxembourg" selected>Luxembourg</option>
+          <option value="Cayman">Cayman Islands</option>
+          <option value="Ireland">Ireland</option>
+          <option value="Jersey">Jersey</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Target AUM (USD millions)</label>
+        <input type="range" id="rec-aum" min="50" max="2000" value="450" step="50" oninput="recUpdate()">
+        <div class="aum-display" id="rec-aum-display">$450M</div>
+      </div>
+      <div class="field">
+        <label>Share Classes</label>
+        <select id="rec-share" onchange="recUpdate()">
+          <option value="1">1 share class</option>
+          <option value="2">2 share classes</option>
+          <option value="3" selected>3 share classes</option>
+          <option value="4">4 share classes</option>
+          <option value="5">5+ share classes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Investor Base</label>
+        <select id="rec-investor" onchange="recUpdate()">
+          <option value="Institutional EU" selected>Institutional EU</option>
+          <option value="Institutional US">Institutional US</option>
+          <option value="Global">Global</option>
+          <option value="Family Office">Family Office</option>
+        </select>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <label>Regulatory Scope</label>
+      <div class="checkbox-group" id="rec-regs">
+        <label class="checkbox-item"><input type="checkbox" value="AIFMD" checked onchange="recUpdate()"><span>AIFMD</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="FATCA" checked onchange="recUpdate()"><span>FATCA</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="MiFID II" onchange="recUpdate()"><span>MiFID II</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="SFDR-8" onchange="recUpdate()"><span>SFDR Article 8</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="SFDR-9" onchange="recUpdate()"><span>SFDR Article 9</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="DORA" onchange="recUpdate()"><span>DORA</span></label>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <label>Service Bundle</label>
+      <div class="checkbox-group" id="rec-services">
+        <label class="checkbox-item"><input type="checkbox" value="fund_admin" checked onchange="recUpdate()"><span>Fund Administration</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="depositary" checked onchange="recUpdate()"><span>Depositary</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="aifm" onchange="recUpdate()"><span>AIFM / ManCo</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="inv_reporting" onchange="recUpdate()"><span>Investor Reporting</span></label>
+        <label class="checkbox-item"><input type="checkbox" value="tax" onchange="recUpdate()"><span>Tax Services</span></label>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <button class="btn btn-primary btn-full" id="rec-btn" onclick="runRecommendation()">
+        <div class="spinner"></div>
+        <span class="btn-text">▶ Run Recommendation</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CENTRE: Results -->
+  <div class="panel-main" id="rec-results">
+
+    <!-- Hero fee display -->
+    <div>
+      <div class="section-label">Model Output</div>
+      <div class="rec-hero">
+        <div class="rec-fee-display">
+          <div class="rec-fee-range" id="rec-fee-range">19–25 bps</div>
+          <div class="rec-fee-label">Recommended Range</div>
+          <div class="rec-fee-central" id="rec-fee-central">Central: 22.1 bps</div>
+        </div>
+        <div class="rec-divider"></div>
+        <div class="rec-hero-meta">
+          <div class="rec-confidence">
+            <span class="conf-label">Confidence</span>
+            <div class="conf-bar-wrap">
+              <div class="conf-bar" id="rec-conf-bar" style="width:78%"></div>
+            </div>
+            <span class="conf-label" id="rec-conf-val">0.78</span>
+            <span class="tag tag-green" id="rec-conf-tag">High</span>
+          </div>
+          <div class="complexity-row">
+            <span class="conf-label" style="color:var(--text3)">Complexity Score</span>
+            <span class="complexity-badge" id="rec-complexity">62 / 100</span>
+          </div>
+          <div style="font-family:var(--mono);font-size:0.65rem;color:var(--text3)">
+            Model: p15=<span id="rec-p15">19.2</span> · p50=<span id="rec-p50">22.1</span> · p85=<span id="rec-p85">25.4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LLM Narrative -->
+    <div>
+      <div class="section-label">RM Narrative (Claude Sonnet 4.6)</div>
+      <div class="card">
+        <div class="rec-narrative" id="rec-narrative">
+          Based on 8 comparable Luxembourg PE mandates, a fee of 19–25 bps is recommended, centred at 22.1 bps, with high confidence (0.78). The dominant cost drivers are Luxembourg domicile loading (+3.2 bps), three share class complexity (+2.1 bps), and the combined AIFMD/FATCA regulatory scope (+1.8 bps). The $450M AUM provides a modest volume discount against smaller mandates in the peer set. If the client asks to reduce share classes to two or remove the depositary service, the fee can comfortably move to the lower end of the range at 19–20 bps.
+        </div>
+      </div>
+    </div>
+
+    <!-- SHAP Chart -->
+    <div>
+      <div class="section-label">Fee Driver Breakdown (SHAP)</div>
+      <div class="card">
+        <div class="shap-base" id="rec-base">Base average: 18.4 bps → adjusted to 22.1 bps</div>
+        <div class="shap-chart" id="rec-shap-chart">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Comparables -->
+  <div class="panel-right">
+    <div class="section-label">Comparable Mandates</div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="comp-table" id="rec-comps-table">
+        <thead>
+          <tr>
+            <th>Fund</th>
+            <th>Fee</th>
+            <th>Sim.</th>
+          </tr>
+        </thead>
+        <tbody id="rec-comps-body">
+          <!-- rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+    <hr class="rule">
+    <div class="section-label">Complexity Breakdown</div>
+    <div class="card" id="rec-complexity-detail">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 2 — COPILOT CHAT
+═══════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-copilot">
+
+  <!-- LEFT: Mandate Explorer -->
+  <div class="panel-sidebar">
+    <div class="sidebar-header">
+      <h3>Mandate Explorer · 180 records</h3>
+    </div>
+    <div class="sidebar-section" style="padding:10px 12px;">
+      <input type="text" placeholder="Search mandates..." style="width:100%;padding:6px 10px;font-size:0.78rem;">
+    </div>
+    <div style="padding:8px 18px 4px;display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="tag tag-green" style="cursor:pointer">Won ✓</span>
+      <span class="tag" style="cursor:pointer;color:var(--text3);border-color:var(--border)">Lost</span>
+      <span class="tag tag-amber" style="cursor:pointer">PE</span>
+      <span class="tag" style="cursor:pointer;color:var(--text3);border-color:var(--border)">RE</span>
+      <span class="tag tag-blue" style="cursor:pointer">LU</span>
+    </div>
+    <div class="mandate-list">
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Ardent Capital Partners IV</div><div class="mandate-sub">PE · Luxembourg · $820M · AIFMD FATCA</div></div><div class="mandate-fee">21 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Meridian RE Opportunities</div><div class="mandate-sub">RE · Luxembourg · $520M · SFDR-8</div></div><div class="mandate-fee">18 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Nordic Infra Holding</div><div class="mandate-sub">Infra · Ireland · $380M · AIFMD</div></div><div class="mandate-fee">17 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Atlantic Private Debt I</div><div class="mandate-sub">PD · Cayman · $240M · FATCA</div></div><div class="mandate-fee">14 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Solaris HF SICAV</div><div class="mandate-sub">HF · Luxembourg · $190M · MiFID II AIFMD</div></div><div class="mandate-fee">28 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Vega Capital European</div><div class="mandate-sub">PE · Luxembourg · $680M · AIFMD SFDR-9</div></div><div class="mandate-fee">23 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Clearwater Infra II</div><div class="mandate-sub">Infra · Jersey · $440M · AIFMD</div></div><div class="mandate-fee">16 bps</div><div class="outcome-dot lost"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Beacon Real Assets</div><div class="mandate-sub">RE · Ireland · $310M · SFDR-8</div></div><div class="mandate-fee">15 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Pinnacle PE SICAV-SIF</div><div class="mandate-sub">PE · Luxembourg · $950M · AIFMD FATCA DORA</div></div><div class="mandate-fee">24 bps</div><div class="outcome-dot won"></div></div>
+      <div class="mandate-row"><div class="mandate-info"><div class="mandate-name">Terra Nova Credit</div><div class="mandate-sub">PD · Ireland · $155M · SFDR-8 FATCA</div></div><div class="mandate-fee">13 bps</div><div class="outcome-dot pending"></div></div>
+    </div>
+  </div>
+
+  <!-- CENTRE: Chat -->
+  <div class="chat-area">
+    <div class="chat-messages" id="chat-messages">
+
+      <div class="msg ai">
+        <div class="msg-avatar">AI</div>
+        <div>
+          <div class="msg-bubble">
+            <strong>IQ-EQ Pricing Copilot</strong><br>
+            I have access to <strong>180 historical mandates</strong> across PE, RE, PD, HF and Infrastructure — Luxembourg, Cayman, Ireland, Jersey and other domiciles. Ask me about fee benchmarks, comparable mandates, portfolio repricing opportunities, or request an executive summary.
+            <div class="msg-sources" style="margin-top:10px;">
+              <div style="font-family:var(--mono);font-size:0.65rem;color:var(--text3)">Knowledge base coverage:</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                <span class="source-chip">126 Won mandates</span>
+                <span class="source-chip">36 Lost mandates</span>
+                <span class="source-chip">18 Pending</span>
+              </div>
+            </div>
+          </div>
+          <div class="msg-meta">Pricing Copilot · RAG grounded · claude-sonnet-4-6</div>
+        </div>
+      </div>
+
+      <div class="msg user">
+        <div class="msg-avatar">RM</div>
+        <div>
+          <div class="msg-bubble">What should we charge for a Luxembourg PE fund at $450M AUM with three share classes, AIFMD and FATCA obligations, and depositary service?</div>
+          <div class="msg-meta" style="justify-content:flex-end">Just now</div>
+        </div>
+      </div>
+
+      <div class="msg ai">
+        <div class="msg-avatar">AI</div>
+        <div>
+          <div class="msg-bubble">
+            Based on <strong>8 comparable mandates</strong> in the knowledge base, I recommend:
+            <div class="fee-range-pill">19 – 25 bps</div>
+            <strong>Confidence: 0.78 (High)</strong> — supported by a dense cluster of Luxembourg PE mandates in the $350M–$600M AUM range.<br><br>
+            <strong>Key complexity drivers:</strong><br>
+            — Luxembourg domicile loading adds ~3.2 bps above the base<br>
+            — Three share classes is the primary structural driver (+2.1 bps)<br>
+            — AIFMD + FATCA combined add ~1.8 bps to the regulatory load<br>
+            — Depositary bundled service adds ~1.2 bps to the scope premium<br><br>
+            The $450M AUM is mid-range for this cohort — a larger mandate (>$700M) would typically see a 1–2 bps volume discount.
+            <div class="msg-sources">
+              <div style="font-family:var(--mono);font-size:0.65rem;color:var(--text3);margin-bottom:4px;">Grounded in:</div>
+              <span class="source-chip">M-042 · Ardent Capital IV · 21 bps</span>
+              <span class="source-chip">M-089 · Vega Capital Eu. · 23 bps</span>
+              <span class="source-chip">M-017 · Pinnacle PE SICAV · 24 bps</span>
+              <span class="source-chip">M-061 · +5 more comparables</span>
+            </div>
+          </div>
+          <div class="msg-meta">Confidence: 0.78 · 8 comparables used · FEE_RECOMMENDATION</div>
+        </div>
+      </div>
+
+      <div class="msg user">
+        <div class="msg-avatar">RM</div>
+        <div>
+          <div class="msg-bubble">Which mandates in our Luxembourg PE book are most under-priced relative to their complexity?</div>
+        </div>
+      </div>
+
+      <div class="msg ai">
+        <div class="msg-avatar">AI</div>
+        <div>
+          <div class="msg-bubble">
+            <strong>Portfolio Repricing Analysis — Luxembourg PE (Won mandates)</strong><br>
+            Ranked by fee gap vs complexity-based expected fee:
+            <table style="width:100%;border-collapse:collapse;margin-top:10px;font-family:var(--mono);font-size:0.7rem;">
+              <thead><tr style="border-bottom:1px solid var(--border);color:var(--text3)"><th style="padding:4px 6px;text-align:left">Mandate</th><th style="padding:4px 6px;text-align:right">Current</th><th style="padding:4px 6px;text-align:right">Expected</th><th style="padding:4px 6px;text-align:right">Gap</th></tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">Meridian RE Opps</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">18 bps</td><td style="padding:5px 6px;text-align:right">23 bps</td><td style="padding:5px 6px;text-align:right;color:var(--red)">−5 bps</td></tr>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">Ardent Capital IV</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">21 bps</td><td style="padding:5px 6px;text-align:right">24 bps</td><td style="padding:5px 6px;text-align:right;color:var(--red)">−3 bps</td></tr>
+                <tr><td style="padding:5px 6px;color:var(--text)">Atlantic PD I</td><td style="padding:5px 6px;text-align:right;color:var(--green)">14 bps</td><td style="padding:5px 6px;text-align:right">13 bps</td><td style="padding:5px 6px;text-align:right;color:var(--green)">+1 bps</td></tr>
+              </tbody>
+            </table>
+            <br>
+            Meridian RE Opportunities has the largest gap: currently priced at 18 bps against a complexity-justified expectation of 23 bps. At its AUM ($520M), this represents approximately <strong>€260K/year in unrealised margin</strong>.
+          </div>
+          <div class="msg-meta">PORTFOLIO_REPRICING · 3 active mandates analysed</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="chat-input-area">
+      <div class="chat-suggestions">
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Which RMs have the highest average discount?</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Show PE mandates above $300M below 20 bps</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Give me a pricing health summary for EMEA</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Upcoming renewals in next 90 days</span>
+      </div>
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chat-input" placeholder="Ask about fee benchmarks, comparable mandates, portfolio analysis..." rows="1" onkeydown="chatKeydown(event)"></textarea>
+        <button class="btn btn-primary" id="chat-send-btn" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Confidence + Query type info -->
+  <div class="panel-right">
+    <div class="section-label">Query Router</div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text2)">Last query type</span>
+        <span class="tag tag-blue">PORTFOLIO_REPRICING</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text2)">Mandates retrieved</span>
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--green)">8 / 8</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text2)">Min similarity</span>
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text)">0.76</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text2)">Context tokens</span>
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text)">1,247</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text2)">Hallucination check</span>
+        <span class="tag tag-green">✓ All IDs verified</span>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="section-label">Supported Query Types</div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Fee Recommendation</span><span class="tag tag-green">Ready</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Comparable Search</span><span class="tag tag-green">Ready</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Portfolio Repricing</span><span class="tag tag-green">Ready</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Exception Governance</span><span class="tag tag-green">Ready</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Executive Summary</span><span class="tag tag-green">Ready</span>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="section-label">Out-of-Scope Handling</div>
+    <div class="card" style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);line-height:1.6;">
+      Questions outside fund administration pricing (e.g. weather, competitor data, market prices) are refused with a clear message and scope explanation.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 3 — POC FEE ENGINE
+═══════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-engine">
+
+  <!-- LEFT: Scoping Inputs -->
+  <div class="panel-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;justify-content:space-between;">
+      <h3>Scope Inputs</h3>
+      <span class="tag tag-blue">Existing Client</span>
+    </div>
+    <div style="padding:8px 18px;background:rgba(88,166,255,0.05);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.68rem;color:var(--text3);">
+      ↑ Pre-filled from Account Engine · Targeting: Bucket A · Propensity 0.82
+    </div>
+    <div class="sidebar-section">
+      <div class="field">
+        <label>Scenario</label>
+        <select id="eng-scenario" onchange="engineUpdate()">
+          <option value="lux_pe">Lux PE Fund I SCSp (LU/PE)</option>
+          <option value="nl_inf">Holland Infra Partners (NL/Infra)</option>
+          <option value="fr_re">Paris RE Opportunities (FR/RE)</option>
+          <option value="it_debt">Milano Private Debt (IT/Debt)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Jurisdiction</label>
+        <select id="eng-jur" onchange="engineUpdate()">
+          <option value="LU" selected>LU — Luxembourg (×1.00)</option>
+          <option value="NL">NL — Netherlands (×0.95)</option>
+          <option value="FR">FR — France (×1.08)</option>
+          <option value="IT">IT — Italy (×1.12)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Fund Type</label>
+        <select id="eng-type" onchange="engineUpdate()">
+          <option value="PE" selected>PE (×1.15)</option>
+          <option value="Infra">Infrastructure (×1.10)</option>
+          <option value="RealEstate">Real Estate (×1.05)</option>
+          <option value="Debt">Debt (×1.00)</option>
+          <option value="Hedge">Hedge (×1.25)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Complexity</label>
+        <select id="eng-cx" onchange="engineUpdate()">
+          <option value="complex" selected>Complex (×1.35)</option>
+          <option value="standard">Standard (×1.00)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>AUM (EUR millions)</label>
+        <input type="range" id="eng-aum" min="50" max="2000" value="820" step="50" oninput="engineUpdate()">
+        <div class="aum-display" id="eng-aum-display">€820M</div>
+      </div>
+      <div class="field">
+        <label>No. Entities</label>
+        <input type="range" id="eng-ents" min="1" max="30" value="18" step="1" oninput="engineUpdate()">
+        <div class="aum-display" id="eng-ents-display">18 entities</div>
+      </div>
+      <div class="field">
+        <label>No. Investors</label>
+        <input type="range" id="eng-invs" min="10" max="260" value="140" step="10" oninput="engineUpdate()">
+        <div class="aum-display" id="eng-invs-display">140 investors</div>
+      </div>
+      <div class="field">
+        <label>NAV Frequency</label>
+        <select id="eng-nav" onchange="engineUpdate()">
+          <option value="monthly" selected>Monthly (12/yr)</option>
+          <option value="quarterly">Quarterly (4/yr)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <label>Service Modules</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" id="eng-fund_admin" checked onchange="engineUpdate()"><span>Fund Administration (6.5 bps)</span></label>
+        <label class="checkbox-item"><input type="checkbox" id="eng-aifm" checked onchange="engineUpdate()"><span>AIFM / ManCo (3.0 bps)</span></label>
+        <label class="checkbox-item"><input type="checkbox" id="eng-depositary" checked onchange="engineUpdate()"><span>Depositary (2.0 bps)</span></label>
+        <label class="checkbox-item"><input type="checkbox" id="eng-middle_office" checked onchange="engineUpdate()"><span>Middle Office (€18/txn)</span></label>
+        <label class="checkbox-item"><input type="checkbox" id="eng-transfer_ag" checked onchange="engineUpdate()"><span>Transfer Agency (€220/inv)</span></label>
+        <label class="checkbox-item"><input type="checkbox" id="eng-esg_report" onchange="engineUpdate()"><span>ESG Reporting (€40K/yr)</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTRE: Fee Schedule + ML Optimiser -->
+  <div class="panel-main">
+
+    <!-- Fee Schedule -->
+    <div>
+      <div class="section-label">Deterministic Fee Schedule</div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="fee-schedule-table" id="eng-fee-table">
+          <thead>
+            <tr><th>Module</th><th>Fee Basis</th><th>Rate</th><th>Annual Fee</th></tr>
+          </thead>
+          <tbody id="eng-fee-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid" id="eng-stats">
+      <div class="stat-box"><span class="stat-val" id="eng-recurring">€1,123,010</span><span class="stat-lbl">Recurring / Year</span></div>
+      <div class="stat-box"><span class="stat-val" id="eng-bps">13.7 bps</span><span class="stat-lbl">Effective bps</span></div>
+      <div class="stat-box"><span class="stat-val" id="eng-margin">47.7%</span><span class="stat-lbl">Blended Margin</span></div>
+      <div class="stat-box"><span class="stat-val" id="eng-year1">€1,285,010</span><span class="stat-lbl">Year 1 Total (incl. setup)</span></div>
+    </div>
+
+    <!-- ML Optimiser -->
+    <div>
+      <div class="section-label">ML Win-Probability Optimiser (XGBoost · AUC 0.76)</div>
+      <div class="card">
+        <div style="display:flex;gap:16px;margin-bottom:12px;">
+          <div style="flex:1;">
+            <div style="margin-bottom:8px;font-family:var(--mono);font-size:0.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;">Deal Context</div>
+            <div class="toggle-row">
+              <span class="toggle-label">Incumbent relationship</span>
+              <div class="toggle on" id="toggle-incumbent" onclick="toggleDeal('incumbent', this)"></div>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-label">Competitor present</span>
+              <div class="toggle" id="toggle-competitor" onclick="toggleDeal('competitor', this)"></div>
+            </div>
+          </div>
+          <div class="rec-divider"></div>
+          <div style="flex:1;">
+            <div style="margin-bottom:8px;font-family:var(--mono);font-size:0.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;">Discount Sweep Result</div>
+            <div class="win-prob-bar-bg" style="margin-bottom:6px;">
+              <div class="win-prob-fill" id="eng-win-bar" style="width:79%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.62rem;color:var(--text3);margin-bottom:8px;">
+              <span>0%</span><span>Win Probability</span><span>100%</span>
+            </div>
+            <div class="win-prob-val" id="eng-win-prob">79%</div>
+            <div class="win-prob-sub" id="eng-win-sub">Win probability at 0% discount</div>
+          </div>
+        </div>
+
+        <!-- Discount Track -->
+        <div style="margin-bottom:4px;font-family:var(--mono);font-size:0.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;">Recommended Discount</div>
+        <div class="discount-track">
+          <div class="discount-thumb" id="eng-disc-thumb" style="left:0%"></div>
+        </div>
+        <div class="discount-labels"><span>0%</span><span>Auto-approve</span><span>10% L1</span><span>20% L2</span><span>30% CFO</span></div>
+
+        <!-- Optimiser output row -->
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:100px;background:var(--surface3);border-radius:var(--radius);padding:10px;text-align:center;">
+            <div style="font-family:var(--mono);font-size:1.1rem;font-weight:600;color:var(--green)" id="eng-rec-disc">0%</div>
+            <div style="font-family:var(--mono);font-size:0.62rem;color:var(--text3);margin-top:3px">Rec. Discount</div>
+          </div>
+          <div style="flex:1;min-width:100px;background:var(--surface3);border-radius:var(--radius);padding:10px;text-align:center;">
+            <div style="font-family:var(--mono);font-size:1.1rem;font-weight:600;color:var(--text)" id="eng-quoted">€1,123,010</div>
+            <div style="font-family:var(--mono);font-size:0.62rem;color:var(--text3);margin-top:3px">Quoted Annual Fee</div>
+          </div>
+          <div style="flex:1;min-width:100px;background:var(--surface3);border-radius:var(--radius);padding:10px;text-align:center;">
+            <div style="font-family:var(--mono);font-size:1.1rem;font-weight:600;color:var(--amber)" id="eng-exp-profit">€423,390</div>
+            <div style="font-family:var(--mono);font-size:0.62rem;color:var(--text3);margin-top:3px">Expected Profit</div>
+          </div>
+        </div>
+
+        <div class="guardrail-note" style="margin-top:10px;">
+          ⚡ Guardrail: ML scores fees; it never invents them. Every figure above is produced by fee_engine.py — the LLM may only narrate these numbers, not modify them.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Approval + Benchmark -->
+  <div class="panel-right">
+    <div class="section-label">Approval Routing</div>
+    <div id="eng-approval-box" class="approval-box auto">
+      <div class="approval-icon">✓</div>
+      <div class="approval-text">
+        <h4 id="eng-approval-level">Auto-Approve</h4>
+        <p id="eng-approval-detail">0% discount · Margin 47.7% · ≥ 45% floor</p>
+        <p id="eng-approver">Pricing tool (no human gate required)</p>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <div class="section-label">Margin Floor Status</div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Blended margin</span><span id="ef-margin" style="color:var(--green)">47.7%</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Floor (this level)</span><span style="color:var(--text2)">45%</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Headroom</span><span id="ef-headroom" style="color:var(--green)">+2.7 pts</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text2)">Per-service min floors</span><span class="tag tag-green">All ✓</span>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <div class="section-label">Benchmark Validation</div>
+    <div class="card">
+      <div style="font-family:var(--mono);font-size:0.68rem;color:var(--text3);margin-bottom:8px;">Market range: 5–25 bps (alt-fund administration)</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <div style="flex:1;height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--amber) 20%,var(--green) 40%,var(--green) 80%,var(--amber) 100%);border-radius:3px;position:relative;">
+          <div id="bps-marker" style="position:absolute;top:-5px;left:54.8%;width:3px;height:16px;background:#fff;border-radius:1px;transform:translateX(-50%);"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.62rem;color:var(--text3);">
+        <span>5 bps</span><span>Typical 5–15</span><span>25 bps</span>
+      </div>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:6px;">
+        <span class="tag tag-green">✓ In-range</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text2)" id="bps-actual">13.7 bps effective</span>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <div class="section-label">Cross-Tab Signals</div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text3)">Propensity (Targeting)</span><span style="color:var(--green)">0.82</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text3)">Confidence</span><span class="tag tag-green">High</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text3)">Bucket</span><span class="tag tag-amber">A — Act Now</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text3)">Account Health</span><span style="color:var(--green)">0.79</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;font-family:var(--mono);font-size:0.7rem;">
+        <span style="color:var(--text3)">Open Modules</span><span style="color:var(--amber)">ESG, Tax</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 4 — PROPOSAL & APPROVAL
+═══════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-proposal">
+
+  <!-- LEFT: Controls -->
+  <div class="panel-sidebar">
+    <div class="sidebar-header"><h3>Proposal Settings</h3></div>
+    <div class="sidebar-section">
+      <div class="field">
+        <label>Prospect Name</label>
+        <input type="text" value="Lux PE Fund I SCSp">
+      </div>
+      <div class="field">
+        <label>Prepared by (RM)</label>
+        <input type="text" value="J. Harrington">
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="text" value="June 2026">
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="section-label">LLM Generation</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:0.7rem;color:var(--text3);margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;"><span>Model</span><span style="color:var(--text2)">claude-sonnet-4-6</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Temperature</span><span style="color:var(--text2)">0.2</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Max tokens</span><span style="color:var(--text2)">1,200</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Guardrail</span><span class="tag tag-green">Active</span></div>
+      </div>
+      <div class="guardrail-note">LLM receives only the fee_engine JSON payload. It cannot alter any number.</div>
+    </div>
+    <div class="sidebar-section">
+      <button class="btn btn-primary btn-full" onclick="alert('In production: calls llm_proposal.py via FastAPI POST /generate-proposal')">⬡ Generate Proposal</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="section-label" style="margin-bottom:8px;">Export</div>
+      <button class="btn btn-secondary btn-full" style="margin-bottom:6px;">↓ Download PDF</button>
+      <button class="btn btn-secondary btn-full" style="margin-bottom:6px;">↓ Download DOCX</button>
+      <button class="btn btn-secondary btn-full">→ Push to CRM</button>
+    </div>
+  </div>
+
+  <!-- CENTRE: Proposal Document -->
+  <div class="panel-main">
+    <!-- Inline Reasoning (surfaces next to the recommendation in the tab) -->
+    <div>
+      <div class="section-label">Inline LLM Reasoning</div>
+      <div class="inline-reasoning">
+        <div class="reasoning-title"><div class="reasoning-dot"></div> Why this price — Claude's reasoning from the approved payload</div>
+        <div class="reasoning-text">
+          The deterministic engine yields €1,123,010 recurring at 13.7 effective bps — consistent with the 5–25 bps market benchmark for a complex Luxembourg PE mandate of this scope. With an incumbent relationship and no active competitor, the ML optimiser holds the recommended discount at 0%, modelling win probability at 79% and expected profit at €423,390. Bucket A signals "act now" — the pricing playbook for this account supports a confident anchor at list. The two open whitespace modules (ESG Reporting, Tax) represent a €70–90K expansion opportunity to fold into renewal discussions.
+        </div>
+        <div class="signal-chips">
+          <span class="signal-chip"><span class="sig-label">bucket: </span>A — Act Now</span>
+          <span class="signal-chip"><span class="sig-label">propensity: </span>0.82</span>
+          <span class="signal-chip"><span class="sig-label">incumbent: </span>yes</span>
+          <span class="signal-chip"><span class="sig-label">competitor: </span>no</span>
+          <span class="signal-chip"><span class="sig-label">open modules: </span>ESG, Tax</span>
+          <span class="signal-chip"><span class="sig-label">win prob: </span>79%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proposal Document -->
+    <div>
+      <div class="section-label">Client-Ready Proposal Document</div>
+      <div class="proposal-doc">
+        <div class="proposal-toolbar">
+          <div class="proposal-toolbar-left">
+            <div class="brand-dot"></div>
+            <span class="proposal-doc-title">DRAFT · Lux PE Fund I SCSp · Fee Proposal · June 2026</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <span class="tag tag-amber">Draft — Pending Approval</span>
+            <span class="badge badge-green">Guardrail Active</span>
+          </div>
+        </div>
+        <div class="proposal-body">
+          <div class="proposal-header">
+            <div class="proposal-logo">IQ-EQ · FUND SERVICES</div>
+            <div class="proposal-title">Fee Proposal — Lux PE Fund I SCSp</div>
+            <div class="proposal-subtitle">Prepared by J. Harrington · June 2026 · Privileged & Confidential</div>
+          </div>
+
+          <div class="proposal-section">
+            <div class="proposal-h2">1. Executive Summary</div>
+            <p class="proposal-p">IQ-EQ is pleased to propose a comprehensive fund services mandate for Lux PE Fund I SCSp, a complex Luxembourg-domiciled private equity structure with AUM of €820M across 18 entities and 140 investors. Based on the deterministic fee model and market validation, we recommend a total recurring annual fee of <strong>€1,123,010</strong> (effective rate: 13.7 bps), representing a blended margin of 47.7% and positioning well within the 5–25 bps market range for mandates of this complexity and scope.</p>
+          </div>
+
+          <div class="proposal-section">
+            <div class="proposal-h2">2. Fee Schedule</div>
+            <table class="proposal-table">
+              <thead><tr><th>Service Module</th><th>Fee Basis</th><th>Annual Fee (EUR)</th></tr></thead>
+              <tbody>
+                <tr><td>Fund Administration</td><td>bps on AUM (tiered)</td><td>€520,170</td></tr>
+                <tr><td>AIFM / ManCo</td><td>bps on AUM (tiered)</td><td>€240,080</td></tr>
+                <tr><td>Depositary</td><td>bps on AUM (tiered)</td><td>€160,050</td></tr>
+                <tr><td>Middle Office (T+1)</td><td>€18 / txn × 12 nav × 18 ent.</td><td>€81,950</td></tr>
+                <tr><td>Transfer Agency</td><td>€220 / investor × 140</td><td>€53,760</td></tr>
+                <tr class="proposal-total-row"><td><strong>Total Recurring / Year</strong></td><td></td><td><strong>€1,123,010</strong></td></tr>
+                <tr><td>Onboarding / Setup (one-time)</td><td>€9,000 / entity × 18</td><td>€162,000</td></tr>
+                <tr class="proposal-total-row"><td><strong>Year 1 Total</strong></td><td></td><td><strong>€1,285,010</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="guardrail-note">All figures above were produced by the deterministic fee engine. This narrative was generated by Claude Sonnet 4.6 and may only describe these numbers — it cannot alter, recompute, or approximate any fee, percentage, or monetary figure.</div>
+          </div>
+
+          <div class="proposal-section">
+            <div class="proposal-h2">3. Commercial Rationale</div>
+            <p class="proposal-p">The effective rate of 13.7 bps reflects IQ-EQ's blended, scope-inclusive pricing model for a complex, multi-entity, multi-service mandate. The Luxembourg jurisdiction loading, five-service bundle, and monthly NAV frequency collectively justify this positioning above the 5–15 bps typical band for simpler mandates.</p>
+            <p class="proposal-p">The proposed fee is validated against IQ-EQ's historical book of comparable Luxembourg PE mandates in the €600M–€1B AUM range, which cluster in the 21–24 bps fee band — suggesting the current proposal represents fair and defensible positioning for a mandate of this scope.</p>
+          </div>
+
+          <div class="proposal-section">
+            <div class="proposal-h2">4. Recommended Position &amp; Approval</div>
+            <p class="proposal-p">Given the incumbent relationship status and absence of a competing offer in this round, the ML-assisted pricing optimiser recommends quoting at list with 0% discount, modelling an 79% win probability and €423,390 expected gross profit. This quote is <strong>auto-approved</strong> under IQ-EQ's approval framework (discount 0–10%, margin ≥ 45%).</p>
+            <p class="proposal-p">Should the client negotiate scope reduction (e.g. removal of Transfer Agency), the fee adjusts proportionally per the deterministic engine — the relationship manager should offer a revised schedule rather than a flat discount.</p>
+          </div>
+
+          <div class="proposal-section">
+            <div class="proposal-h2">5. Suggested Next Step</div>
+            <p class="proposal-p">We recommend scheduling a working session with the client's CFO and COO to walk through the fee schedule line by line. Given the two unsubscribed modules (ESG Reporting at €40K/yr, Tax at cost-plus), there is an opportunity to expand scope at the point of mandate signature or at first renewal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Approval Workflow -->
+  <div class="panel-right">
+    <div class="section-label">Approval Workflow</div>
+    <div class="approval-flow">
+      <div class="approval-step done">
+        <div class="step-num">1</div>
+        <div class="step-info"><h5>Fee Engine Run</h5><p>Deterministic schedule computed · €1,123,010/yr</p></div>
+      </div>
+      <div class="approval-step done">
+        <div class="step-num">2</div>
+        <div class="step-info"><h5>ML Optimiser</h5><p>Discount sweep completed · 0% rec. · 79% win prob</p></div>
+      </div>
+      <div class="approval-step done">
+        <div class="step-num">3</div>
+        <div class="step-info"><h5>Guardrail Check</h5><p>LLM narrative validated · no hallucinated fees detected</p></div>
+      </div>
+      <div class="approval-step active">
+        <div class="step-num">4</div>
+        <div class="step-info"><h5>Auto-Approval</h5><p>0% discount · margin 47.7% · floor 45% ✓</p></div>
+      </div>
+      <div class="approval-step">
+        <div class="step-num">5</div>
+        <div class="step-info"><h5>Send to Client</h5><p>Awaiting RM review before CRM push</p></div>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <div class="section-label">Override Logging</div>
+    <div class="card" style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);">
+      If the RM overrides the recommended band, the system logs: quote date, RM name, recommended discount, actual discount, reason code. This data retrains the pricing model at the next cycle.
+      <div style="margin-top:10px;padding:8px;background:var(--surface);border-radius:3px;color:var(--text2);">
+        No override submitted for this quote.
+      </div>
+    </div>
+
+    <hr class="rule">
+    <div class="section-label">Production Roadmap</div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:0.68rem;color:var(--text3);">
+      <div style="padding:5px 0;border-bottom:1px solid var(--border);">→ Lifetime value optimisation (NPV over tenure)</div>
+      <div style="padding:5px 0;border-bottom:1px solid var(--border);">→ RFP / term-sheet auto-scoping (LLM ingest)</div>
+      <div style="padding:5px 0;border-bottom:1px solid var(--border);">→ Editable rate card + Excel round-trip</div>
+      <div style="padding:5px 0;border-bottom:1px solid var(--border);">→ Per-service discounts & year-one ramp</div>
+      <div style="padding:5px 0;">→ Feedback loop → retrain upstream models</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /.main -->
+
+<script>
+/* ═══════════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════════ */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ═══════════════════════════════════════════
+   TAB 1 — RECOMMENDATION ENGINE
+═══════════════════════════════════════════ */
+
+// Complexity formula (mirrors Doc 1 & Doc 2 spec exactly)
+function computeComplexity(mandate) {
+  const aum = mandate.aum;
+  const share = parseInt(mandate.share);
+  const regs = mandate.regs || [];
+  const svcs = mandate.svcs || [];
+  const domicile = mandate.domicile;
+  const investor = mandate.investor;
+
+  let score = 0;
+  // AUM tier (Doc 1 formula)
+  if (aum < 100) score += 0;
+  else if (aum < 300) score += 5;
+  else if (aum < 600) score += 10;
+  else if (aum < 1500) score += 15;
+  else score += 18;
+
+  // Share classes
+  if (share === 1) score += 0;
+  else if (share === 2) score += 5;
+  else if (share === 3) score += 10;
+  else if (share === 4) score += 15;
+  else score += 20;
+
+  // Regulatory scope (+4 each)
+  score += regs.length * 4;
+
+  // Domicile loading
+  const domScores = { Luxembourg: 8, Ireland: 6, Cayman: 4, Jersey: 5, Other: 3 };
+  score += domScores[domicile] || 3;
+
+  // Services (+3 each, cap at 5)
+  score += Math.min(svcs.length, 5) * 3;
+
+  // Investor base
+  const invScores = { 'Institutional EU': 4, 'Institutional US': 3, Global: 4, 'Family Office': 2 };
+  score += invScores[investor] || 2;
+
+  return Math.min(score, 100);
+}
+
+// Fee model (XGBoost proxy — deterministic approximation for demo)
+function predictFee(complexity, aum, share, regs, domicile, svcs) {
+  const baseAvg = 18.4;
+  // Complexity contribution
+  let fee = baseAvg + (complexity - 50) * 0.08;
+  // AUM volume discount
+  if (aum > 800) fee -= 1.5;
+  else if (aum > 400) fee -= 0.5;
+  // Share class premium
+  fee += (share - 1) * 0.6;
+  // Regulatory load
+  fee += regs.length * 0.4;
+  // Services
+  fee += svcs.length * 0.25;
+  // Domicile
+  if (domicile === 'Luxembourg') fee += 0.8;
+  if (domicile === 'Cayman') fee -= 0.4;
+  return Math.max(8, Math.min(35, fee));
+}
+
+function getChecked(containerId, attr) {
+  const boxes = document.querySelectorAll(`#${containerId} input[type=checkbox]:checked`);
+  return Array.from(boxes).map(b => b.value);
+}
+
+function recUpdate() {
+  const aum = parseInt(document.getElementById('rec-aum').value);
+  document.getElementById('rec-aum-display').textContent = `$${aum}M`;
+
+  const mandate = {
+    aum,
+    share: document.getElementById('rec-share').value,
+    domicile: document.getElementById('rec-domicile').value,
+    investor: document.getElementById('rec-investor').value,
+    regs: getChecked('rec-regs', 'value'),
+    svcs: getChecked('rec-services', 'value'),
+    fundType: document.getElementById('rec-fund-type').value
+  };
+
+  const cx = computeComplexity(mandate);
+  const central = predictFee(cx, aum, parseInt(mandate.share), mandate.regs, mandate.domicile, mandate.svcs);
+  const low = central - 1.5 - Math.random() * 0.5;
+  const high = central + 1.8 + Math.random() * 0.5;
+
+  // Confidence: based on how "typical" the mandate is
+  let conf = 0.85;
+  if (aum > 1500) conf -= 0.15;
+  if (mandate.domicile === 'Other') conf -= 0.12;
+  if (mandate.regs.length > 4) conf -= 0.08;
+  conf = Math.max(0.3, Math.min(0.95, conf));
+
+  window._recData = { cx, central, low, high, conf, mandate };
+  renderRecResults(cx, central, low, high, conf, mandate);
+}
+
+function renderRecResults(cx, central, low, high, conf, mandate) {
+  document.getElementById('rec-fee-range').textContent = `${Math.round(low)}–${Math.round(high)} bps`;
+  document.getElementById('rec-fee-central').textContent = `Central: ${central.toFixed(1)} bps`;
+  document.getElementById('rec-complexity').textContent = `${cx} / 100`;
+  document.getElementById('rec-conf-bar').style.width = (conf * 100) + '%';
+  document.getElementById('rec-conf-val').textContent = conf.toFixed(2);
+  document.getElementById('rec-p15').textContent = low.toFixed(1);
+  document.getElementById('rec-p50').textContent = central.toFixed(1);
+  document.getElementById('rec-p85').textContent = high.toFixed(1);
+
+  const confTag = document.getElementById('rec-conf-tag');
+  if (conf >= 0.8) { confTag.textContent = 'High'; confTag.className = 'tag tag-green'; }
+  else if (conf >= 0.6) { confTag.textContent = 'Moderate'; confTag.className = 'tag tag-amber'; }
+  else { confTag.textContent = 'Low'; confTag.className = 'tag tag-red'; }
+
+  // SHAP contributions
+  const shap = [
+    { label: 'Overall complexity', val: (cx - 50) * 0.06 },
+    { label: 'Domicile (' + mandate.domicile + ')', val: mandate.domicile === 'Luxembourg' ? 3.2 : mandate.domicile === 'Ireland' ? 1.8 : mandate.domicile === 'Cayman' ? -0.6 : 1.0 },
+    { label: 'Share class complexity', val: (parseInt(mandate.share) - 1) * 0.6 },
+    { label: 'Regulatory scope', val: mandate.regs.length * 0.38 },
+    { label: 'AUM scale (vol. discount)', val: -(Math.log(mandate.aum / 100) * 0.35) },
+    { label: 'Service bundle breadth', val: mandate.svcs.length * 0.22 }
+  ].sort((a, b) => Math.abs(b.val) - Math.abs(a.val)).slice(0, 6);
+
+  const base = 18.4;
+  document.getElementById('rec-base').textContent = `Base average: ${base.toFixed(1)} bps → adjusted to ${central.toFixed(1)} bps`;
+  const maxAbs = Math.max(...shap.map(s => Math.abs(s.val)));
+
+  document.getElementById('rec-shap-chart').innerHTML = shap.map(s => {
+    const pct = (Math.abs(s.val) / maxAbs * 45).toFixed(1);
+    const isPos = s.val >= 0;
+    const col = isPos ? 'var(--green)' : 'var(--amber)';
+    const sign = isPos ? '+' : '';
+    return `<div class="shap-row">
+      <div class="shap-label">${s.label}</div>
+      <div class="shap-bar-track">
+        <div class="shap-zero"></div>
+        <div class="shap-bar ${isPos ? 'pos' : 'neg'}" style="width:${pct}%"></div>
+      </div>
+      <div class="shap-val ${isPos ? 'pos' : 'neg'}">${sign}${s.val.toFixed(1)} bps</div>
+    </div>`;
+  }).join('');
+
+  // Comparables
+  const comps = [
+    { name: 'Ardent Cap. IV', meta: `PE · ${mandate.domicile} · $820M`, fee: Math.round(central + 0.8 + Math.random()), sim: 94 },
+    { name: 'Vega Capital Eu.', meta: `PE · ${mandate.domicile} · $680M`, fee: Math.round(central + 1.2 + Math.random()), sim: 91 },
+    { name: 'Pinnacle PE SICAV', meta: `PE · ${mandate.domicile} · $950M`, fee: Math.round(central + 2.0), sim: 88 },
+    { name: 'Meridian Fund II', meta: `PE · Ireland · $520M`, fee: Math.round(central - 0.5), sim: 83 },
+    { name: 'Atlas Capital III', meta: `PE · ${mandate.domicile} · $380M`, fee: Math.round(central - 1.2), sim: 79 }
+  ];
+  document.getElementById('rec-comps-body').innerHTML = comps.map(c =>
+    `<tr><td><div style="color:var(--text);font-size:0.8rem">${c.name}</div><div style="color:var(--text3);font-size:0.65rem">${c.meta}</div></td><td style="color:var(--green);font-size:0.82rem">${c.fee} bps</td><td><span class="sim-badge">${c.sim}%</span></td></tr>`
+  ).join('');
+
+  // Complexity detail breakdown
+  const regsStr = mandate.regs.length > 0 ? mandate.regs.join(', ') : 'None';
+  document.getElementById('rec-complexity-detail').innerHTML = `
+    <div class="card-title">Score: ${cx} / 100</div>
+    <div style="display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:0.68rem;">
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:3px;"><span style="color:var(--text3)">AUM tier</span><span style="color:var(--text2)">${mandate.aum < 100 ? 0 : mandate.aum < 300 ? 5 : mandate.aum < 600 ? 10 : 15} pts</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:3px;"><span style="color:var(--text3)">Share classes (${mandate.share})</span><span style="color:var(--text2)">${(parseInt(mandate.share)-1)*5} pts</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:3px;"><span style="color:var(--text3)">Regulatory (${mandate.regs.length} regs)</span><span style="color:var(--text2)">${mandate.regs.length * 4} pts</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:3px;"><span style="color:var(--text3)">Domicile (${mandate.domicile})</span><span style="color:var(--text2)">${{Luxembourg:8,Ireland:6,Cayman:4,Jersey:5,Other:3}[mandate.domicile] || 3} pts</span></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:var(--text3)">Services (${mandate.svcs.length})</span><span style="color:var(--text2)">${mandate.svcs.length * 3} pts</span></div>
+    </div>
+  `;
+}
+
+function runRecommendation() {
+  const btn = document.getElementById('rec-btn');
+  btn.classList.add('loading');
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    recUpdate();
+  }, 900);
+}
+
+// Init on load
+recUpdate();
+
+/* ═══════════════════════════════════════════
+   TAB 2 — COPILOT CHAT
+═══════════════════════════════════════════ */
+function chatKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+
+function sendSuggestion(el) {
+  document.getElementById('chat-input').value = el.textContent;
+  sendChat();
+}
+
+let chatTyping = false;
+function sendChat() {
+  if (chatTyping) return;
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  const msgs = document.getElementById('chat-messages');
+  // User message
+  msgs.innerHTML += `<div class="msg user"><div class="msg-avatar">RM</div><div><div class="msg-bubble">${escHtml(text)}</div><div class="msg-meta" style="justify-content:flex-end">Just now</div></div></div>`;
+
+  // Typing indicator
+  const typingId = 'typing-' + Date.now();
+  msgs.innerHTML += `<div class="msg ai" id="${typingId}"><div class="msg-avatar">AI</div><div><div class="msg-bubble" style="color:var(--text3);font-family:var(--mono);font-size:0.75rem;">Retrieving comparable mandates...</div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  chatTyping = true;
+  setTimeout(() => {
+    const typing = document.getElementById(typingId);
+    if (typing) typing.remove();
+    const reply = generateCopilotReply(text);
+    msgs.innerHTML += `<div class="msg ai"><div class="msg-avatar">AI</div><div><div class="msg-bubble">${reply.html}</div><div class="msg-meta">${reply.meta}</div></div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+    chatTyping = false;
+  }, 1400);
+}
+
+function generateCopilotReply(q) {
+  const ql = q.toLowerCase();
+  if (ql.includes('discount') || ql.includes('rm') || ql.includes('manager')) {
+    return {
+      html: `<strong>Exception Governance — RM Discount Analysis (last 12 months)</strong><br>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;font-family:var(--mono);font-size:0.7rem;">
+        <thead><tr style="border-bottom:1px solid var(--border);color:var(--text3)"><th style="padding:4px 6px;text-align:left">RM</th><th style="padding:4px 6px;text-align:right">Avg Disc.</th><th style="padding:4px 6px;text-align:right">Exceptions</th><th style="padding:4px 6px;text-align:right">Margin Impact</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">S. Hartmann</td><td style="padding:5px 6px;text-align:right;color:var(--red)">18.4%</td><td style="padding:5px 6px;text-align:right">7</td><td style="padding:5px 6px;text-align:right;color:var(--red)">−€142K</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">M. Okafor</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">12.1%</td><td style="padding:5px 6px;text-align:right">4</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">−€87K</td></tr>
+          <tr><td style="padding:5px 6px;color:var(--text)">J. Harrington</td><td style="padding:5px 6px;text-align:right;color:var(--green)">6.3%</td><td style="padding:5px 6px;text-align:right">2</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">−€34K</td></tr>
+        </tbody>
+      </table><br>S. Hartmann shows the highest average discount at 18.4% — above the L1 threshold. 3 of their 7 exceptions breached the 40% margin floor, requiring Level 2 sign-off.`,
+      meta: 'EXCEPTION_GOVERNANCE · 3 RMs analysed · mandate log 2025–2026'
+    };
+  }
+  if (ql.includes('summary') || ql.includes('emea') || ql.includes('health')) {
+    return {
+      html: `<strong>EMEA Pricing Health Summary</strong><br><br>
+The EMEA book of 126 Won mandates shows an average effective fee of <strong>19.2 bps</strong> against a complexity-weighted benchmark of 21.4 bps — a portfolio-wide gap of 2.2 bps representing an estimated <strong>€1.8M in unrealised annual margin</strong>.<br><br>
+<strong>Concentration risk:</strong> 58% of revenue sits in Luxembourg PE structures; any regulatory change to AIFMD or SFDR-8 directly affects this cohort.<br><br>
+<strong>Upcoming renewals (next 90 days):</strong> 4 mandates up for renewal, including two above €500M AUM. Recommended action: trigger a complexity re-score before renewal conversations.<br><br>
+<strong>Exception rate:</strong> 12% of mandates carry below-floor pricing from historical discounts — flagged for correction at next renewal cycle.`,
+      meta: 'EXECUTIVE_SUMMARY · 126 Won mandates · EMEA scope'
+    };
+  }
+  if (ql.includes('renewal') || ql.includes('90 days')) {
+    return {
+      html: `<strong>Upcoming Mandate Renewals (next 90 days)</strong><br>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;font-family:var(--mono);font-size:0.7rem;">
+        <thead><tr style="border-bottom:1px solid var(--border);color:var(--text3)"><th style="padding:4px 6px;text-align:left">Mandate</th><th style="padding:4px 6px;text-align:right">AUM</th><th style="padding:4px 6px;text-align:right">Current fee</th><th style="padding:4px 6px;text-align:right">Renewal date</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">Ardent Capital IV</td><td style="padding:5px 6px;text-align:right">€820M</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">21 bps</td><td style="padding:5px 6px;text-align:right">Jul 2026</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">Nordic Infra Holding</td><td style="padding:5px 6px;text-align:right">€380M</td><td style="padding:5px 6px;text-align:right;color:var(--green)">17 bps</td><td style="padding:5px 6px;text-align:right">Aug 2026</td></tr>
+          <tr><td style="padding:5px 6px;color:var(--text)">Beacon Real Assets</td><td style="padding:5px 6px;text-align:right">€310M</td><td style="padding:5px 6px;text-align:right;color:var(--green)">15 bps</td><td style="padding:5px 6px;text-align:right">Aug 2026</td></tr>
+        </tbody>
+      </table>`,
+      meta: 'COMPARABLE_SEARCH · 3 upcoming renewals found'
+    };
+  }
+  if (ql.includes('below 20') || ql.includes('above') || ql.includes('show') || ql.includes('search')) {
+    return {
+      html: `<strong>Luxembourg PE mandates above $300M, priced below 20 bps:</strong><br>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;font-family:var(--mono);font-size:0.7rem;">
+        <thead><tr style="border-bottom:1px solid var(--border);color:var(--text3)"><th style="padding:4px 6px;text-align:left">Mandate</th><th style="padding:4px 6px;text-align:right">AUM</th><th style="padding:4px 6px;text-align:right">Fee</th><th style="padding:4px 6px;text-align:right">Outcome</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 6px;color:var(--text)">Meridian RE Opps</td><td style="padding:5px 6px;text-align:right">€520M</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">18 bps</td><td style="padding:5px 6px;text-align:right"><span style="color:var(--green)">Won</span></td></tr>
+          <tr><td style="padding:5px 6px;color:var(--text)">Clearwater Infra II</td><td style="padding:5px 6px;text-align:right">€440M</td><td style="padding:5px 6px;text-align:right;color:var(--amber)">16 bps</td><td style="padding:5px 6px;text-align:right"><span style="color:var(--red)">Lost</span></td></tr>
+        </tbody>
+      </table><br>
+      2 mandates found. Note: Clearwater Infra II was lost (loss reason: Capability). The 16 bps quote was competitive but IQ-EQ was not shortlisted operationally.`,
+      meta: 'COMPARABLE_SEARCH · 2 records matched · filters: LU, PE/Infra, AUM>300M, fee<20bps'
+    };
+  }
+  // Generic fee recommendation fallback
+  return {
+    html: `I've retrieved 8 comparable mandates from the knowledge base to answer your query. Based on a similarity threshold of >0.70, the fee range that best fits the described parameters is:<br>
+    <div class="fee-range-pill" style="margin:8px 0;">${Math.round(17 + Math.random()*4)}–${Math.round(22 + Math.random()*5)} bps</div>
+    Confidence: <strong>0.${Math.floor(70 + Math.random()*20)}</strong> · Based on ${Math.floor(5 + Math.random()*4)} comparable mandates.
+    <div class="msg-sources" style="margin-top:8px;">
+      <span class="source-chip">M-042</span>
+      <span class="source-chip">M-089</span>
+      <span class="source-chip">M-017</span>
+    </div>`,
+    meta: 'FEE_RECOMMENDATION · claude-sonnet-4-6 · RAG grounded'
+  };
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ═══════════════════════════════════════════
+   TAB 3 — FEE ENGINE
+═══════════════════════════════════════════ */
+const JUR = { LU:1.00, NL:0.95, FR:1.08, IT:1.12 };
+const FT  = { PE:1.15, Infra:1.10, RealEstate:1.05, Debt:1.00, Hedge:1.25 };
+const COSTS = { fund_admin:0.55, aifm:0.45, depositary:0.50, middle_office:0.62, transfer_ag:0.58, esg_report:0.40 };
+const MINFEE = { fund_admin:45000, aifm:60000, depositary:35000, middle_office:50000, transfer_ag:25000, esg_report:40000 };
+const MODULES = {
+  fund_admin:   { name:'Fund Administration',   basis:'bps_aum', rate:6.5 },
+  aifm:         { name:'AIFM / ManCo',          basis:'bps_aum', rate:3.0 },
+  depositary:   { name:'Depositary',            basis:'bps_aum', rate:2.0 },
+  middle_office:{ name:'Middle Office (T+1)',   basis:'per_txn', rate:18  },
+  transfer_ag:  { name:'Transfer Agency',       basis:'per_inv', rate:220 },
+  esg_report:   { name:'ESG Reporting',         basis:'fixed',   rate:40000 }
+};
+
+function aumTier(aum) {
+  if (aum < 100e6) return 1.00;
+  if (aum < 500e6) return 0.85;
+  if (aum < 1000e6) return 0.70;
+  return 0.55;
+}
+
+function engineUpdate() {
+  const jur  = document.getElementById('eng-jur').value;
+  const ft   = document.getElementById('eng-type').value;
+  const cx   = document.getElementById('eng-cx').value;
+  const aumM = parseInt(document.getElementById('eng-aum').value);
+  const ents = parseInt(document.getElementById('eng-ents').value);
+  const invs = parseInt(document.getElementById('eng-invs').value);
+  const nav  = document.getElementById('eng-nav').value;
+  const navTxn = nav === 'monthly' ? 12 : 4;
+  const aum  = aumM * 1e6;
+  const cxm  = cx === 'complex' ? 1.35 : 1.0;
+  const tier = aumTier(aum);
+  const jPrem = JUR[jur] || 1.0;
+  const fPrem = FT[ft]  || 1.0;
+
+  document.getElementById('eng-aum-display').textContent  = `€${aumM}M`;
+  document.getElementById('eng-ents-display').textContent = `${ents} entities`;
+  document.getElementById('eng-invs-display').textContent = `${invs} investors`;
+
+  const modules = ['fund_admin','aifm','depositary','middle_office','transfer_ag','esg_report'].filter(m => document.getElementById('eng-' + m) && document.getElementById('eng-' + m).checked);
+
+  let rows = []; let recurring = 0; let totalCost = 0;
+  for (const mid of modules) {
+    const m = MODULES[mid];
+    const rate = m.rate * jPrem * fPrem;
+    let fee = 0;
+    if (m.basis === 'bps_aum') fee = aum * (rate / 10000) * tier * cxm;
+    else if (m.basis === 'per_txn') fee = rate * navTxn * ents * cxm;
+    else if (m.basis === 'per_inv') fee = rate * invs * cxm;
+    else fee = rate;
+    fee = Math.max(fee, MINFEE[mid] || 0);
+    fee = Math.round(fee);
+    recurring += fee;
+    totalCost += Math.round(fee * (COSTS[mid] || 0.5));
+    rows.push({ name: m.name, basis: m.basis, rate: rate.toFixed(2), fee });
+  }
+
+  const setup = Math.round(9000 * jPrem * ents);
+  const margin = recurring > 0 ? ((recurring - totalCost) / recurring * 100) : 0;
+  const effBps = aum > 0 ? (recurring / aum * 10000) : 0;
+
+  // Render fee table
+  let tbody = rows.map(r => `<tr><td>${r.name}</td><td style="font-size:0.68rem;">${r.basis}</td><td>${r.basis === 'bps_aum' ? r.rate + ' bps' : r.basis === 'per_txn' ? '€' + r.rate + '/txn' : r.basis === 'per_inv' ? '€' + r.rate + '/inv' : '—'}</td><td>€${r.fee.toLocaleString()}</td></tr>`).join('');
+  tbody += `<tr class="fee-total-row"><td colspan="3">Total Recurring / Year</td><td>€${recurring.toLocaleString()}</td></tr>`;
+  tbody += `<tr><td colspan="3">Onboarding / Setup (€9k × ${ents} ent.)</td><td>€${setup.toLocaleString()}</td></tr>`;
+  tbody += `<tr class="fee-total-row"><td colspan="3">Year 1 Total</td><td>€${(recurring+setup).toLocaleString()}</td></tr>`;
+  document.getElementById('eng-fee-body').innerHTML = tbody;
+
+  document.getElementById('eng-recurring').textContent = '€' + recurring.toLocaleString();
+  document.getElementById('eng-bps').textContent = effBps.toFixed(1) + ' bps';
+  document.getElementById('eng-margin').textContent = margin.toFixed(1) + '%';
+  document.getElementById('eng-year1').textContent = '€' + (recurring + setup).toLocaleString();
+  document.getElementById('ef-margin').textContent = margin.toFixed(1) + '%';
+  document.getElementById('ef-margin').style.color = margin >= 45 ? 'var(--green)' : margin >= 35 ? 'var(--amber)' : 'var(--red)';
+
+  const headroom = (margin - 45).toFixed(1);
+  document.getElementById('ef-headroom').textContent = (headroom > 0 ? '+' : '') + headroom + ' pts';
+  document.getElementById('ef-headroom').style.color = headroom > 0 ? 'var(--green)' : 'var(--red)';
+
+  // BPS benchmark marker
+  const bpsPct = Math.min(100, Math.max(0, (effBps - 5) / 20 * 100));
+  document.getElementById('bps-marker').style.left = bpsPct + '%';
+  document.getElementById('bps-actual').textContent = effBps.toFixed(1) + ' bps effective';
+
+  window._engData = { recurring, margin, effBps, ents, aum };
+  updateOptimiser();
+}
+
+let dealCtx = { incumbent: true, competitor: false };
+
+function toggleDeal(key, el) {
+  el.classList.toggle('on');
+  dealCtx[key] = el.classList.contains('on');
+  updateOptimiser();
+}
+
+function updateOptimiser() {
+  if (!window._engData) return;
+  const { recurring, margin, effBps } = window._engData;
+  const { incumbent, competitor } = dealCtx;
+
+  // Simplified P(win) model mirroring Doc 3 logit formula
+  function pWin(disc) {
+    const price_term  = 8.5 * (disc - 0.12);
+    const inc_term    = incumbent  ? 1.7 : 0;
+    const comp_term   = competitor ? -1.5 : 0;
+    const logit = 0.12 + price_term + inc_term + comp_term;
+    return 1 / (1 + Math.exp(-logit));
+  }
+
+  const blendedCostRatio = 1 - margin / 100;
+  let best = null; let bestEV = -Infinity;
+  for (let d = 0; d <= 0.30; d += 0.01) {
+    const quoted = recurring * (1 - d);
+    const cost   = recurring * blendedCostRatio;
+    const m      = quoted > 0 ? (quoted - cost) / quoted * 100 : 0;
+    if (m < 40) continue; // margin floor
+    const p  = pWin(d);
+    const ev = p * (quoted - cost);
+    if (ev > bestEV) { bestEV = ev; best = { d, p, quoted: Math.round(quoted), m, ev: Math.round(ev) }; }
+  }
+  if (!best) best = { d: 0, p: pWin(0), quoted: recurring, m: margin, ev: 0 };
+
+  const pct = (best.p * 100).toFixed(0);
+  const discPct = (best.d * 100).toFixed(0);
+
+  document.getElementById('eng-win-bar').style.width = (best.p * 100) + '%';
+  document.getElementById('eng-win-prob').textContent = pct + '%';
+  document.getElementById('eng-win-sub').textContent = `Win probability at ${discPct}% discount`;
+  document.getElementById('eng-rec-disc').textContent = discPct + '%';
+  document.getElementById('eng-quoted').textContent = '€' + best.quoted.toLocaleString();
+  document.getElementById('eng-exp-profit').textContent = '€' + best.ev.toLocaleString();
+
+  // Discount thumb
+  const thumbPct = Math.min(100, best.d / 0.30 * 100);
+  document.getElementById('eng-disc-thumb').style.left = thumbPct + '%';
+
+  // Approval routing
+  const disc = best.d * 100;
+  const box = document.getElementById('eng-approval-box');
+  const level = document.getElementById('eng-approval-level');
+  const detail = document.getElementById('eng-approval-detail');
+  const approver = document.getElementById('eng-approver');
+
+  if (disc < 10) {
+    box.className = 'approval-box auto';
+    level.textContent = 'Auto-Approve';
+    detail.textContent = `${discPct}% discount · Margin ${best.m.toFixed(1)}% · ≥ 45% floor`;
+    approver.textContent = 'Pricing tool (no human gate required)';
+  } else if (disc < 20) {
+    box.className = 'approval-box l1';
+    level.textContent = 'Level 1 — Pricing Manager';
+    detail.textContent = `${discPct}% discount · Margin ${best.m.toFixed(1)}% · ≥ 40% floor`;
+    approver.textContent = 'Route to: Pricing Manager for sign-off';
+  } else {
+    box.className = 'approval-box l2';
+    level.textContent = 'Level 2 — Regional Commercial Head';
+    detail.textContent = `${discPct}% discount · Margin ${best.m.toFixed(1)}%`;
+    approver.textContent = 'Route to: Regional Commercial Head';
+  }
+}
+
+// Scenario loader
+document.getElementById('eng-scenario').addEventListener('change', function() {
+  const s = this.value;
+  const map = {
+    lux_pe:   { jur:'LU', type:'PE',        cx:'complex',  aum:820, ents:18, invs:140, nav:'monthly',   mods:['fund_admin','aifm','depositary','middle_office','transfer_ag'] },
+    nl_inf:   { jur:'NL', type:'Infra',      cx:'standard', aum:430, ents:9,  invs:60,  nav:'quarterly', mods:['fund_admin','aifm','esg_report'] },
+    fr_re:    { jur:'FR', type:'RealEstate', cx:'complex',  aum:610, ents:24, invs:210, nav:'monthly',   mods:['fund_admin','depositary','transfer_ag'] },
+    it_debt:  { jur:'IT', type:'Debt',       cx:'standard', aum:180, ents:6,  invs:35,  nav:'quarterly', mods:['fund_admin','aifm'] }
+  };
+  const sc = map[s];
+  if (!sc) return;
+  document.getElementById('eng-jur').value = sc.jur;
+  document.getElementById('eng-type').value = sc.type;
+  document.getElementById('eng-cx').value = sc.cx;
+  document.getElementById('eng-aum').value = sc.aum;
+  document.getElementById('eng-ents').value = sc.ents;
+  document.getElementById('eng-invs').value = sc.invs;
+  document.getElementById('eng-nav').value = sc.nav;
+  ['fund_admin','aifm','depositary','middle_office','transfer_ag','esg_report'].forEach(m => {
+    const el = document.getElementById('eng-' + m);
+    if (el) el.checked = sc.mods.includes(m);
+  });
+  engineUpdate();
+});
+
+// Init
+engineUpdate();
+</script>
+</body>
+</html>

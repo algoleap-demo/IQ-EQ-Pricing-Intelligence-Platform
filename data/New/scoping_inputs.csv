@@ -1,0 +1,76 @@
+scenario_id,account_id,prospect_name,jurisdiction,fund_type,num_entities,num_investors,aum_eur,nav_frequency,complexity,modules,propensity,confidence,bucket,account_health,next_best_action,open_modules,strategic_fit
+SCN_001,ACME-EU-90001,Nordic Horizon Wealth (90001),FR,Infra,19,457,3194583667.01162,quarterly,standard,fund_admin|aifm|depositary|esg_report,0.816,high,B,0.4754,expand,fund_admin,0.8387
+SCN_002,ACME-EU-90002,Silverstone Ventures (90002),NL,Hedge,1,444,229643061.2603301,quarterly,complex,fund_admin,0.203,med,D,0.8754,develop,fund_admin,0.7716
+SCN_003,ACME-EU-90003,Summit Trust (90003),NL,PE,30,118,1210269174.6282623,quarterly,complex,fund_admin|transfer_ag,0.855,low,A,0.5579,new,fund_admin|aifm|depositary|esg_report,0.4591
+SCN_004,ACME-EU-90004,Vanguard Legacy (90004),FR,PE,19,260,4231886890.0238,monthly,complex,fund_admin,0.444,med,A,0.7218,develop,fund_admin|middle_office|depositary,0.583
+SCN_005,ACME-EU-90005,Pioneer Equities (90005),NL,Hedge,15,441,2405827423.6063666,annual,complex,fund_admin|aifm|depositary,0.539,low,C,0.8633,develop,fund_admin|transfer_ag,0.2568
+SCN_006,ACME-EU-90006,Summit Trust (90006),IE,RealEstate,20,415,3202636792.6978354,monthly,standard,fund_admin|transfer_ag,0.134,high,A,0.7498,develop,fund_admin|middle_office|depositary,0.6123
+SCN_007,ACME-EU-90007,Rhone Global Partners (90007),LU,Debt,28,253,2436741631.8752484,quarterly,complex,fund_admin|middle_office|depositary,0.558,low,D,0.7636,expand,fund_admin,0.3252
+SCN_008,ACME-EU-90008,Crestview Asset (90008),UK,Infra,7,256,2878922426.232528,monthly,standard,fund_admin|middle_office|depositary,0.765,med,D,0.747,new,fund_admin|depositary,0.4229
+SCN_009,ACME-EU-90009,Silverstone Ventures (90009),IT,PE,26,184,2095439667.724177,quarterly,standard,fund_admin,0.132,high,C,0.8348,develop,fund_admin|depositary,0.5802
+SCN_010,ACME-EU-90010,Luminara Equity (90010),NL,Hedge,13,470,2892289127.0715,monthly,complex,fund_admin|transfer_ag,0.187,low,C,0.5998,expand,fund_admin|depositary,0.4169
+SCN_011,ACME-EU-90011,Azure Blue Fund (90011),IE,Debt,8,207,4888510209.931115,annual,complex,fund_admin|transfer_ag,0.716,med,A,0.5711,expand,fund_admin|aifm|depositary,0.5599
+SCN_012,ACME-EU-90012,Marathon Growth (90012),NL,PE,8,317,3884686966.0640655,quarterly,complex,fund_admin,0.168,high,D,0.487,develop,fund_admin|aifm|depositary|esg_report,0.4508
+SCN_013,ACME-EU-90013,Alpine Peak Capital (90013),FR,RealEstate,14,370,4496343077.490847,quarterly,standard,fund_admin|middle_office|depositary,0.474,med,A,0.6109,expand,fund_admin|depositary,0.4286
+SCN_014,ACME-EU-90014,Obsidian Capital (90014),NL,RealEstate,27,246,4649660410.866987,monthly,complex,fund_admin,0.11,low,C,0.886,expand,fund_admin,0.8386
+SCN_015,ACME-EU-90015,Rhone Global Partners (90015),IT,RealEstate,16,214,1470523406.1115978,quarterly,complex,fund_admin|depositary,0.682,med,B,0.3956,develop,fund_admin|aifm|depositary|esg_report,0.2754
+SCN_016,ACME-EU-90016,Marathon Growth (90016),IT,Infra,25,255,652920849.6458205,monthly,complex,fund_admin|aifm|depositary,0.715,med,A,0.4073,expand,fund_admin,0.8413
+SCN_017,ACME-EU-90017,Rhone Global Partners (90017),IE,Debt,28,267,1153717972.052809,monthly,complex,fund_admin|depositary,0.256,high,B,0.5439,develop,fund_admin|aifm|depositary,0.1177
+SCN_018,ACME-EU-90018,Luminara Equity (90018),UK,Debt,4,424,2600006273.7052536,annual,standard,fund_admin|depositary,0.464,low,B,0.4047,new,fund_admin|middle_office|depositary,0.7685
+SCN_019,ACME-EU-90019,Nordic Horizon Wealth (90019),IE,PE,17,199,1337024502.4073462,monthly,standard,fund_admin|aifm|depositary|esg_report,0.841,high,C,0.9134,develop,fund_admin|middle_office|depositary,0.6651
+SCN_020,ACME-EU-90020,Nordic Horizon Wealth (90020),LU,PE,13,18,4145532656.4836392,quarterly,complex,fund_admin|aifm|depositary,0.205,high,B,0.3093,expand,fund_admin,0.2849
+SCN_021,ACME-EU-90021,Vanguard Legacy (90021),NL,Debt,19,95,2122775333.034978,monthly,complex,fund_admin|aifm|depositary,0.473,high,D,0.395,develop,fund_admin|transfer_ag,0.8953
+SCN_04,ACME-EU-90022,Ironclad Holdings (90022),IT,Debt,22,187,2917708923.0,quarterly,standard,fund_admin,0.098,med,C,0.4555,develop,aifm|depositary|middle_office|transfer_ag|esg_report,0.1227
+SCN_023,ACME-EU-90023,Obsidian Capital (90023),LU,RealEstate,2,219,2211562424.5930014,quarterly,complex,fund_admin|middle_office|depositary,0.212,low,A,0.5419,new,fund_admin|aifm|depositary,0.9315
+SCN_01,ACME-EU-90024,Silverstone Ventures (90024),LU,PE,6,62,3615468111.0,quarterly,complex,fund_admin|aifm|depositary|esg_report,0.588,high,B,0.4665,expand,middle_office|transfer_ag,0.8601
+SCN_025,ACME-EU-90025,Solaris Institutional (90025),IT,Infra,25,295,1681417720.336409,quarterly,complex,fund_admin,0.608,med,D,0.5513,expand,fund_admin|aifm|depositary,0.3297
+SCN_026,ACME-EU-90026,Vanguard Legacy (90026),FR,Hedge,3,202,3006629535.4486217,monthly,standard,fund_admin|aifm|depositary,0.263,low,D,0.3476,develop,fund_admin|aifm|depositary,0.7894
+SCN_027,ACME-EU-90027,Nexus Capital EU (90027),FR,Hedge,19,31,3874288213.867666,annual,standard,fund_admin|aifm|depositary|esg_report,0.15,high,B,0.339,expand,fund_admin|middle_office|depositary,0.286
+SCN_028,ACME-EU-90028,Rhone Global Partners (90028),NL,Debt,30,255,129838475.6887462,quarterly,complex,fund_admin|middle_office|depositary,0.41,med,D,0.5292,develop,fund_admin|aifm|depositary,0.4398
+SCN_029,ACME-EU-90029,Vanguard Legacy (90029),NL,Debt,10,355,4409681152.502258,annual,complex,fund_admin|middle_office|depositary,0.178,low,B,0.7584,expand,fund_admin,0.7401
+SCN_030,ACME-EU-90030,Nordic Horizon Wealth (90030),LU,RealEstate,14,390,540467270.3906131,monthly,complex,fund_admin|aifm|depositary,0.537,low,C,0.534,expand,fund_admin,0.4941
+SCN_031,ACME-EU-90031,Nexus Capital EU (90031),UK,RealEstate,23,78,1405708953.7815351,monthly,complex,fund_admin|depositary,0.65,high,C,0.4343,new,fund_admin|transfer_ag,0.7045
+SCN_03,ACME-EU-90032,Vertex Portfolio (90032),FR,Debt,17,156,3899661486.0,quarterly,complex,fund_admin|depositary,0.586,med,B,0.6223,new,aifm|middle_office|transfer_ag|esg_report,0.4827
+SCN_033,ACME-EU-90033,Obsidian Capital (90033),FR,RealEstate,30,279,4808327632.614214,annual,standard,fund_admin|aifm|depositary|esg_report,0.151,low,A,0.6056,new,fund_admin|middle_office|depositary,0.3684
+SCN_034,ACME-EU-90034,Aragon Strategic (90034),IT,Hedge,26,483,4690103050.520907,annual,standard,fund_admin|aifm|depositary,0.746,low,A,0.6644,develop,fund_admin,0.8976
+SCN_035,ACME-EU-90035,Silverstone Ventures (90035),FR,Infra,28,47,3950389779.4127135,quarterly,complex,fund_admin|transfer_ag,0.893,med,A,0.3136,expand,fund_admin|middle_office|depositary,0.2856
+SCN_036,ACME-EU-90036,Luminara Equity (90036),FR,PE,13,271,4786061634.38532,monthly,complex,fund_admin|transfer_ag,0.211,low,B,0.5763,expand,fund_admin|aifm|depositary,0.7045
+SCN_037,ACME-EU-90037,Rhone Global Partners (90037),UK,Infra,23,500,1522112234.5625775,annual,complex,fund_admin|depositary,0.584,med,A,0.3151,new,fund_admin,0.7265
+SCN_038,ACME-EU-90038,Nexus Capital EU (90038),NL,Infra,22,480,3869709685.765789,monthly,complex,fund_admin|transfer_ag,0.199,med,C,0.6967,expand,fund_admin|middle_office|depositary,0.157
+SCN_039,ACME-EU-90039,Marathon Growth (90039),IT,RealEstate,16,453,3615923362.627965,quarterly,standard,fund_admin|transfer_ag,0.233,med,D,0.4918,develop,fund_admin|aifm|depositary,0.8154
+SCN_040,ACME-EU-90040,Vanguard Legacy (90040),IT,Debt,8,470,2712246324.8709464,annual,complex,fund_admin|aifm|depositary|esg_report,0.487,high,B,0.5891,expand,fund_admin|aifm|depositary,0.2226
+SCN_041,ACME-EU-90041,Aragon Strategic (90041),UK,RealEstate,13,252,1136188983.145825,monthly,standard,fund_admin|aifm|depositary,0.805,low,A,0.46,new,fund_admin,0.4868
+SCN_042,ACME-EU-90042,Solaris Institutional (90042),IT,PE,20,149,3784345312.715954,quarterly,complex,fund_admin|aifm|depositary,0.285,high,C,0.3391,expand,fund_admin|aifm|depositary,0.6046
+SCN_02,ACME-EU-90043,Vertex Portfolio (90043),NL,Infra,10,150,1909158696.0,quarterly,standard,fund_admin|aifm|depositary,0.482,high,B,0.631,new,middle_office|transfer_ag|esg_report,0.4772
+SCN_044,ACME-EU-90044,Luminara Equity (90044),UK,Infra,24,78,4475610174.021611,quarterly,standard,fund_admin|aifm|depositary|esg_report,0.357,med,B,0.3052,expand,fund_admin|aifm|depositary,0.8294
+SCN_045,ACME-EU-90045,Pioneer Equities (90045),LU,PE,20,25,3574209819.1985784,annual,standard,fund_admin|middle_office|depositary,0.682,high,D,0.5855,expand,fund_admin|transfer_ag,0.9487
+SCN_046,ACME-EU-90046,Rhone Global Partners (90046),IE,PE,25,326,4077573630.343054,monthly,standard,fund_admin,0.856,high,C,0.4881,new,fund_admin|aifm|depositary|esg_report,0.1056
+SCN_047,ACME-EU-90047,Crestview Asset (90047),IE,RealEstate,3,85,3108132772.293431,annual,complex,fund_admin|transfer_ag,0.19,med,C,0.4242,expand,fund_admin|aifm|depositary|esg_report,0.5829
+SCN_048,ACME-EU-90048,Solaris Institutional (90048),IT,Infra,7,189,1442954163.4001274,monthly,standard,fund_admin|transfer_ag,0.838,low,C,0.4411,develop,fund_admin|middle_office|depositary,0.54
+SCN_049,ACME-EU-90049,Azure Blue Fund (90049),LU,RealEstate,27,38,2516703222.977571,annual,standard,fund_admin|aifm|depositary|esg_report,0.541,med,A,0.8911,new,fund_admin|transfer_ag,0.9407
+SCN_050,ACME-EU-90050,Luminara Equity (90050),NL,Debt,9,342,1207599988.6830568,monthly,standard,fund_admin|aifm|depositary,0.448,low,C,0.4787,new,fund_admin|depositary,0.9097
+SCN_051,ACME-EU-90051,Northwind Wealth (90051),LU,Infra,30,489,3708786296.8001,monthly,standard,fund_admin|transfer_ag,0.33,med,D,0.4161,develop,fund_admin|transfer_ag,0.859
+SCN_052,ACME-EU-90052,Granite Ventures (90052),LU,RealEstate,22,174,3683410185.9634,monthly,complex,fund_admin|aifm|depositary|esg_report,0.726,med,A,0.8252,develop,fund_admin|transfer_ag,0.4235
+SCN_053,ACME-EU-90053,Harbor Wealth (90053),IT,Debt,26,207,152866908.3126,annual,standard,fund_admin|transfer_ag,0.578,high,B,0.8071,expand,fund_admin|middle_office|depositary,0.8817
+SCN_054,ACME-EU-90054,Vega Holdings (90054),LU,Debt,26,259,2807980334.4413,annual,complex,fund_admin|depositary,0.129,high,A,0.6084,develop,fund_admin|aifm|depositary|esg_report,0.8653
+SCN_055,ACME-EU-90055,Cobalt Capital (90055),LU,PE,22,233,2947971356.644,annual,complex,fund_admin|aifm|depositary|esg_report,0.194,low,B,0.3184,develop,fund_admin|transfer_ag,0.5051
+SCN_056,ACME-EU-90056,Aurora Partners (90056),IT,Hedge,8,261,1703891580.5239,quarterly,standard,fund_admin|middle_office|depositary,0.604,med,C,0.8729,develop,fund_admin|aifm|depositary,0.8591
+SCN_057,ACME-EU-90057,Keystone Holdings (90057),FR,Debt,1,283,514642541.4932,quarterly,complex,fund_admin|aifm|depositary|esg_report,0.836,low,D,0.5026,new,fund_admin|middle_office|depositary,0.257
+SCN_058,ACME-EU-90058,Lyra Equity (90058),IE,PE,28,187,4238081854.2719,annual,standard,fund_admin|middle_office|depositary,0.39,med,C,0.4508,develop,fund_admin|middle_office|depositary,0.5733
+SCN_059,ACME-EU-90059,Onyx Holdings (90059),IT,RealEstate,3,127,2682995544.9077,monthly,complex,fund_admin|aifm|depositary,0.161,med,C,0.3109,develop,fund_admin|depositary,0.7406
+SCN_060,ACME-EU-90060,Pioneer Asset Mgmt (90060),IT,Infra,26,224,4147705702.608,annual,standard,fund_admin|depositary,0.654,high,A,0.5845,new,fund_admin|aifm|depositary|esg_report,0.1809
+SCN_061,ACME-EU-90061,Cascade Wealth (90061),NL,Hedge,24,178,232938620.7437,quarterly,complex,fund_admin|transfer_ag,0.801,high,C,0.3414,new,fund_admin|aifm|depositary|esg_report,0.3543
+SCN_062,ACME-EU-90062,Atlas Ventures (90062),UK,PE,19,477,4277167334.1917,quarterly,standard,fund_admin|transfer_ag,0.368,low,D,0.9072,new,fund_admin|depositary,0.5946
+SCN_063,ACME-EU-90063,Beacon Asset Mgmt (90063),IE,Infra,2,436,2269237870.6327,annual,standard,fund_admin|aifm|depositary|esg_report,0.784,high,B,0.7945,new,fund_admin|transfer_ag,0.1453
+SCN_064,ACME-EU-90064,Crimson Equity (90064),UK,PE,19,141,1778932418.3367,monthly,complex,fund_admin|middle_office|depositary,0.809,high,D,0.942,new,fund_admin|depositary,0.5919
+SCN_065,ACME-EU-90065,Delta Wealth (90065),IT,Hedge,29,320,2672562825.6404,quarterly,standard,fund_admin|transfer_ag,0.236,low,A,0.4707,develop,fund_admin|aifm|depositary|esg_report,0.7196
+SCN_066,ACME-EU-90066,Evergreen Wealth (90066),IE,Hedge,22,379,1899759387.0212,monthly,standard,fund_admin|middle_office|depositary,0.429,high,A,0.5563,new,fund_admin|aifm|depositary|esg_report,0.6468
+SCN_067,ACME-EU-90067,Falcon Capital (90067),IE,Debt,28,167,1148324167.5327,annual,complex,fund_admin|middle_office|depositary,0.616,med,C,0.5967,develop,fund_admin|depositary,0.901
+SCN_068,ACME-EU-90068,Gateway Wealth (90068),LU,Infra,23,350,1341633416.3746,monthly,complex,fund_admin|middle_office|depositary,0.103,med,A,0.5725,develop,fund_admin|transfer_ag,0.6853
+SCN_069,ACME-EU-90069,Helios Holdings (90069),IT,PE,21,411,3278571571.8132,monthly,complex,fund_admin|middle_office|depositary,0.338,high,C,0.3777,expand,fund_admin|middle_office|depositary,0.179
+SCN_070,ACME-EU-90070,Ironwood Wealth (90070),NL,Hedge,7,497,1327341311.8243,quarterly,complex,fund_admin,0.139,med,D,0.6684,new,fund_admin|middle_office|depositary,0.7795
+SCN_071,ACME-EU-90071,Juniper Holdings (90071),UK,RealEstate,23,360,4489523126.478,quarterly,standard,fund_admin,0.303,low,B,0.624,expand,fund_admin|transfer_ag,0.691
+SCN_072,ACME-EU-90072,Kestrel Partners (90072),IE,Infra,16,213,4986639586.8338,quarterly,standard,fund_admin|depositary,0.639,high,C,0.6811,develop,fund_admin|depositary,0.7629
+SCN_073,ACME-EU-90073,Loxley Ventures (90073),IT,PE,6,500,3779887659.0386,monthly,complex,fund_admin,0.109,high,A,0.7167,new,fund_admin,0.1961
+SCN_074,ACME-EU-90074,Magnus Holdings (90074),NL,Infra,5,494,3961228504.3574,monthly,complex,fund_admin,0.686,high,D,0.9447,new,fund_admin|aifm|depositary,0.4509
+SCN_075,ACME-EU-90075,Nimbus Investments (90075),LU,Infra,26,350,1910569955.3867,annual,standard,fund_admin|middle_office|depositary,0.2,low,C,0.5942,develop,fund_admin|depositary,0.4125

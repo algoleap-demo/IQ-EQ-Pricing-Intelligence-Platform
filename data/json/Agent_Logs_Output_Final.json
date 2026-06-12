@@ -1,0 +1,242 @@
+﻿{
+    "phase_2_account_planning":  [
+                                     {
+                                         "status":  "START",
+                                         "time":  "14:02:00",
+                                         "message":  "Account Planning Phase Initiated",
+                                         "agent":  "AG-ORCH"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:01",
+                                         "message":  "Loading profile data for top 50 selected targets...",
+                                         "agent":  "AG-DATA"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:03",
+                                         "message":  "Drafting strategic briefs for 15 Bucket A accounts (High Priority).",
+                                         "agent":  "AG-BRIEF"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:04",
+                                         "message":  "Drafting strategic briefs for 20 Bucket B accounts (Nurture).",
+                                         "agent":  "AG-BRIEF"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:05",
+                                         "message":  "Drafting strategic briefs for 15 Bucket C accounts (Maintenance).",
+                                         "agent":  "AG-BRIEF"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:06",
+                                         "message":  "Analyzing recent news signals for hook generation...",
+                                         "agent":  "AG-CALL"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:08",
+                                         "message":  "Synthesizing tactical call plans, discovery questions, and objection handling.",
+                                         "agent":  "AG-CALL"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:10",
+                                         "message":  "Generating specialized pitch scripts for PIAO and Institutional segments.",
+                                         "agent":  "AG-CALL"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:12",
+                                         "message":  "Validating tone and compliance against internal playbooks.",
+                                         "agent":  "AG-VALID"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:13",
+                                         "message":  "Validation Passed. No high-risk language detected.",
+                                         "agent":  "AG-VALID"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:02:14",
+                                         "message":  "Compiling Markdown briefs into payload.",
+                                         "agent":  "AG-FMT"
+                                     },
+                                     {
+                                         "status":  "END",
+                                         "time":  "14:02:15",
+                                         "message":  "Account Planning Complete. Briefs generated.",
+                                         "agent":  "AG-ORCH"
+                                     }
+                                 ],
+    "phase_1_targeting_triage":  [
+                                     {
+                                         "status":  "START",
+                                         "time":  "14:00:00",
+                                         "message":  "Targeting \u0026 Triage Phase Initiated",
+                                         "agent":  "AG-ORCH"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:01",
+                                         "message":  "Connecting to primary data warehouse...",
+                                         "agent":  "AG-DATA"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:02",
+                                         "message":  "Ingested 1,500 raw accounts from synth_raw_data_large.json",
+                                         "agent":  "AG-DATA"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:03",
+                                         "message":  "Data cleansing complete. 1,482 records valid.",
+                                         "agent":  "AG-DATA"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:04",
+                                         "message":  "Loading XGBoost Propensity Model (xgb_propensity_v1.pkl)...",
+                                         "agent":  "AG-ML"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:05",
+                                         "message":  "Scoring Batch 1/3 (500 records)...",
+                                         "agent":  "AG-ML"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:06",
+                                         "message":  "Scoring Batch 2/3 (500 records)...",
+                                         "agent":  "AG-ML"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:06",
+                                         "message":  "Scoring Batch 3/3 (482 records)...",
+                                         "agent":  "AG-ML"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:07",
+                                         "message":  "Propensity Model execution complete. Mean score: 0.42",
+                                         "agent":  "AG-ML"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:08",
+                                         "message":  "Invoking LLM for semantic evaluation on top 50 candidates.",
+                                         "agent":  "AG-REASON"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:09",
+                                         "message":  "Synthesized business logic for ACME-EU-90001 (Nordic Horizon Wealth).",
+                                         "agent":  "AG-REASON"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:10",
+                                         "message":  "Assigned Priority Buckets: 15 Bucket A, 20 Bucket B, 15 Bucket C.",
+                                         "agent":  "AG-REASON"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:11",
+                                         "message":  "ISO 42001 Guardrails: Verifying decision boundaries...",
+                                         "agent":  "AG-VALID"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:12",
+                                         "message":  "Zero hallucinations detected. Data types verified.",
+                                         "agent":  "AG-VALID"
+                                     },
+                                     {
+                                         "status":  "PROCESSING",
+                                         "time":  "14:00:13",
+                                         "message":  "Formatting 50 payloads to structured JSON format.",
+                                         "agent":  "AG-FMT"
+                                     },
+                                     {
+                                         "status":  "END",
+                                         "time":  "14:00:14",
+                                         "message":  "Targeting \u0026 Triage Complete. Ready for Planning.",
+                                         "agent":  "AG-ORCH"
+                                     }
+                                 ],
+    "phase_3_whitespace_analysis":  [
+                                        {
+                                            "status":  "START",
+                                            "time":  "14:05:00",
+                                            "message":  "Whitespace Analysis Phase Initiated",
+                                            "agent":  "AG-ORCH"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:01",
+                                            "message":  "Ingesting historic product usage and deal size metrics.",
+                                            "agent":  "AG-DATA"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:03",
+                                            "message":  "Calculating service penetration gaps across top accounts.",
+                                            "agent":  "AG-WS"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:05",
+                                            "message":  "Projecting revenue lift. Total calculated Pipeline: â‚¬17.00M.",
+                                            "agent":  "AG-WS"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:06",
+                                            "message":  "Ranking top product opportunities (ESG Navigator, Tax Shield, etc.).",
+                                            "agent":  "AG-WS"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:08",
+                                            "message":  "Clustering whitespace targets into 5 behavioral groups.",
+                                            "agent":  "AG-CAMP"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:10",
+                                            "message":  "Generating 5 tailored marketing campaign templates.",
+                                            "agent":  "AG-CAMP"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:11",
+                                            "message":  "Checking cross-sell restrictions and geographical limitations.",
+                                            "agent":  "AG-VALID"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:12",
+                                            "message":  "Validation clear. Opportunities aligned with firm capability.",
+                                            "agent":  "AG-VALID"
+                                        },
+                                        {
+                                            "status":  "PROCESSING",
+                                            "time":  "14:05:13",
+                                            "message":  "Aggregating pipeline metrics to dashboard structure.",
+                                            "agent":  "AG-FMT"
+                                        },
+                                        {
+                                            "status":  "END",
+                                            "time":  "14:05:14",
+                                            "message":  "Whitespace Analysis Complete. Campaigns ready.",
+                                            "agent":  "AG-ORCH"
+                                        }
+                                    ]
+}

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQ-EQ Pricing Intelligence — Full Project Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1117;
+    --paper: #f7f5f0;
+    --cream: #ede9e0;
+    --green-dark: #1A4A2E;
+    --green-mid: #2d7a4f;
+    --green-bright: #5BAD72;
+    --amber: #c97e2a;
+    --amber-light: #f5e8cc;
+    --red: #b03a2e;
+    --blue: #1a3a5c;
+    --blue-light: #d6e4f0;
+    --rule: #c8c0b0;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Syne', sans-serif;
+    --serif: 'Lora', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--green-dark);
+    color: #fff;
+    display: flex; align-items: center; gap: 0;
+    padding: 0 2rem;
+    height: 52px;
+    border-bottom: 3px solid var(--green-bright);
+    overflow-x: auto;
+  }
+  nav a {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    white-space: nowrap;
+    padding: 0 1rem; height: 52px; display: flex; align-items: center;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    transition: color 0.2s, background 0.2s;
+  }
+  nav a:first-child { border-left: 1px solid rgba(255,255,255,0.12); }
+  nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .nav-brand {
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 800;
+    color: var(--green-bright); letter-spacing: 0.04em;
+    margin-right: 1.5rem; white-space: nowrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-dark);
+    color: #fff;
+    padding: 5rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(91,173,114,0.04) 20px, rgba(91,173,114,0.04) 21px
+    );
+  }
+  .hero-tag {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+    color: var(--green-bright); text-transform: uppercase;
+    border: 1px solid var(--green-bright); display: inline-block;
+    padding: 0.25rem 0.75rem; border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--sans); font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 800; line-height: 1.1;
+    max-width: 700px; margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--green-bright); }
+  .hero-sub {
+    font-family: var(--serif); font-style: italic;
+    font-size: 1.1rem; color: rgba(255,255,255,0.7);
+    max-width: 600px; margin-bottom: 2.5rem;
+  }
+  .doc-pills { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .doc-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(91,173,114,0.4);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-family: var(--mono); font-size: 0.72rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .doc-pill strong { color: var(--green-bright); display: block; font-size: 0.85rem; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-num {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--green-bright); letter-spacing: 0.08em;
+    background: rgba(91,173,114,0.1);
+    border: 1px solid rgba(91,173,114,0.3);
+    padding: 0.15rem 0.5rem; border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: var(--sans); font-size: 1.7rem; font-weight: 700;
+    color: var(--green-dark);
+  }
+  .section h3 {
+    font-family: var(--sans); font-size: 1.15rem; font-weight: 700;
+    color: var(--ink); margin: 2rem 0 0.75rem;
+  }
+  .section h4 {
+    font-family: var(--mono); font-size: 0.85rem; font-weight: 500;
+    color: var(--green-mid); text-transform: uppercase;
+    letter-spacing: 0.06em; margin: 1.5rem 0 0.5rem;
+  }
+  p { margin-bottom: 0.9rem; }
+
+  /* ── DOC BANNER ── */
+  .doc-banner {
+    background: var(--green-dark); color: #fff;
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2px;
+    display: inline-block; margin-bottom: 0.5rem;
+  }
+  .doc-banner.doc2 { background: var(--blue); }
+  .doc-banner.doc3 { background: var(--amber); color: var(--ink); }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid; gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+    border-top: 3px solid var(--green-bright);
+  }
+  .card.amber { border-top-color: var(--amber); }
+  .card.blue { border-top-color: var(--blue); }
+  .card.red { border-top-color: var(--red); }
+  .card-label {
+    font-family: var(--mono); font-size: 0.68rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--green-mid); margin-bottom: 0.5rem;
+  }
+  .card h3 { font-family: var(--sans); font-size: 1rem; margin: 0 0 0.6rem; }
+  .card p { font-size: 0.9rem; margin: 0; line-height: 1.5; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  thead th {
+    background: var(--green-dark); color: #fff;
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.7rem 1rem; text-align: left;
+  }
+  tbody tr { border-bottom: 1px solid var(--cream); }
+  tbody tr:hover { background: var(--cream); }
+  td { padding: 0.65rem 1rem; vertical-align: top; line-height: 1.5; }
+  td:first-child { font-family: var(--mono); font-size: 0.82rem; color: var(--green-mid); white-space: nowrap; }
+
+  /* ── CODE ── */
+  .code-block {
+    background: #0e1117; color: #d4e8d0;
+    font-family: var(--mono); font-size: 0.8rem;
+    padding: 1.25rem 1.5rem; border-radius: 4px;
+    border-left: 3px solid var(--green-bright);
+    overflow-x: auto; line-height: 1.6;
+    margin: 1rem 0;
+  }
+  code {
+    font-family: var(--mono); font-size: 0.85em;
+    background: var(--cream); padding: 0.1em 0.4em;
+    border-radius: 3px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-left: 4px solid var(--green-bright);
+    background: rgba(91,173,114,0.08);
+    padding: 1rem 1.25rem;
+    border-radius: 0 4px 4px 0;
+    margin: 1.25rem 0;
+    font-style: italic; font-size: 0.95rem;
+  }
+  .callout.amber {
+    border-color: var(--amber);
+    background: var(--amber-light);
+  }
+  .callout.blue {
+    border-color: var(--blue);
+    background: var(--blue-light);
+  }
+  .callout.red {
+    border-color: var(--red);
+    background: #faeae8;
+  }
+  .callout strong { font-style: normal; font-family: var(--sans); font-size: 0.85rem; display: block; margin-bottom: 0.3rem; }
+
+  /* ── LIST ── */
+  ul.styled { list-style: none; padding: 0; }
+  ul.styled li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative; font-size: 0.92rem;
+  }
+  ul.styled li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--green-bright); font-size: 0.75rem;
+    top: 0.55rem;
+  }
+
+  ol.styled { padding-left: 1.5rem; }
+  ol.styled li { padding: 0.3rem 0; font-size: 0.92rem; }
+
+  /* ── PHASE TIMELINE ── */
+  .phase-list { border-left: 2px solid var(--green-bright); margin: 1.25rem 0 1.25rem 0.5rem; }
+  .phase-item { padding: 0.75rem 0 0.75rem 1.5rem; position: relative; }
+  .phase-item::before {
+    content: '';
+    position: absolute; left: -5px; top: 1.1rem;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green-bright);
+  }
+  .phase-item h4 { margin: 0 0 0.3rem; }
+  .phase-item p { margin: 0; font-size: 0.88rem; }
+
+  /* ── METRIC ROW ── */
+  .metric-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.25rem 0; }
+  .metric {
+    background: var(--green-dark); color: #fff;
+    border-radius: 4px; padding: 1rem 1.25rem; flex: 1; min-width: 140px;
+    text-align: center;
+  }
+  .metric .val {
+    font-family: var(--sans); font-size: 1.8rem; font-weight: 800;
+    color: var(--green-bright); display: block; line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .metric .lbl { font-family: var(--mono); font-size: 0.7rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media(max-width: 720px) { .two-col { grid-template-columns: 1fr; } nav { gap: 0; } }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block; font-family: var(--mono); font-size: 0.68rem;
+    padding: 0.1rem 0.5rem; border-radius: 2px; margin: 0.15rem;
+    background: var(--cream); color: var(--green-dark);
+    border: 1px solid var(--rule);
+  }
+  .tag.green { background: rgba(91,173,114,0.15); border-color: var(--green-bright); color: var(--green-dark); }
+  .tag.amber { background: var(--amber-light); border-color: var(--amber); color: #7a4a10; }
+  .tag.blue { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+  /* ── PRINT ── */
+  @media print { nav { display: none; } .hero { print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">IQEQ · Pricing</span>
+  <a href="#overview">Overview</a>
+  <a href="#doc1">Doc 1 · AI Rec</a>
+  <a href="#doc2">Doc 2 · Copilot</a>
+  <a href="#doc3">Doc 3 · POC Engine</a>
+  <a href="#cross-tab">Cross-tab</a>
+  <a href="#shared">Shared Architecture</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#build">Build Guide</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Privileged &amp; Confidential · Algoleap · June 2026</div>
+  <h1>IQ-EQ <span>Pricing Intelligence</span><br>Complete Project Overview</h1>
+  <div class="hero-sub">A master reference synthesising all three specification documents — every detail, every component, every step.</div>
+  <div class="doc-pills">
+    <div class="doc-pill"><strong>Doc 1</strong>AI-Assisted Pricing Recommendation · ML Model (XGBoost + SHAP + LLM)</div>
+    <div class="doc-pill"><strong>Doc 2</strong>Pricing Intelligence Copilot · RAG Chat Interface</div>
+    <div class="doc-pill"><strong>Doc 3</strong>Pricing Engine POC · End-to-end Platform + Run-of-Show</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 0 — STRATEGIC OVERVIEW -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="overview">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§0</span>
+    <h2>Strategic Overview — What &amp; Why</h2>
+  </div>
+
+  <div class="callout">
+    <strong>The Core Problem</strong>
+    IQ-EQ prices bespoke fund administration mandates deal by deal. Each is structurally different (fund type, domicile, AUM, regulatory load, service scope). Pricing knowledge lives in spreadsheets and senior heads — when those people leave, the knowledge leaves. Relationship managers start from the last deal they remembered, not the best comparable. A new RM in any jurisdiction starts from zero.
+  </div>
+
+  <p>Algoleap is building a <strong>Pricing Intelligence Platform</strong> for IQ-EQ to solve this. The three documents describe three interlocking parts of the same platform, positioned as a single engine rather than separate tools.</p>
+
+  <div class="card-grid" style="margin-top:2rem;">
+    <div class="card">
+      <div class="card-label">Document 1</div>
+      <h3>AI-Assisted Pricing Recommendation</h3>
+      <p>An ML model (XGBoost + SHAP) that takes mandate parameters and returns a data-driven fee recommendation, confidence score, explainability breakdown, and comparable deal set. 13-day intern build guide.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-label">Document 2</div>
+      <h3>Pricing Intelligence Copilot</h3>
+      <p>A RAG (Retrieval-Augmented Generation) chat interface for RMs. Query historical pricing data in plain English and receive grounded, cited answers. 12-day intern build guide.</p>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Document 3</div>
+      <h3>Pricing Engine POC</h3>
+      <p>The end-to-end platform spec positioning pricing as the 4th tab in the existing RevOps engine. Includes full scripts, 4 demo scenarios, a 30-minute run-of-show, and production roadmap.</p>
+    </div>
+  </div>
+
+  <h3>The Platform Sentence</h3>
+  <div class="callout amber">
+    <strong>Verbatim from Doc 3 — say this once, out loud in the demo:</strong>
+    "We price the relationship over its life and expansion path — who to pursue, how healthy the account is, where the whitespace sits — and we feed the outcome back to sharpen the next prediction."
+  </div>
+
+  <p>Pricing is explicitly positioned as the <em>fourth step</em> of an existing engine: <strong>Who</strong> to pursue (Targeting) → <strong>How</strong> to plan the account (Account Planning) → <strong>Where</strong> the whitespace is (Whitespace) → <strong>How much</strong> to charge (Pricing).</p>
+
+  <h3>Scope Boundary</h3>
+  <ul class="styled">
+    <li>The account-aware continuation (pre-filling from existing engine data) applies to <strong>existing-client expansion and renewals only</strong>.</li>
+    <li>New-logo pricing has no account history — it uses manual scope entry and is deliberately NOT tied to the earlier engine.</li>
+    <li>No external market data in v1 — benchmarks only against IQ-EQ's own history.</li>
+    <li>No automatic fee-setting — all pricing changes require human approval.</li>
+    <li>LLM never computes or alters a financial number — it only narrates what the deterministic engine produced.</li>
+  </ul>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 1 — DOCUMENT 1 -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="doc1">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§1</span>
+    <h2>Document 1 — AI-Assisted Pricing Recommendation Engine</h2>
+  </div>
+  <span class="doc-banner">Doc 1 · XGBoost + SHAP + LLM</span>
+
+  <h3>What It Produces</h3>
+  <p>Given a new mandate's parameters, the system returns exactly five things:</p>
+  <ul class="styled">
+    <li>A <strong>recommended fee range in basis points</strong> (e.g. 20–24 bps) with a central point estimate</li>
+    <li>A <strong>confidence score (0–1)</strong> based on density of comparable historical mandates</li>
+    <li>A <strong>SHAP-based explainability breakdown</strong> — which factors drive the fee up or down and by how much</li>
+    <li>The <strong>top comparable mandates</strong> from history that support the recommendation</li>
+    <li>A <strong>natural language narrative</strong> the RM can read, understand, and use in a client conversation</li>
+  </ul>
+
+  <h3>Five-Component Architecture</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>What it does</th><th>Technology</th></tr></thead>
+      <tbody>
+        <tr><td>Data pipeline</td><td>Ingest, clean and feature-engineer mandate data</td><td>Python · pandas · dbt · Snowflake</td></tr>
+        <tr><td>ML model</td><td>Predict fee (bps) from mandate features</td><td>XGBoost regressor · scikit-learn</td></tr>
+        <tr><td>SHAP explainability</td><td>Explain which features drive each prediction</td><td>SHAP library · TreeExplainer</td></tr>
+        <tr><td>LLM narrative layer</td><td>Translate model output into plain English</td><td>Claude Sonnet / GPT-4o · Anthropic SDK</td></tr>
+        <tr><td>API + UI</td><td>Expose the system to relationship managers</td><td>FastAPI · React · Snowflake connector</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Request Flow (Step by Step)</h3>
+  <div class="phase-list">
+    <div class="phase-item"><h4>1. RM Input</h4><p>RM fills in mandate parameters in the UI or submits via API.</p></div>
+    <div class="phase-item"><h4>2. Feature Engineering</h4><p>Parameters are feature-engineered into the model input vector.</p></div>
+    <div class="phase-item"><h4>3. XGBoost Prediction</h4><p>Model predicts a fee (bps) with a prediction interval (p15, p50, p85).</p></div>
+    <div class="phase-item"><h4>4. SHAP Explanation</h4><p>SHAP TreeExplainer computes feature contributions for that specific prediction.</p></div>
+    <div class="phase-item"><h4>5. Context Assembly</h4><p>Model output + SHAP values + top comparable mandates are assembled.</p></div>
+    <div class="phase-item"><h4>6. LLM Narration</h4><p>LLM generates a plain English recommendation summary.</p></div>
+    <div class="phase-item"><h4>7. Response</h4><p>Returned to UI: fee range, confidence, SHAP chart data, narrative, comps.</p></div>
+  </div>
+
+  <div class="callout">
+    <strong>Why XGBoost + SHAP, not a Neural Network?</strong>
+    XGBoost is right for this problem: tabular data, ~200–500 training records, need for explainability. Neural networks need thousands of records to generalise and are black boxes. XGBoost is transparent, fast, and SHAP gives exact feature attributions — which matters enormously for a pricing tool where the RM needs to explain the number to a client.
+  </div>
+
+  <!-- TRAINING DATA & FEATURES -->
+  <h3>Training Data — 13 Mandate Features</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Description</th><th>Type / Range</th></tr></thead>
+      <tbody>
+        <tr><td>fund_type</td><td>PE / PD / RE / HF / Infrastructure</td><td>Categorical (5 values)</td></tr>
+        <tr><td>domicile</td><td>Luxembourg / Cayman / Ireland / Jersey / Other</td><td>Categorical (5 values)</td></tr>
+        <tr><td>aum_usd_m</td><td>Target AUM in USD millions</td><td>Numeric (50–2,000)</td></tr>
+        <tr><td>share_classes</td><td>Number of share classes</td><td>Integer (1–8)</td></tr>
+        <tr><td>reg_count</td><td>Number of regulatory obligations</td><td>Integer (0–6)</td></tr>
+        <tr><td>service_count</td><td>Number of bundled services</td><td>Integer (1–5)</td></tr>
+        <tr><td>currency_count</td><td>Number of reporting currencies</td><td>Integer (1–5)</td></tr>
+        <tr><td>investor_base</td><td>Institutional EU / US / Global / Family Office</td><td>Categorical (4 values)</td></tr>
+        <tr><td>has_aifmd</td><td>AIFMD obligation present</td><td>Binary (0/1)</td></tr>
+        <tr><td>has_sfdr</td><td>SFDR Article 8 or 9 obligation</td><td>Binary (0/1)</td></tr>
+        <tr><td>has_depositary</td><td>Depositary service included</td><td>Binary (0/1)</td></tr>
+        <tr><td>complexity_score</td><td>Pre-computed complexity score (Section 4)</td><td>Integer (0–100)</td></tr>
+        <tr><td>fee_bps</td><td>TARGET VARIABLE — agreed fee in basis points</td><td>Numeric (5–35) — LABEL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FEATURE ENGINEERING -->
+  <h3>Feature Engineering Transformations</h3>
+  <div class="callout red">
+    <strong>Critical Warning:</strong>
+    The StandardScaler must be fit ONLY on training data and then saved to disk (scaler.pkl). At inference time, load the saved scaler — NEVER refit on the new request. This is one of the most common mistakes and causes silent prediction errors.
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Transformation</th><th>Implementation</th></tr></thead>
+      <tbody>
+        <tr><td>One-hot encode fund_type</td><td><code>pd.get_dummies(df['fund_type'])</code> — 5 binary columns</td></tr>
+        <tr><td>One-hot encode domicile</td><td><code>pd.get_dummies(df['domicile'])</code> — 5 binary columns</td></tr>
+        <tr><td>One-hot encode investor_base</td><td><code>pd.get_dummies(df['investor_base'])</code> — 4 binary columns</td></tr>
+        <tr><td>Log-transform aum_usd_m</td><td><code>np.log1p(df['aum_usd_m'])</code> — compresses AUM distribution</td></tr>
+        <tr><td>Scale numeric features</td><td>sklearn StandardScaler on 6 numeric fields</td></tr>
+        <tr><td>Interaction: AUM × complexity</td><td>New column: log_aum × complexity_score — captures high-complexity large-AUM discount</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMPLEXITY SCORE -->
+  <h3>Complexity Scoring Formula (0–100 Scale)</h3>
+  <p>The <code>complexity_score</code> is deterministic — same inputs always produce the same score. It is both a model feature AND a standalone signal shown in the UI.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Scoring Logic</th><th>Max pts</th></tr></thead>
+      <tbody>
+        <tr><td>AUM tier</td><td>&lt;$100M=0, $100–300M=5, $300–600M=10, $600M–1.5B=15, &gt;$1.5B=18</td><td>18</td></tr>
+        <tr><td>Share classes</td><td>1=0, 2=5, 3=10, 4=15, 5+=20</td><td>20</td></tr>
+        <tr><td>Regulatory scope</td><td>+4 per regulation (AIFMD, FATCA, MiFID II, SFDR-8, SFDR-9, DORA)</td><td>24</td></tr>
+        <tr><td>Domicile loading</td><td>Luxembourg=8, Ireland=6, Cayman=4, Jersey=5, Other=3</td><td>8</td></tr>
+        <tr><td>Service bundle</td><td>+3 per service (Fund admin, Depositary, AIFM, Inv. reporting, Tax)</td><td>15</td></tr>
+        <tr><td>Currency count</td><td>1=0, 2=3, 3=6, 4+=9</td><td>9</td></tr>
+        <tr><td>Investor base</td><td>Inst. EU=4, Inst. US=3, Global=4, Family Office=2</td><td>4</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ML MODEL SPEC -->
+  <h3>XGBoost Model Configuration</h3>
+  <div class="two-col">
+    <div>
+      <h4>Hyperparameters (starting point)</h4>
+      <div class="code-block">objective: 'reg:squarederror'
+n_estimators: 200
+max_depth: 4        # shallow → prevents overfitting
+learning_rate: 0.05
+subsample: 0.8
+colsample_bytree: 0.8
+min_child_weight: 3  # conservative
+reg_alpha: 0.1       # L1 regularisation
+reg_lambda: 1.0      # L2 regularisation
+random_state: 42</div>
+    </div>
+    <div>
+      <h4>Model Evaluation Targets</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>CV RMSE</td><td>&lt; 2.5 bps (5-fold CV)</td></tr>
+            <tr><td>R²</td><td>&gt; 0.75 on held-out test</td></tr>
+            <tr><td>MAE</td><td>&lt; 2.0 bps</td></tr>
+            <tr><td>Interval coverage</td><td>80–90% within p15–p85</td></tr>
+            <tr><td>Top-2 features</td><td>complexity_score and aum_usd_m</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3>Prediction Intervals (Three Models)</h3>
+  <p>XGBoost doesn't natively produce prediction intervals. Three separate models are trained:</p>
+  <ul class="styled">
+    <li><strong>model_p50</strong> — <code>objective='reg:squarederror'</code> — central estimate (e.g. 22.1 bps)</li>
+    <li><strong>model_p15</strong> — <code>objective='reg:quantileerror', quantile_alpha=0.15</code> — lower bound (e.g. 19.8 bps)</li>
+    <li><strong>model_p85</strong> — <code>objective='reg:quantileerror', quantile_alpha=0.85</code> — upper bound (e.g. 24.4 bps)</li>
+  </ul>
+  <p>The UI then shows: <strong>"20–24 bps"</strong> (rounded to nearest integer).</p>
+
+  <h3>Confidence Score Algorithm</h3>
+  <p>Uses K-Nearest Neighbours (k=8) on training data. Confidence = <code>1 - (std of neighbour fees / mean of neighbour fees)</code>.</p>
+  <ul class="styled">
+    <li>High confidence (>0.80): neighbours have very similar fees — well-supported prediction</li>
+    <li>Low confidence (&lt;0.60): sparse region — unusual mandate, treat as indicative</li>
+    <li>Luxembourg PE at $400M → should score &gt;0.78</li>
+    <li>$1.8B Mauritius HF → should score &lt;0.65</li>
+  </ul>
+
+  <!-- SHAP -->
+  <h3>SHAP Explainability</h3>
+  <p>SHAP (SHapley Additive exPlanations) attributes the predicted fee to individual features for each specific mandate. This lets the RM say: <em>"The Luxembourg domicile adds 3.2 bps, the three share classes add 2.1 bps, and the AIFMD obligation adds 1.8 bps."</em></p>
+
+  <div class="callout red">
+    <strong>SHAP Identity Check (must always pass):</strong>
+    sum(shap_values) + base_value ≈ model_p50.predict(X_new) within 0.01 bps. This verifies the explainability is consistent with the prediction.
+  </div>
+
+  <h4>Human-Readable Feature Label Mapping</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Model feature name</th><th>Human-readable label</th></tr></thead>
+      <tbody>
+        <tr><td>domicile_Luxembourg</td><td>Luxembourg domicile loading</td></tr>
+        <tr><td>log_aum</td><td>AUM scale (volume discount)</td></tr>
+        <tr><td>share_classes</td><td>Share class complexity</td></tr>
+        <tr><td>reg_count</td><td>Regulatory obligation count</td></tr>
+        <tr><td>has_aifmd</td><td>AIFMD compliance requirement</td></tr>
+        <tr><td>has_sfdr</td><td>SFDR reporting requirement</td></tr>
+        <tr><td>has_depositary</td><td>Depositary service bundle</td></tr>
+        <tr><td>complexity_score</td><td>Overall mandate complexity</td></tr>
+        <tr><td>log_aum_x_complexity</td><td>High-complexity large-AUM factor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>SHAP UI Display</h4>
+  <ul class="styled">
+    <li>Top 5 SHAP drivers as a <strong>horizontal bar chart</strong> (Recharts)</li>
+    <li>Positive contributions = <span style="color:var(--green-mid)">■ green</span> (fees up), negative = <span style="color:var(--amber)">■ amber</span> (fees down)</li>
+    <li>Each bar labelled with human-readable name and bps contribution (e.g. +2.8 bps)</li>
+    <li>Header: <em>"Starting from the average of X bps, your mandate adjusts as follows:"</em></li>
+  </ul>
+
+  <!-- LLM NARRATIVE -->
+  <h3>LLM Narrative Layer</h3>
+  <div class="two-col">
+    <div>
+      <h4>LLM Settings</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Model</td><td>claude-sonnet-4-6 (primary) / gpt-4o (fallback)</td></tr>
+            <tr><td>Temperature</td><td>0.2 — slight creativity for natural prose</td></tr>
+            <tr><td>Max tokens</td><td>300 — 3–4 sentences max</td></tr>
+            <tr><td>Top-p</td><td>0.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h4>Output Rules (System Prompt)</h4>
+      <ul class="styled">
+        <li>Only use provided data — no invented numbers</li>
+        <li>Always state fee range and confidence level</li>
+        <li>Name top 2–3 drivers in plain English (not model jargon)</li>
+        <li>If confidence &lt;0.65, flag as "indicative"</li>
+        <li>End with a <strong>negotiation note</strong> (e.g. "If client reduces share classes, fee can move to lower end")</li>
+        <li>Exactly 3–4 sentences. No bullet points.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMPARABLE MANDATE RETRIEVAL -->
+  <h3>Comparable Mandate Retrieval</h3>
+  <ul class="styled">
+    <li>Each historical mandate embedded using <strong>OpenAI text-embedding-3-small</strong> (1,536 dims)</li>
+    <li>Embeddings stored in <strong>Pinecone</strong> (index: <code>iqeq-pricing-recs</code>)</li>
+    <li>At inference: embed the new mandate, query Pinecone for top-8 by cosine similarity</li>
+    <li>Filter: only Won mandates with similarity &gt; 0.70</li>
+    <li>Return top-5 after filtering, with similarity score displayed as a badge</li>
+  </ul>
+
+  <!-- DOC 1 COST & TIMELINE -->
+  <h3>Cost Estimate (Demo Build)</h3>
+  <div class="metric-row">
+    <div class="metric"><span class="val">~$0.01</span><span class="lbl">Embeddings (160 mandates)</span></div>
+    <div class="metric"><span class="val">~$1.20</span><span class="lbl">LLM dev testing (~400 calls)</span></div>
+    <div class="metric"><span class="val">~$0.18</span><span class="lbl">LLM demo calls (~60)</span></div>
+    <div class="metric"><span class="val">~$1.50</span><span class="lbl">Total estimated cost</span></div>
+  </div>
+
+  <h3>13-Day Timeline</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Days</th><th>Phase</th><th>Deliverable</th></tr></thead>
+      <tbody>
+        <tr><td>1–2</td><td>Data &amp; scoring</td><td>200-record CSV with complexity scores</td></tr>
+        <tr><td>3–4</td><td>Model training</td><td>Three XGBoost models saved, evaluation metrics printed</td></tr>
+        <tr><td>5–6</td><td>Embedding &amp; retrieval</td><td>Pinecone loaded, comparable retrieval tested</td></tr>
+        <tr><td>7–8</td><td>LLM narrative</td><td>Narrative generator producing 3–4 sentence summaries</td></tr>
+        <tr><td>9–10</td><td>Inference pipeline &amp; API</td><td>recommend_fee() end to end, FastAPI running</td></tr>
+        <tr><td>11–12</td><td>React UI</td><td>Input form + recommendation panel rendering correctly</td></tr>
+        <tr><td>13</td><td>Demo prep &amp; handover</td><td>12 mandates tested, Loom video recorded, README complete</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 2 — DOCUMENT 2 -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="doc2">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§2</span>
+    <h2>Document 2 — Pricing Intelligence Copilot</h2>
+  </div>
+  <span class="doc-banner doc2">Doc 2 · RAG Chat Interface</span>
+
+  <h3>What the Copilot Does</h3>
+  <ul class="styled">
+    <li>Accepts <strong>natural language questions</strong> about historical mandate pricing</li>
+    <li>Retrieves the most comparable historical mandates using <strong>vector similarity search</strong></li>
+    <li>Returns a <strong>recommended fee range</strong> with confidence score and complexity breakdown</li>
+    <li>Explains <em>why</em> — which factors drive the fee up or down (SHAP-style)</li>
+    <li>Answers <strong>portfolio questions</strong>: which mandates are under-priced? which are up for renewal?</li>
+    <li>Generates <strong>executive pricing summaries</strong> on demand</li>
+  </ul>
+
+  <div class="callout blue">
+    <strong>RAG — Why It Matters</strong>
+    RAG (Retrieval-Augmented Generation) means the LLM never guesses. Every response is grounded in IQ-EQ's actual mandate history. If no comparable mandates exist, the system says so. This is what makes the output trustworthy and auditable — not general AI knowledge.
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <h3>Four-Layer Architecture</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Layer</th><th>What it does</th><th>Technologies</th></tr></thead>
+      <tbody>
+        <tr><td>Layer 1 — Data</td><td>Ingest, clean and structure historical mandate data</td><td>Python · dbt · PostgreSQL / Snowflake</td></tr>
+        <tr><td>Layer 2 — Vector store</td><td>Embeds mandate records for semantic similarity search</td><td>OpenAI embeddings · Pinecone / pgvector</td></tr>
+        <tr><td>Layer 3 — LLM reasoning</td><td>Routes queries, retrieves context, generates responses</td><td>Claude / GPT-4o · LangChain / LlamaIndex</td></tr>
+        <tr><td>Layer 4 — UI</td><td>Chat interface and dashboard for end users</td><td>React · FastAPI · Power BI (optional)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DATA SCHEMA -->
+  <h3>Mandate Knowledge Base Schema</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Description</th><th>Required?</th></tr></thead>
+      <tbody>
+        <tr><td>mandate_id</td><td>Unique identifier</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>fund_name</td><td>Fund name (can be anonymised)</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>fund_type</td><td>PE / PD / RE / HF / Infrastructure / Other</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>domicile</td><td>Luxembourg / Cayman / Ireland / Jersey / etc.</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>aum_usd</td><td>Target AUM in USD at time of mandate</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>share_classes</td><td>Number of share classes</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>investor_base</td><td>Institutional EU / US / Global / Family Office</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>fee_bps</td><td>Agreed fee in basis points</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>outcome</td><td>Won / Lost / Pending</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>mandate_date</td><td>Date mandate was signed or lost</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>regulatory_scope</td><td>AIFMD, FATCA, MiFID II, SFDR-8, SFDR-9, DORA</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>services</td><td>Fund admin, Depositary, AIFM, Investor reporting, Tax</td><td><span class="tag green">Required</span></td></tr>
+        <tr><td>currency_count</td><td>Number of reporting currencies</td><td><span class="tag amber">Recommended</span></td></tr>
+        <tr><td>complexity_score</td><td>Pre-computed 1–100 score</td><td><span class="tag amber">Recommended</span></td></tr>
+        <tr><td>annual_fee_usd</td><td>fee_bps/10000 × aum_usd</td><td><span class="tag amber">Recommended</span></td></tr>
+        <tr><td>rm_name</td><td>Relationship manager (anonymise in prod)</td><td><span class="tag amber">Recommended</span></td></tr>
+        <tr><td>loss_reason</td><td>If lost: Price / Capability / Relationship / Unknown</td><td><span class="tag amber">Recommended</span></td></tr>
+        <tr><td>notes</td><td>Free-text notes — used in embedding generation</td><td><span class="tag amber">Recommended</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SYNTHETIC DATA DISTRIBUTION -->
+  <h3>Synthetic Data Distribution (180 records)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Distribution</th></tr></thead>
+      <tbody>
+        <tr><td>Fund type</td><td>40% PE, 20% PD, 15% RE, 10% HF, 15% Infrastructure</td></tr>
+        <tr><td>Domicile</td><td>50% Luxembourg, 15% Cayman, 15% Ireland, 10% Jersey, 10% Other</td></tr>
+        <tr><td>AUM range</td><td>10% &lt;$100M, 30% $100–300M, 35% $300–600M, 20% $600M–1.5B, 5% &gt;$1.5B</td></tr>
+        <tr><td>Fee range</td><td>5–35 bps, normally distributed around 20 bps with complexity correlation</td></tr>
+        <tr><td>Outcome</td><td>70% Won, 20% Lost, 10% Pending</td></tr>
+        <tr><td>Regulatory scope</td><td>Vary 1–4 regulatory obligations per mandate</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FIVE QUERY TYPES -->
+  <h3>Five Query Types the Copilot Must Handle</h3>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label">Query Type 1</div>
+      <h3>Fee Recommendation</h3>
+      <p><em>"What should we charge for a Luxembourg PE fund at $500M AUM with three share classes, AIFMD and FATCA?"</em></p>
+      <hr class="divider">
+      <p>→ Extract params → compute complexity → vector search top-8 comps → return fee range, confidence, 3 closest comps, complexity driver breakdown</p>
+    </div>
+    <div class="card blue">
+      <div class="card-label">Query Type 2</div>
+      <h3>Comparable Mandate Search</h3>
+      <p><em>"Show me all PE mandates in Luxembourg above $300M priced below 20bps."</em></p>
+      <hr class="divider">
+      <p>→ Parse filters → structured filter on database → re-rank by relevance → return table</p>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Query Type 3</div>
+      <h3>Portfolio Repricing</h3>
+      <p><em>"Which mandates in our book are most under-priced relative to their complexity?"</em></p>
+      <hr class="divider">
+      <p>→ Compute gap between current fee and complexity-based expected fee → rank by gap → include estimated annual revenue impact</p>
+    </div>
+    <div class="card red">
+      <div class="card-label">Query Type 4</div>
+      <h3>Exception &amp; Governance</h3>
+      <p><em>"Which relationship managers have the highest average discount rate in the last 12 months?"</em></p>
+      <hr class="divider">
+      <p>→ Aggregate exception log data by RM → compute average fee deviation → return ranked table with total margin impact</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Query Type 5</div>
+      <h3>Executive Summary</h3>
+      <p><em>"Give me a pricing health summary for the EMEA book."</em></p>
+      <hr class="divider">
+      <p>→ Aggregate key metrics (avg fee vs benchmark, under-priced mandates, upcoming renewals, recent exceptions) → LLM generates 3–4 paragraph prose summary</p>
+    </div>
+  </div>
+
+  <!-- LLM CONFIG -->
+  <h3>System Prompt Rules (Verbatim)</h3>
+  <div class="code-block">1. Only use information from the retrieved mandate context.
+   Never use general knowledge to invent pricing figures.
+2. Always cite which mandates you used (mandate_id or fund name).
+3. If no comparable mandates found with sufficient confidence, say so clearly.
+4. Always express fees in bps unless user explicitly asks for annual dollar amount.
+5. Never recommend a fee below the complexity floor for that mandate category.
+6. Structure every fee recommendation response with:
+   (a) Recommended range  (b) Confidence
+   (c) Comparable mandates used  (d) Key complexity drivers.
+7. You are a pricing tool, not a negotiation advisor.
+   Do not suggest what the client might accept.</div>
+
+  <h3>LLM Settings</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Value</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Model</td><td>claude-sonnet-4-6 (primary) / gpt-4o (fallback)</td><td>—</td></tr>
+        <tr><td>Temperature</td><td>0.1</td><td>Low for consistent, deterministic pricing outputs</td></tr>
+        <tr><td>Max tokens</td><td>1,500</td><td>Sufficient for detailed recommendation without padding</td></tr>
+        <tr><td>Context window</td><td>~1,300 tokens total</td><td>System ~400 + mandates ~800 + query ~100</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PERFORMANCE TARGETS -->
+  <h3>Performance Acceptance Criteria</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Query type</th><th>Target response time</th></tr></thead>
+      <tbody>
+        <tr><td>Fee recommendation</td><td>&lt; 8 seconds end to end</td></tr>
+        <tr><td>Comparable search</td><td>&lt; 5 seconds</td></tr>
+        <tr><td>Executive summary</td><td>&lt; 12 seconds</td></tr>
+        <tr><td>UI loads on first visit</td><td>&lt; 3 seconds</td></tr>
+        <tr><td>Embedding generation (one-time)</td><td>&lt; 5 minutes for 180 mandates</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>12-Day Timeline</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Days</th><th>Phase</th><th>Deliverable</th></tr></thead>
+      <tbody>
+        <tr><td>1–3</td><td>Data Foundation</td><td>180-record CSV with complexity scores loaded into PostgreSQL</td></tr>
+        <tr><td>4–5</td><td>Vector Store</td><td>Pinecone index populated, retrieval function tested</td></tr>
+        <tr><td>6–8</td><td>LLM Layer</td><td>Copilot function passing all 5 query type tests</td></tr>
+        <tr><td>9–10</td><td>API &amp; UI</td><td>FastAPI backend + React chat UI running locally</td></tr>
+        <tr><td>11–12</td><td>Demo Prep</td><td>12 demo questions tested, Loom video recorded</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Doc 2 Cost Estimate</h3>
+  <div class="metric-row">
+    <div class="metric"><span class="val">~$0.02</span><span class="lbl">Embeddings (180 mandates)</span></div>
+    <div class="metric"><span class="val">~$1.50</span><span class="lbl">LLM dev testing (~300 calls)</span></div>
+    <div class="metric"><span class="val">~$0.25</span><span class="lbl">Demo (~50 live queries)</span></div>
+    <div class="metric"><span class="val">~$2–4</span><span class="lbl">Total estimated cost</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 3 — DOCUMENT 3 -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="doc3">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§3</span>
+    <h2>Document 3 — Pricing Engine POC (Full Platform)</h2>
+  </div>
+  <span class="doc-banner doc3">Doc 3 · Full POC · 2–3 Day Sprint</span>
+
+  <p>Prepared for: <strong>Mandy Power &amp; Gonçalo Marques</strong> (Pricing), <strong>Thomas Cottin</strong> (Commercial Insight). This is v3 — the most complete spec, positioning pricing as the 4th tab of the existing RevOps engine.</p>
+
+  <h3>Six-Layer Engine Architecture</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Layer</th><th>What it does</th><th>Reuses (RevOps deck)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Scoping &amp; assumptions</td><td>Capture fund type, jurisdiction, entities, investors, AUM, NAV frequency, complexity, service modules</td><td>"The Foundation" schemas slide</td></tr>
+        <tr><td>2</td><td>Deterministic fee engine</td><td>Rules-based math turns scope + volume into structured fee schedule. Auditable, repeatable.</td><td>The "deterministic math" half</td></tr>
+        <tr><td>3</td><td>Fee simulation</td><td>Toggle assumptions and watch schedule + annual total recalculate live</td><td>The interactive "what-if"</td></tr>
+        <tr><td>4</td><td>ML optimisation (XGBoost)</td><td>Score win-probability vs price; recommend margin-maximising discount band</td><td>XGBoost propensity model</td></tr>
+        <tr><td>5</td><td>LLM proposal layer</td><td>Generate client-ready fee narrative from pre-computed numbers only</td><td>"Managing Guardrails" slide</td></tr>
+        <tr><td>6</td><td>Approval &amp; human-in-the-loop</td><td>Margin-floor checks, discount thresholds route for approval, override logging</td><td>"Human-in-the-loop" slide</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SERVICE CATALOG -->
+  <h3>Service Catalog &amp; Fee Bases</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Module</th><th>Fee basis</th><th>Default rate</th><th>Min annual</th><th>Cost ratio</th></tr></thead>
+      <tbody>
+        <tr><td>Fund Administration</td><td>bps on AUM</td><td>6.5 bps</td><td>€45,000</td><td>0.55 (55%)</td></tr>
+        <tr><td>AIFM / ManCo</td><td>bps on AUM</td><td>3.0 bps</td><td>€60,000</td><td>0.45 (45%)</td></tr>
+        <tr><td>Depositary</td><td>bps on AUM</td><td>2.0 bps</td><td>€35,000</td><td>0.50 (50%)</td></tr>
+        <tr><td>Middle Office (T+1)</td><td>per transaction</td><td>€18/txn</td><td>€50,000</td><td>0.62 (62%)</td></tr>
+        <tr><td>Transfer Agency</td><td>per investor</td><td>€220/investor</td><td>€25,000</td><td>0.58 (58%)</td></tr>
+        <tr><td>ESG Reporting</td><td>fixed annual</td><td>€40,000</td><td>—</td><td>0.40 (40%)</td></tr>
+        <tr><td>Onboarding / Setup</td><td>per entity (one-time)</td><td>€9,000/entity</td><td>—</td><td>0.35 (35%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Rate Card Multipliers</h3>
+  <div class="two-col">
+    <div>
+      <h4>Jurisdiction Premium</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Jurisdiction</th><th>Multiplier</th></tr></thead>
+          <tbody>
+            <tr><td>LU (Luxembourg)</td><td>1.00 (baseline)</td></tr>
+            <tr><td>NL (Netherlands)</td><td>0.95 (−5%)</td></tr>
+            <tr><td>FR (France)</td><td>1.08 (+8%)</td></tr>
+            <tr><td>IT (Italy)</td><td>1.12 (+12%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h4>Fund-Type Premium</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fund Type</th><th>Multiplier</th></tr></thead>
+          <tbody>
+            <tr><td>PE (Private Equity)</td><td>1.15 (+15%)</td></tr>
+            <tr><td>Infra (Infrastructure)</td><td>1.10 (+10%)</td></tr>
+            <tr><td>Real Estate</td><td>1.05 (+5%)</td></tr>
+            <tr><td>Debt</td><td>1.00 (baseline)</td></tr>
+            <tr><td>Hedge</td><td>1.25 (+25%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p>Additionally: <strong>Complexity multiplier = ×1.35</strong> for "complex" mandates.</p>
+
+  <!-- AUM TIERS -->
+  <h3>AUM Tier Multipliers (Tapering)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>AUM Range</th><th>bps Multiplier</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>€0 – €100M</td><td>1.00</td><td>Full rate</td></tr>
+        <tr><td>€100M – €500M</td><td>0.85</td><td>−15% discount</td></tr>
+        <tr><td>€500M – €1B</td><td>0.70</td><td>−30% discount</td></tr>
+        <tr><td>€1B+</td><td>0.55</td><td>−45% discount</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOUR DEMO SCENARIOS -->
+  <h3>Four Demo Scenarios (Verified Numbers)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Prospect</th><th>Jurisdiction/Type</th><th>AUM</th><th>List recurring/yr</th><th>Effective bps</th><th>Blended margin</th><th>Rec. discount</th></tr></thead>
+      <tbody>
+        <tr><td>Lux PE Fund I SCSp</td><td>LU / PE</td><td>€820M</td><td>€1,123,010</td><td>13.7 bps</td><td>47.7%</td><td>6% (contested)</td></tr>
+        <tr><td>Holland Infra Partners</td><td>NL / Infra</td><td>€430M</td><td>€404,742</td><td>9.4 bps</td><td>49.4%</td><td>5%</td></tr>
+        <tr><td>Paris RE Opportunities</td><td>FR / RE</td><td>€610M</td><td>€626,426</td><td>10.3 bps</td><td>45.7%</td><td>4%</td></tr>
+        <tr><td>Milano Private Debt</td><td>IT / Debt</td><td>€180M</td><td>€171,384</td><td>9.5 bps</td><td>48.5%</td><td>3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <strong>Benchmark validation:</strong>
+    Every computed effective rate (9.4–13.7 bps) sits inside the 5–25 bps market band and at the upper end of the 5–15 bps typical band — defensible for complex multi-jurisdiction PE/Infra/RE mandates.
+  </div>
+
+  <!-- WIN-PROBABILITY TABLE -->
+  <h3>ML Optimiser — Live "Wow" Moment for Demo</h3>
+  <p>Holding the Lux PE scope fixed and toggling deal context shows the optimiser actively trading margin against win-probability:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Deal Context</th><th>Rec. Discount</th><th>Win Prob</th><th>Margin</th><th>Expected Profit</th></tr></thead>
+      <tbody>
+        <tr><td>Incumbent, no competitor</td><td>0%</td><td>79%</td><td>47.7%</td><td>€423,390</td></tr>
+        <tr><td>Incumbent + competitor</td><td>6%</td><td>53%</td><td>44.4%</td><td>€248,828</td></tr>
+        <tr><td>New logo + competitor</td><td>12%</td><td>22%</td><td>40.6%</td><td>€87,563</td></tr>
+        <tr><td>New logo, no competitor</td><td>8%</td><td>51%</td><td>43.2%</td><td>€225,765</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout amber">
+    <strong>The honest line to read in the room:</strong>
+    "The engine holds list on the uncontested incumbent — you win that anyway — and only spends discount where it buys something: a few points to fend off a competitor, or more to land a clean new logo. On the uphill fight (new logo, competitor present) it discounts to the floor but stays honest that the odds are about one in five."
+  </div>
+
+  <!-- APPROVAL FRAMEWORK -->
+  <h3>Approval Framework</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Discount</th><th>Margin Floor</th><th>Approval Level</th><th>Approver Role</th></tr></thead>
+      <tbody>
+        <tr><td>0–10%</td><td>≥ 45%</td><td><span class="tag green">Auto-approve</span></td><td>Pricing Tool (no human gate)</td></tr>
+        <tr><td>10–20%</td><td>≥ 40%</td><td><span class="tag amber">Level 1</span></td><td>Pricing Manager</td></tr>
+        <tr><td>20–30%</td><td>≥ 35%</td><td><span class="tag">Level 2</span></td><td>Regional Commercial Head</td></tr>
+        <tr><td>&gt;30%</td><td>≥ 30%</td><td><span class="tag blue">Level 3</span></td><td>Group CFO</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout red">
+    <strong>Two distinct floors — keep them separate:</strong>
+    The margin floor above is a routing trigger. The per-service minimum-fee floor (§4.2 in Doc 3) is different — it is a hard gate that a discount can NEVER breach at any approval level, including a CFO override.
+  </div>
+
+  <!-- HUMAN IN THE LOOP -->
+  <h3>Human-in-the-Loop Behaviours</h3>
+  <ul class="styled">
+    <li><strong>Threshold tuning:</strong> Pricing ops shift what counts as acceptable margin or AUM minimum, then regenerate the schedule.</li>
+    <li><strong>Override logging:</strong> If a rep overrides the recommended band, the system logs it and feeds it back to recalibrate the model — "decision memory."</li>
+    <li><strong>Action validation:</strong> The LLM proposal is a draft, queued for human approval before it is sent or written to CRM.</li>
+  </ul>
+
+  <!-- LLM GUARDRAIL -->
+  <h3>LLM Guardrail (Verbatim from Doc 3)</h3>
+  <div class="code-block">SYSTEM:
+You are a pricing proposal assistant for IQ-EQ Continental Europe fund services.
+You may ONLY reason over the numbers provided in the JSON payload.
+You must NOT invent, recompute, or alter any fee, percentage, or monetary figure.
+If a number is not present in the payload, say "not available".
+Structure every response as:
+  1) Executive summary
+  2) Fee schedule (table)
+  3) Commercial rationale
+  4) Recommended position &amp; approval note
+  5) Suggested next step.
+Tone: concise, professional, suitable to forward to a prospect.</div>
+  <p><strong>Demo line to use:</strong> <em>"Notice the engine did the maths; the model only writes it up. Every euro in this proposal is traceable to the deterministic schedule — the LLM cannot move a number."</em></p>
+
+  <h3>XGBoost Training Details (Doc 3)</h3>
+  <ul class="styled">
+    <li><strong>900 historical deals</strong> (won/lost) used as training set</li>
+    <li>Hold-out AUC = <strong>0.76</strong></li>
+    <li>Top win-drivers: incumbency, competitor presence, discount</li>
+    <li>Categorical columns: jurisdiction, fund_type, complexity, nav_frequency</li>
+    <li>Numeric columns: num_entities, num_investors, aum_eur, list_fee_eur, quoted_fee_eur, discount_pct, competitor_present, incumbent_relationship</li>
+    <li>Model: XGBClassifier, n_estimators=180, max_depth=4, learning_rate=0.08, eval_metric="auc"</li>
+  </ul>
+
+  <h3>2–3 Day Build Plan (Sprint)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Workstream</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td>Day 1 AM</td><td>Data + fee engine</td><td>Run generate_data.py; fee_engine.py producing schedules for all 4 scenarios</td></tr>
+        <tr><td>Day 1 PM</td><td>ML layer</td><td>Train XGBoost; validate AUC; wire optimize() and confirm recommendations move with context</td></tr>
+        <tr><td>Day 2 AM</td><td>UI build</td><td>Scoping form + live fee-schedule simulation + approval flagging</td></tr>
+        <tr><td>Day 2 PM</td><td>LLM + approval</td><td>llm_proposal.py generating narrative; approval routing; override logging stub</td></tr>
+        <tr><td>Day 3 AM</td><td>Polish + Excel bridge</td><td>Import assumptions from / export schedule to Excel; brand to IQ-EQ; dry-run</td></tr>
+        <tr><td>Day 3 PM</td><td>Rehearsal</td><td>Run the 30-minute run-of-show end-to-end twice; pre-load saved view as fallback</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 4 — CROSS-TAB SIGNALS -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="cross-tab">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§4</span>
+    <h2>Cross-Tab Signal Flow — Why It's One Engine, Not Four Tools</h2>
+  </div>
+
+  <div class="callout blue">
+    <strong>The Integration Contract</strong>
+    Pricing is the consumer of what the other three tabs produce. Each upstream signal changes a pricing decision. The demo previews the joins; it does not yet wire the upstream signals into the live win-probability math (so the computed numbers stay the verified set).
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source Tab</th><th>Signal Produced</th><th>How Pricing Uses It</th></tr></thead>
+      <tbody>
+        <tr><td>Targeting &amp; Triage (WHO)</td><td>Propensity (0–1), Confidence (high/med/low), Bucket (A/B/C)</td><td>Propensity seeds the price-sensitivity curve as a PRIOR; confidence sets band width and the auto-approve ceiling; bucket selects the pricing playbook</td></tr>
+        <tr><td>Account Planning (HOW)</td><td>Account health (0–1), next-best-action, relationship strength</td><td>Next-best-action sets pricing mode (new/renew/expand/restructure); health drives per-account churn &amp; tenure in lifetime-value calc</td></tr>
+        <tr><td>Whitespace (WHERE)</td><td>Unheld modules, most-likely-next module, market penetration</td><td>Builds the recommended bundle, anchors the unlocking module, values the quote on expected expansion — not just the line in front of us</td></tr>
+        <tr><td>← Pricing feedback to all three</td><td>Won/lost, final discount, realised margin, scope creep</td><td>The reverse feedback loop: pricing outcomes retrain targeting propensity and account-health models</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Bucket → Playbook Mapping</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label">Bucket A — Immediate Call</div>
+      <h3>Act Now</h3>
+      <p>Pricing leans into appetite — anchor-and-expand, defend the relationship hard.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-label">Bucket B — Develop</div>
+      <h3>Price to Penetrate</h3>
+      <p>Price to penetrate and unlock the next module.</p>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Bucket C — Nurture / Hold</div>
+      <h3>Protect Margin</h3>
+      <p>Hold price at premium, minimal discount.</p>
+    </div>
+  </div>
+
+  <h3>Cross-Tab Signal Schema (Data Contract)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>From Tab</th><th>Meaning / Use in Pricing</th></tr></thead>
+      <tbody>
+        <tr><td>propensity (0–1)</td><td>Targeting</td><td>Likelihood the account engages/converts — used as a PRIOR, not a second win multiplier</td></tr>
+        <tr><td>confidence (high/med/low)</td><td>Targeting</td><td>Governs recommended band width and auto-approve ceiling</td></tr>
+        <tr><td>bucket (A/B/C)</td><td>Targeting</td><td>A=immediate call, B=develop, C=nurture/hold — selects pricing playbook</td></tr>
+        <tr><td>account_health (0–1)</td><td>Account planning</td><td>Drives per-account churn &amp; tenure inputs to lifetime-value calc</td></tr>
+        <tr><td>next_best_action</td><td>Account planning</td><td>Sets pricing mode: new/renew/expand/restructure</td></tr>
+        <tr><td>open_modules[]</td><td>Whitespace</td><td>Unheld services — seed the recommended bundle and unlocking-module anchor</td></tr>
+        <tr><td>strategic_fit (0–1)</td><td>Targeting/derived</td><td>Logo value, regulatory complexity, capacity cost — pricing APPETITE, separate from propensity</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout red">
+    <strong>Critical: Propensity ≠ Win-Probability — Don't Double-Count</strong>
+    Targeting propensity = "likely to engage/convert at all." Pricing win-probability = "likely to win at THIS price." Use propensity as the PRIOR that seeds and calibrates the price-sensitivity curve — not as a second multiplier on top of P(win). Double-counting makes the optimiser over-confident.
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 5 — SHARED ARCHITECTURE -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="shared">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§5</span>
+    <h2>Shared Architecture Across All Three Documents</h2>
+  </div>
+
+  <h3>The Deterministic → ML → LLM → Human Spine</h3>
+  <div class="callout">
+    All three documents run on the same architectural spine: <strong>Deterministic math</strong> (the auditable core) → <strong>Classical ML layer</strong> (XGBoost for scoring) → <strong>Guardrailed LLM</strong> (narration only, never computing) → <strong>Human-in-the-loop</strong> (final approval). The LLM never computes or alters a financial number.
+  </div>
+
+  <h3>Complexity Score — Identical Across All Three</h3>
+  <p>All three documents define the same <code>compute_complexity_score(mandate: dict) -> int</code> function. The formula is the same core components with slight variations. The score is deterministic — same inputs always produce the same score. Unit test with 10 cases before using as a feature. Expected range: min mandate ~12, max mandate ~92–95.</p>
+
+  <h3>Shared Technology Stack</h3>
+  <div class="two-col">
+    <div>
+      <h4>Backend</h4>
+      <ul class="styled">
+        <li>Python 3.11+</li>
+        <li>XGBoost (regressor in Doc 1, classifier in Docs 2–3)</li>
+        <li>SHAP library (TreeExplainer)</li>
+        <li>scikit-learn (StandardScaler, NearestNeighbors, cross_val_score)</li>
+        <li>pandas, numpy</li>
+        <li>FastAPI + uvicorn</li>
+        <li>PostgreSQL / Snowflake (data storage)</li>
+        <li>joblib (model serialisation)</li>
+        <li>python-dotenv (API key management)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>AI / Embeddings / Vector Store</h4>
+      <ul class="styled">
+        <li>OpenAI <code>text-embedding-3-small</code> (1,536 dims) for all embedding</li>
+        <li>Pinecone (vector store — free tier for demo)</li>
+        <li>Anthropic SDK (<code>claude-sonnet-4-6</code> as primary LLM)</li>
+        <li>LangChain / LlamaIndex (in Doc 2)</li>
+        <li>GPT-4o as fallback LLM</li>
+        <h4>Frontend</h4>
+        <li>React (Create React App)</li>
+        <li>Recharts (SHAP bar charts)</li>
+        <li>axios (API calls)</li>
+        <li>Brand: Algoleap green (#1A4A2E, #5BAD72)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>API Keys Required</h3>
+  <ul class="styled">
+    <li>OpenAI API key — for <code>text-embedding-3-small</code></li>
+    <li>Anthropic API key — for Claude Sonnet narrative generation</li>
+    <li>Pinecone API key — for vector store (free tier sufficient)</li>
+  </ul>
+  <div class="callout red">
+    <strong>Security Rule — Absolute:</strong>
+    Store all API keys in a <code>.env</code> file. Add <code>.env</code> to <code>.gitignore</code> BEFORE the first commit. Verify this before every push. No hardcoded API keys anywhere in the codebase.
+  </div>
+
+  <h3>Shared Pinecone Index</h3>
+  <p>Doc 1 uses index <code>iqeq-pricing-recs</code>. Doc 2 uses index <code>iqeq-mandates</code>. Doc 3 notes they may share the same index if built jointly. All use cosine similarity, dimension=1,536, OpenAI text-embedding-3-small.</p>
+
+  <h3>Embedding Text Format</h3>
+  <div class="code-block">"{fund_type} fund in {domicile}, ${aum_usd_m}M AUM, {share_classes} share classes,
+{regulatory_scope}, {services}, complexity {complexity_score}, fee {fee_bps}bps"</div>
+  <p>Note: The embedding text format matters enormously for retrieval quality. If similarity scores are too low (&lt;0.6), the first fix is to add more discriminating fields to the text string.</p>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 6 — COMPARISON TABLE -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="comparison">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§6</span>
+    <h2>Side-by-Side Document Comparison</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Doc 1 — AI Rec</th><th>Doc 2 — Copilot</th><th>Doc 3 — POC Engine</th></tr></thead>
+      <tbody>
+        <tr><td>Primary user</td><td>Relationship Manager (query + response)</td><td>RM, deal desk, leadership (chat)</td><td>Mandy (Pricing), Gonçalo (Commercial), demo audience</td></tr>
+        <tr><td>Interface</td><td>Form input → recommendation panel</td><td>Chat UI + mandate explorer table</td><td>Full 4-tab app shell (scoping form + simulation + ML panel + proposal)</td></tr>
+        <tr><td>Training data size</td><td>200 synthetic mandates</td><td>180 synthetic mandates</td><td>900 historical deals (won/lost) for XGBoost</td></tr>
+        <tr><td>ML model type</td><td>XGBoost Regressor (predict fee bps)</td><td>No ML model (RAG only)</td><td>XGBoost Classifier (predict P(win))</td></tr>
+        <tr><td>LLM temperature</td><td>0.2 (slightly creative)</td><td>0.1 (highly deterministic)</td><td>Not specified (guardrailed)</td></tr>
+        <tr><td>LLM max tokens</td><td>300 (3–4 sentences)</td><td>1,500 (detailed recommendation)</td><td>1,200 (client-ready proposal)</td></tr>
+        <tr><td>Vector store index</td><td>iqeq-pricing-recs (160 Won mandates)</td><td>iqeq-mandates (180 mandates)</td><td>Not a primary focus (uses historical_deals CSV)</td></tr>
+        <tr><td>Build timeline</td><td>13 days</td><td>12 days</td><td>2–3 days (sprint POC)</td></tr>
+        <tr><td>Total demo cost</td><td>~$1.50–2.00 USD</td><td>~$2–4 USD</td><td>Not specified (minimal)</td></tr>
+        <tr><td>Key output</td><td>Fee range (bps) + SHAP chart + narrative + comps</td><td>Grounded answer with mandate citations</td><td>Full fee schedule (€) + win probability + discount recommendation + proposal</td></tr>
+        <tr><td>Unique element</td><td>SHAP visual explaining fee drivers</td><td>Natural language chat interface for 5 query types</td><td>Approval framework + deterministic fee engine + 30-min run-of-show</td></tr>
+        <tr><td>Confidence display</td><td>Green &gt;0.80, Amber 0.60–0.80, Red &lt;0.60</td><td>Confidence score on each response</td><td>Confidence from targeting tab — governs band width and auto-approve ceiling</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 7 — COMBINED BUILD GUIDE -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="section" id="build">
+<div class="container">
+  <div class="section-header">
+    <span class="section-num">§7</span>
+    <h2>Combined Build Guide &amp; Key Implementation Notes</h2>
+  </div>
+
+  <h3>File Structure — Document 1 (Pricing Recommendation)</h3>
+  <div class="code-block">iqeq-pricing-recommendation/
+├── data/
+│   ├── mandates.csv              # 200 synthetic records
+│   └── mandates_won.csv          # Won mandates only (for training)
+├── models/
+│   ├── model_p50.pkl             # Central prediction model
+│   ├── model_p15.pkl             # Lower bound quantile
+│   ├── model_p85.pkl             # Upper bound quantile
+│   └── preprocessor.pkl          # Fitted scaler + encoders
+├── backend/
+│   ├── .env                      # API keys — NEVER commit
+│   ├── generate_data.py          # Step 1
+│   ├── scoring.py                # Step 2
+│   ├── feature_engineering.py    # Step 3
+│   ├── train_model.py            # Steps 4–5
+│   ├── explain.py                # Steps 6–7
+│   ├── embed_mandates.py         # Step 8
+│   ├── retrieval.py              # Step 9
+│   ├── narrative.py              # Step 10
+│   ├── recommender.py            # Step 11
+│   └── api.py                    # Step 12
+├── frontend/pricing-rec-ui/
+└── demo/demo_mandates.json</div>
+
+  <h3>File Structure — Document 2 (Copilot)</h3>
+  <div class="code-block">iqeq-pricing-copilot/
+├── data/
+│   ├── mandates.csv              # 180 raw synthetic records
+│   └── mandates_scored.csv       # With complexity scores
+├── backend/
+│   ├── generate_mandates.py      # Step 1
+│   ├── scoring.py                # Step 2
+│   ├── load_data.py              # Step 4
+│   ├── embed_mandates.py         # Step 5
+│   ├── pinecone_setup.py         # Step 6
+│   ├── retrieval.py              # Step 7
+│   ├── intent.py                 # Step 8 — intent classifier
+│   ├── context.py                # Step 9 — context assembler
+│   ├── copilot.py                # Step 10 — main function
+│   └── api.py                    # Step 12
+└── frontend/copilot-ui/</div>
+
+  <h3>File Structure — Document 3 (POC Engine)</h3>
+  <div class="code-block">pricing_poc/
+├── data/
+│   ├── service_catalog.csv
+│   ├── rate_cards.csv
+│   ├── aum_tiers.csv
+│   ├── cost_model.csv
+│   ├── approval_matrix.csv
+│   ├── scoping_inputs.csv        # 4 demo scenarios
+│   └── historical_deals.csv      # 900 won/lost deals
+└── scripts/
+    ├── generate_data.py          # Generates all 7 schemas
+    ├── fee_engine.py             # Deterministic fee calculation
+    ├── train_and_optimize.py     # XGBoost train + discount sweep
+    └── llm_proposal.py           # Anthropic API call</div>
+
+  <h3>Critical Implementation Pitfalls</h3>
+  <div class="card-grid">
+    <div class="card red">
+      <div class="card-label">Pitfall 1</div>
+      <h3>Scaler Refitting</h3>
+      <p>Never refit StandardScaler at inference time. Fit ONLY on training data, save as preprocessor.pkl, load at inference. Causes silent prediction errors.</p>
+    </div>
+    <div class="card red">
+      <div class="card-label">Pitfall 2</div>
+      <h3>Lost Mandates in Training</h3>
+      <p>Filter to Won mandates only for training the fee prediction model. Lost mandates may have been lost on price, which would corrupt the fee signal.</p>
+    </div>
+    <div class="card red">
+      <div class="card-label">Pitfall 3</div>
+      <h3>SHAP Identity Check</h3>
+      <p>sum(shap_values) + base_value must ≈ model_p50.predict(X) within 0.01 bps. Use same model AND same preprocessor for both prediction and SHAP. Escalate immediately if this fails.</p>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Pitfall 4</div>
+      <h3>LLM Hallucinating Fees</h3>
+      <p>The LLM narrative fee number must match model output ±0.5 bps. If LLM cites wrong numbers, tighten the user message template — make the fee range more prominent.</p>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Pitfall 5</div>
+      <h3>Entity Continuity in Demo</h3>
+      <p>Shared entity names/IDs and identical AUM across tabs. A mismatch instantly breaks the platform story in front of clients.</p>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Pitfall 6</div>
+      <h3>Double-Counting Propensity</h3>
+      <p>Use propensity as a prior, never as a second P(win) multiplier. It would make the optimiser over-confident and produce wrong recommended discounts.</p>
+    </div>
+  </div>
+
+  <h3>30-Minute Demo Run-of-Show (Doc 3)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time</th><th>Owner</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>0:00–2:00</td><td>Rajesh</td><td>Recap last session; "today we point the same engine at pricing"</td></tr>
+        <tr><td>2:00–5:00</td><td>Gonçalo-led</td><td>Pick existing-client scenario; scope populates from account engine; targeting signals visible. Override a field live to show it's user-controlled.</td></tr>
+        <tr><td>5:00–9:00</td><td>Rajesh</td><td>Walk fee schedule — "This is your Excel output, but generated by rules, instantly."</td></tr>
+        <tr><td>9:00–13:00</td><td>Dhanush</td><td>Live simulation — add module / change investor count / NAV freq; totals recalc live.</td></tr>
+        <tr><td>13:00–18:00</td><td>Rajesh</td><td>Toggle competitor/incumbent; show recommended discount and win-prob move. Read the "honest" line.</td></tr>
+        <tr><td>18:00–22:00</td><td>Rajesh</td><td>LLM reasoning inline + full proposal. Stress guardrail: "the model writes, the engine maths."</td></tr>
+        <tr><td>22:00–25:00</td><td>Gonçalo focus</td><td>Push discount past threshold; show approval routing + margin-floor flag.</td></tr>
+        <tr><td>25:00–28:00</td><td>Gopi</td><td>Solenis reference — "others are already doing this."</td></tr>
+        <tr><td>28:00–30:00</td><td>Rajesh + Matt</td><td>Confirm next steps: MSA/data-protection in parallel; NDA-backed POC on their data if fit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout red">
+    <strong>Fallback Rule:</strong>
+    Pre-run the optimiser and save the view. If the live model is slow, switch to the saved view and keep narrating — NEVER wait on a spinner in front of the client.
+  </div>
+
+  <h3>Production Roadmap (Beyond the Demo)</h3>
+  <ol class="styled">
+    <li><strong>Cross-tab signal integration + feedback loop</strong> — Wire propensity/confidence/bucket, health/next-best-action, open modules into pricing via the shared key, and feed pricing outcomes back to retrain upstream models.</li>
+    <li><strong>Expansion- and lifetime-value optimisation</strong> — Objective = expected mandate lifetime value (tenure + churn + indexation) plus expected expansion value from whitespace.</li>
+    <li><strong>Cost-to-serve as a prediction</strong> — Regress true cost-to-serve from fund characteristics instead of a flat ratio.</li>
+    <li><strong>Lifecycle / J-curve fee basis</strong> — Price PE/Infra vehicles on committed → invested → NAV across fund life.</li>
+    <li><strong>Editable rate card + Excel round-trip</strong> — Per-service discounts, year-one ramp, hard minimum-fee floor, import/export to Excel (makes Mandy a co-owner).</li>
+    <li><strong>Negotiation levers beyond discount</strong> — Term length, scope, fee caps/floors, fee-leakage escalators, competitor-specific elasticity.</li>
+    <li><strong>RFP / term-sheet LLM auto-scoping</strong> — Ingest the RFP and pre-populate the scoping form (directly addresses Gonçalo's stated pain).</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Final Reminder (verbatim from Doc 1):</strong>
+    The goal is a reliable 13-day demo build, not a production-grade system. If you must cut scope, cut the UI polish — not the ML accuracy or SHAP explainability. A correct model with a basic UI is better than a beautiful UI with a broken model. The SHAP chart is the most important UI element — prioritise it above everything else in the frontend.
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<div style="background:var(--green-dark);color:rgba(255,255,255,0.5);text-align:center;padding:2rem;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;">
+  PRIVILEGED &amp; CONFIDENTIAL · ALGOLEAP · JUNE 2026 · THIS DOCUMENT SYNTHESISES IQEQ_AIPricingRec_Spec · IQEQ_PricingCopilot_Spec · Pricing_Engine_POC_Spec_3
+</div>
+
+</body>
+</html>

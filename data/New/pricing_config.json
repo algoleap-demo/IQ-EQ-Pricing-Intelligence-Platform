@@ -1,0 +1,29 @@
+{
+  "service_catalog": [
+    {"module_id": "Fund Admin", "fee_basis": "bps_aum", "default_rate_bps": 12.0, "min_annual_fee": 50000},
+    {"module_id": "AIFM", "fee_basis": "bps_aum", "default_rate_bps": 8.0, "min_annual_fee": 75000},
+    {"module_id": "Depositary", "fee_basis": "bps_aum", "default_rate_bps": 4.5, "min_annual_fee": 40000},
+    {"module_id": "Middle Office", "fee_basis": "fixed_annual", "default_rate_bps": 0, "min_annual_fee": 60000},
+    {"module_id": "Transfer Agency", "fee_basis": "per_investor", "default_rate_bps": 0, "min_annual_fee": 25000},
+    {"module_id": "ESG", "fee_basis": "fixed_annual", "default_rate_bps": 0, "min_annual_fee": 20000},
+    {"module_id": "Onboarding", "fee_basis": "setup", "default_rate_bps": 0, "min_annual_fee": 15000}
+  ],
+  "aum_tiers": [
+    {"tier_min": 0, "tier_max": 100000000, "multiplier": 1.00},
+    {"tier_min": 100000000, "tier_max": 500000000, "multiplier": 0.85},
+    {"tier_min": 500000000, "tier_max": 1000000000, "multiplier": 0.70},
+    {"tier_min": 1000000000, "tier_max": "inf", "multiplier": 0.55}
+  ],
+  "jurisdiction_premiums": {"LU": 1.00, "NL": 0.95, "FR": 1.08, "IT": 1.12},
+  "fund_type_premiums": {"PE": 1.15, "Infra": 1.10, "RE": 1.05, "Debt": 1.00, "Hedge": 1.25},
+  "cost_ratios": {
+    "Fund Admin": 0.55,
+    "AIFM": 0.45,
+    "Depositary": 0.40,
+    "Middle Office": 0.60,
+    "Transfer Agency": 0.50,
+    "ESG": 0.35,
+    "Onboarding": 0.70
+  },
+  "complexity_multiplier": 1.35
+}

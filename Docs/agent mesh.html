@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Flowchart</title>
+    <style>:root {
+    --border-color: #cbd5e1;
+    --text-muted: #64748b;
+    --text-main: #1e293b;
+    --accent: #3d5afe;
+    --status-running: #f59e0b;
+    --status-completed: #10b981;
+    --blue: #2563eb;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text2: #334155;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+.flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.layer {
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.layer-label {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    background: white;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.node-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.agent-node {
+    padding: 8px 16px;
+    border-radius: 6px;
+    min-width: 140px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .3s ease;
+    position: relative;
+}
+
+.idle,
+.dimmed {
+    opacity: 0.3;
+    border: 1px solid var(--border-color);
+    background: #f8fafc;
+}
+
+.pending {
+    border: 1px dashed var(--accent);
+    background: white;
+}
+
+.running {
+    border: 2px solid var(--status-running);
+    background: #fffbeb;
+    color: #b45309;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 4px rgba(245,158,11,0.1);
+}
+
+.completed {
+    border: 2px solid var(--status-completed);
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.selected {
+    border: 2px solid var(--blue) !important;
+    box-shadow: 0 0 15px rgba(37,99,235,.2);
+}
+
+.line {
+    width: 2px;
+    height: 24px;
+    background: var(--border-color);
+}
+
+.o9-wrapper {
+    padding: 4px;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220,38,38,.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(220,38,38,0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(220,38,38,0);
+    }
+}
+
+.agent-popup {
+    position: absolute;
+    top: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    padding: 12px;
+    border-radius: 6px;
+    background: white;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.agent-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.insight-panel {
+    width: 100%;
+    max-width: 920px;
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div id="flowchart-container"></div>
+
+<script>
+const O9_AGENTS = [
+    "Signal Agent",
+    "Integration Agent",
+    "Data Quality Agent"
+];
+
+const AGENT_NOTES = {
+    "Orchestrator Agent":
+        "Coordinates the entire agent mesh and manages the execution order.",
+    "Signal Agent":
+        "Captures external triggers and intent signals.",
+    "External Data Agent":
+        "Pulls auxiliary market telemetry.",
+    "Integration Agent":
+        "Bridges O9 and synthetic source data.",
+    "Data Quality Agent":
+        "Validates and cleans ingested data.",
+    "Demand Agent":
+        "Identifies demand volatility.",
+    "Feature Engineering Agent":
+        "Builds derived features and signals.",
+    "Forecasting Agent":
+        "Projects near-term demand.",
+    "Scenario Agent":
+        "Generates scenario narratives.",
+    "Allocation Agent":
+        "Creates store allocation recommendations.",
+    "Risk Agent":
+        "Assesses downside bounds.",
+    "Cost Agent":
+        "Calculates financial tradeoffs.",
+    "KPI Simulation Agent":
+        "Simulates planning metrics.",
+    "Optimization Gateway":
+        "Balances competing objectives.",
+    "Conflict Resolution Agent":
+        "Resolves metric conflicts.",
+    "Decision Agent":
+        "Produces final recommendation.",
+    "Explanation Agent":
+        "Generates user-facing rationale."
+};
+
+let activeScenario = true;
+
+let activeNodes = [
+    "Forecasting Agent"
+];
+
+let completedNodes = [
+    "Signal Agent",
+    "Integration Agent",
+    "Data Quality Agent",
+    "Demand Agent"
+];
+
+let selectedAgent = null;
+
+function cleanName(name) {
+    return name.split(" [")[0];
+}
+
+function getAgentState(name) {
+    const clean = cleanName(name);
+
+    if (!activeScenario) return "idle";
+
+    if (selectedAgent && selectedAgent !== clean)
+        return "dimmed";
+
+    if (activeNodes.includes(clean))
+        return "running";
+
+    if (completedNodes.includes(clean))
+        return "completed";
+
+    return "pending";
+}
+
+function createNode(agentName) {
+
+    const clean = cleanName(agentName);
+    const state = getAgentState(agentName);
+
+    const node = document.createElement("div");
+
+    node.className = `agent-node ${state}`;
+
+    if (selectedAgent === clean)
+        node.classList.add("selected");
+
+    node.innerText = agentName;
+
+    node.onclick = () => {
+        selectedAgent =
+            selectedAgent === clean ? null : clean;
+
+        renderFlowchart();
+    };
+
+    if (selectedAgent === clean) {
+
+        const popup = document.createElement("div");
+
+        popup.className = "agent-popup";
+
+        popup.innerHTML = `
+            <div class="agent-title">
+                Agent Description
+            </div>
+            ${AGENT_NOTES[clean] || "No description available"}
+        `;
+
+        popup.style.border =
+            O9_AGENTS.includes(clean)
+                ? "1px solid #dc2626"
+                : "1px solid #2563eb";
+
+        node.appendChild(popup);
+    }
+
+    if (O9_AGENTS.includes(clean)) {
+        const wrapper =
+            document.createElement("div");
+
+        wrapper.className = "o9-wrapper";
+
+        wrapper.appendChild(node);
+
+        return wrapper;
+    }
+
+    return node;
+}
+
+function line() {
+    const div = document.createElement("div");
+    div.className = "line";
+    return div;
+}
+
+function layer(title, nodes) {
+
+    const layer = document.createElement("div");
+    layer.className = "layer";
+
+    const label = document.createElement("div");
+    label.className = "layer-label";
+    label.innerText = title;
+
+    layer.appendChild(label);
+
+    nodes.forEach(row => {
+
+        const rowDiv =
+            document.createElement("div");
+
+        rowDiv.className = "node-row";
+
+        row.forEach(agent => {
+            rowDiv.appendChild(
+                createNode(agent)
+            );
+        });
+
+        layer.appendChild(rowDiv);
+    });
+
+    return layer;
+}
+
+function renderFlowchart() {
+
+    const container =
+        document.getElementById(
+            "flowchart-container"
+        );
+
+    container.innerHTML = "";
+
+    const flowchart =
+        document.createElement("div");
+
+    flowchart.className = "flowchart";
+
+    flowchart.appendChild(
+        createNode(
+            "Orchestrator Agent [Script]"
+        )
+    );
+
+    flowchart.appendChild(line());
+
+    flowchart.appendChild(
+        layer("Input Layer", [
+            [
+                "Signal Agent [Script]",
+                "External Data Agent [Script]",
+                "Integration Agent [Script]"
+            ],
+            [
+                "Data Quality Agent [Script]"
+            ]
+        ])
+    );
+
+    flowchart.appendChild(line());
+
+    flowchart.appendChild(
+        layer("Intelligence Layer", [
+            [
+                "Demand Agent [ML]",
+                "Feature Engineering Agent [Script]"
+            ],
+            [
+                "Forecasting Agent [ML]"
+            ]
+        ])
+    );
+
+    flowchart.appendChild(line());
+
+    flowchart.appendChild(
+        layer("Planning Layer", [
+            [
+                "Scenario Agent [LLM]",
+                "Allocation Agent [ML]"
+            ]
+        ])
+    );
+
+    flowchart.appendChild(line());
+
+    flowchart.appendChild(
+        layer("Evaluation Layer", [
+            [
+                "Risk Agent [Script]",
+                "Cost Agent [Script]",
+                "KPI Simulation Agent [ML]",
+                "Optimization Gateway [Script]"
+            ]
+        ])
+    );
+
+    flowchart.appendChild(line());
+
+    flowchart.appendChild(
+        layer("Decision Layer", [
+            [
+                "Conflict Resolution Agent [ML]",
+                "Decision Agent [Script]"
+            ]
+        ])
+    );
+
+    flowchart.appendChild(line());
+
+    flowchart.appendChild(
+        layer("Interaction & UI Layer", [
+            [
+                "Explanation Agent [LLM]"
+            ]
+        ])
+    );
+
+    if (selectedAgent) {
+
+        const insight =
+            document.createElement("div");
+
+        insight.className =
+            "insight-panel";
+
+        insight.innerHTML = `
+            <strong>
+                Selected Agent Insight
+            </strong>
+            <br><br>
+            ${
+                AGENT_NOTES[selectedAgent]
+                || ""
+            }
+        `;
+
+        flowchart.appendChild(insight);
+    }
+
+    container.appendChild(flowchart);
+}
+
+renderFlowchart();
+</script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+{
+    "total_potential_eur": 17005625,
+    "top_accounts": [
+        {
+            "top_products": [
+                "Real Estate Fund Admin",
+                "ESG Navigator",
+                "Compliance Pro"
+            ],
+            "total_ws_potential_eur": 1104905,
+            "account_name": "Nordic Horizon Wealth (90001)",
+            "account_id": "ACME-EU-90001",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Corporate Sec Services",
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 1117250,
+            "account_name": "Silverstone Ventures (90002)",
+            "account_id": "ACME-EU-90002",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin"
+            ],
+            "total_ws_potential_eur": 229595,
+            "account_name": "Summit Trust (90003)",
+            "account_id": "ACME-EU-90003",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "KYC/AML Automation",
+                "Corporate Sec Services",
+                "Private Debt Module"
+            ],
+            "total_ws_potential_eur": 241940,
+            "account_name": "Vanguard Legacy (90004)",
+            "account_id": "ACME-EU-90004",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin",
+                "ESG Navigator"
+            ],
+            "total_ws_potential_eur": 104285,
+            "account_name": "Pioneer Equities (90005)",
+            "account_id": "ACME-EU-90005",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "Compliance Pro",
+                "KYC/AML Automation"
+            ],
+            "total_ws_potential_eur": 116630,
+            "account_name": "Summit Trust (90006)",
+            "account_id": "ACME-EU-90006",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 128975,
+            "account_name": "Rhone Global Partners (90007)",
+            "account_id": "ACME-EU-90007",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "ESG Navigator",
+                "Compliance Pro",
+                "KYC/AML Automation",
+                "Corporate Sec Services"
+            ],
+            "total_ws_potential_eur": 141320,
+            "account_name": "Crestview Asset (90008)",
+            "account_id": "ACME-EU-90008",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield"
+            ],
+            "total_ws_potential_eur": 53665,
+            "account_name": "Silverstone Ventures (90009)",
+            "account_id": "ACME-EU-90009",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 492560,
+            "account_name": "Luminara Equity (90010)",
+            "account_id": "ACME-EU-90010",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Real Estate Fund Admin",
+                "ESG Navigator",
+                "Compliance Pro",
+                "KYC/AML Automation"
+            ],
+            "total_ws_potential_eur": 54905,
+            "account_name": "Azure Blue Fund (90011)",
+            "account_id": "ACME-EU-90011",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Corporate Sec Services",
+                "Private Debt Module"
+            ],
+            "total_ws_potential_eur": 217250,
+            "account_name": "Marathon Growth (90012)",
+            "account_id": "ACME-EU-90012",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin",
+                "ESG Navigator"
+            ],
+            "total_ws_potential_eur": 229595,
+            "account_name": "Alpine Peak Capital (90013)",
+            "account_id": "ACME-EU-90013",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "KYC/AML Automation",
+                "Corporate Sec Services",
+                "Private Debt Module",
+                "Tax Shield"
+            ],
+            "total_ws_potential_eur": 1141940,
+            "account_name": "Obsidian Capital (90014)",
+            "account_id": "ACME-EU-90014",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 104285,
+            "account_name": "Rhone Global Partners (90015)",
+            "account_id": "ACME-EU-90015",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Compliance Pro",
+                "KYC/AML Automation",
+                "Corporate Sec Services"
+            ],
+            "total_ws_potential_eur": 266630,
+            "account_name": "Marathon Growth (90016)",
+            "account_id": "ACME-EU-90016",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin"
+            ],
+            "total_ws_potential_eur": 278975,
+            "account_name": "Rhone Global Partners (90017)",
+            "account_id": "ACME-EU-90017",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "ESG Navigator",
+                "Compliance Pro"
+            ],
+            "total_ws_potential_eur": 291320,
+            "account_name": "Luminara Equity (90018)",
+            "account_id": "ACME-EU-90018",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 53665,
+            "account_name": "Nordic Horizon Wealth (90019)",
+            "account_id": "ACME-EU-90019",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 492560,
+            "account_name": "Nordic Horizon Wealth (90020)",
+            "account_id": "ACME-EU-90020",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Real Estate Fund Admin",
+                "ESG Navigator"
+            ],
+            "total_ws_potential_eur": 204905,
+            "account_name": "Vanguard Legacy (90021)",
+            "account_id": "ACME-EU-90021",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Corporate Sec Services",
+                "Private Debt Module",
+                "Tax Shield"
+            ],
+            "total_ws_potential_eur": 67250,
+            "account_name": "Ironclad Holdings (90022)",
+            "account_id": "ACME-EU-90022",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin",
+                "ESG Navigator",
+                "Compliance Pro"
+            ],
+            "total_ws_potential_eur": 229595,
+            "account_name": "Obsidian Capital (90023)",
+            "account_id": "ACME-EU-90023",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "KYC/AML Automation",
+                "Corporate Sec Services"
+            ],
+            "total_ws_potential_eur": 241940,
+            "account_name": "Silverstone Ventures (90024)",
+            "account_id": "ACME-EU-90024",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin"
+            ],
+            "total_ws_potential_eur": 104285,
+            "account_name": "Solaris Institutional (90025)",
+            "account_id": "ACME-EU-90025",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Compliance Pro",
+                "KYC/AML Automation",
+                "Corporate Sec Services",
+                "Private Debt Module"
+            ],
+            "total_ws_potential_eur": 1166630,
+            "account_name": "Vanguard Legacy (90026)",
+            "account_id": "ACME-EU-90026",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 1178975,
+            "account_name": "Nexus Capital EU (90027)",
+            "account_id": "ACME-EU-90027",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "ESG Navigator",
+                "Compliance Pro",
+                "KYC/AML Automation"
+            ],
+            "total_ws_potential_eur": 141320,
+            "account_name": "Rhone Global Partners (90028)",
+            "account_id": "ACME-EU-90028",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 303665,
+            "account_name": "Vanguard Legacy (90029)",
+            "account_id": "ACME-EU-90029",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield"
+            ],
+            "total_ws_potential_eur": 492560,
+            "account_name": "Nordic Horizon Wealth (90030)",
+            "account_id": "ACME-EU-90030",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Real Estate Fund Admin",
+                "ESG Navigator",
+                "Compliance Pro"
+            ],
+            "total_ws_potential_eur": 204905,
+            "account_name": "Nexus Capital EU (90031)",
+            "account_id": "ACME-EU-90031",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Corporate Sec Services",
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 217250,
+            "account_name": "Vertex Portfolio (90032)",
+            "account_id": "ACME-EU-90032",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin"
+            ],
+            "total_ws_potential_eur": 79595,
+            "account_name": "Obsidian Capital (90033)",
+            "account_id": "ACME-EU-90033",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "KYC/AML Automation",
+                "Corporate Sec Services",
+                "Private Debt Module"
+            ],
+            "total_ws_potential_eur": 241940,
+            "account_name": "Aragon Strategic (90034)",
+            "account_id": "ACME-EU-90034",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin",
+                "ESG Navigator"
+            ],
+            "total_ws_potential_eur": 1154285,
+            "account_name": "Silverstone Ventures (90035)",
+            "account_id": "ACME-EU-90035",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Compliance Pro",
+                "KYC/AML Automation"
+            ],
+            "total_ws_potential_eur": 266630,
+            "account_name": "Luminara Equity (90036)",
+            "account_id": "ACME-EU-90036",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 128975,
+            "account_name": "Rhone Global Partners (90037)",
+            "account_id": "ACME-EU-90037",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "ESG Navigator",
+                "Compliance Pro",
+                "KYC/AML Automation",
+                "Corporate Sec Services"
+            ],
+            "total_ws_potential_eur": 291320,
+            "account_name": "Nexus Capital EU (90038)",
+            "account_id": "ACME-EU-90038",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield"
+            ],
+            "total_ws_potential_eur": 303665,
+            "account_name": "Marathon Growth (90039)",
+            "account_id": "ACME-EU-90039",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 492560,
+            "account_name": "Vanguard Legacy (90040)",
+            "account_id": "ACME-EU-90040",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Real Estate Fund Admin",
+                "ESG Navigator",
+                "Compliance Pro",
+                "KYC/AML Automation"
+            ],
+            "total_ws_potential_eur": 204905,
+            "account_name": "Aragon Strategic (90041)",
+            "account_id": "ACME-EU-90041",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "Corporate Sec Services",
+                "Private Debt Module"
+            ],
+            "total_ws_potential_eur": 217250,
+            "account_name": "Solaris Institutional (90042)",
+            "account_id": "ACME-EU-90042",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin",
+                "ESG Navigator"
+            ],
+            "total_ws_potential_eur": 229595,
+            "account_name": "Vertex Portfolio (90043)",
+            "account_id": "ACME-EU-90043",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "KYC/AML Automation",
+                "Corporate Sec Services",
+                "Private Debt Module",
+                "Tax Shield"
+            ],
+            "total_ws_potential_eur": 241940,
+            "account_name": "Luminara Equity (90044)",
+            "account_id": "ACME-EU-90044",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 254285,
+            "account_name": "Pioneer Equities (90045)",
+            "account_id": "ACME-EU-90045",
+            "cluster_id": 1
+        },
+        {
+            "top_products": [
+                "Compliance Pro",
+                "KYC/AML Automation",
+                "Corporate Sec Services"
+            ],
+            "total_ws_potential_eur": 266630,
+            "account_name": "Rhone Global Partners (90046)",
+            "account_id": "ACME-EU-90046",
+            "cluster_id": 2
+        },
+        {
+            "top_products": [
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services",
+                "Real Estate Fund Admin"
+            ],
+            "total_ws_potential_eur": 278975,
+            "account_name": "Crestview Asset (90047)",
+            "account_id": "ACME-EU-90047",
+            "cluster_id": 3
+        },
+        {
+            "top_products": [
+                "ESG Navigator",
+                "Compliance Pro"
+            ],
+            "total_ws_potential_eur": 141320,
+            "account_name": "Solaris Institutional (90048)",
+            "account_id": "ACME-EU-90048",
+            "cluster_id": 4
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield"
+            ],
+            "total_ws_potential_eur": 303665,
+            "account_name": "Azure Blue Fund (90049)",
+            "account_id": "ACME-EU-90049",
+            "cluster_id": 5
+        },
+        {
+            "top_products": [
+                "Private Debt Module",
+                "Tax Shield",
+                "Cross-Border Compliance Shield",
+                "AIFM ManCo Services"
+            ],
+            "total_ws_potential_eur": 492560,
+            "account_name": "Luminara Equity (90050)",
+            "account_id": "ACME-EU-90050",
+            "cluster_id": 2
+        }
+    ]
+}

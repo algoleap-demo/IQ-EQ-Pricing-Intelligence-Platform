@@ -1,0 +1,123 @@
+{
+  "purpose": "Template for pricing accounts with account_status='new' (no historical deals, no cross_tab_signals).",
+  "new_account_ids": [
+    "ACME-EU-90051",
+    "ACME-EU-90052",
+    "ACME-EU-90053",
+    "ACME-EU-90054",
+    "ACME-EU-90055",
+    "ACME-EU-90056",
+    "ACME-EU-90057",
+    "ACME-EU-90058",
+    "ACME-EU-90059",
+    "ACME-EU-90060",
+    "ACME-EU-90061",
+    "ACME-EU-90062",
+    "ACME-EU-90063",
+    "ACME-EU-90064",
+    "ACME-EU-90065",
+    "ACME-EU-90066",
+    "ACME-EU-90067",
+    "ACME-EU-90068",
+    "ACME-EU-90069",
+    "ACME-EU-90070",
+    "ACME-EU-90071",
+    "ACME-EU-90072",
+    "ACME-EU-90073",
+    "ACME-EU-90074",
+    "ACME-EU-90075"
+  ],
+  "template": {
+    "account_id": null,
+    "prospect_name": null,
+    "jurisdiction": "derive via jurisdiction_map",
+    "fund_type": "derive via fund_type_rules",
+    "aum_eur": null,
+    "num_entities": null,
+    "num_investors": null,
+    "nav_frequency": "monthly|quarterly",
+    "complexity": "derive via complexity_scoring",
+    "modules": "derive via module_defaults",
+    "propensity": null,
+    "confidence": null,
+    "bucket": null,
+    "account_health": null,
+    "next_best_action": null,
+    "open_modules": null,
+    "strategic_fit": null
+  },
+  "jurisdiction_map": {
+    "LU": "LU",
+    "NL": "NL",
+    "FR": "FR",
+    "IT": "IT",
+    "CH": "LU",
+    "BE": "NL",
+    "ES": "FR",
+    "DE": "NL"
+  },
+  "fund_type_rules": {
+    "FAM + country in [CH,LU]": "Hedge",
+    "FAM + other": "Debt",
+    "PIAO + fund_size_eur>2B": "PE",
+    "PIAO + fund_size_eur>1B": "Infra",
+    "PIAO + country in [FR,IT]": "RealEstate",
+    "PIAO + other": "Debt"
+  },
+  "module_defaults": {
+    "PE": [
+      "fund_admin",
+      "aifm",
+      "depositary",
+      "esg_report"
+    ],
+    "Infra": [
+      "fund_admin",
+      "aifm",
+      "depositary"
+    ],
+    "RealEstate": [
+      "fund_admin",
+      "depositary"
+    ],
+    "Debt": [
+      "fund_admin"
+    ],
+    "Hedge": [
+      "fund_admin",
+      "transfer_ag"
+    ]
+  },
+  "complexity_scoring": {
+    "formula": "AUM_tier + share_classes + reg_count + domicile + service_count + currency_count + investor_base = 0-100",
+    "thresholds": {
+      "standard": "<55",
+      "complex": ">=55"
+    }
+  },
+  "fee_floor_by_type": {
+    "PE": 16,
+    "Infra": 18,
+    "RE": 14,
+    "Debt": 12,
+    "Hedge": 10
+  },
+  "approval_matrix": [
+    {
+      "discount_band": "0-10%",
+      "approver": "auto"
+    },
+    {
+      "discount_band": "10-20%",
+      "approver": "L1 Pricing Manager"
+    },
+    {
+      "discount_band": "20-30%",
+      "approver": "L2 Regional Head"
+    },
+    {
+      "discount_band": "30%+",
+      "approver": "L3 Group CFO"
+    }
+  ]
+}
